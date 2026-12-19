@@ -6,6 +6,22 @@
     <description>Updates for Nook for Mac.</description>
     <language>en</language>
     <item>
+      <title>Nook 0.2.2</title>
+      <pubDate>Sat, 19 Dec 2026 09:25:00 +0000</pubDate>
+      <sparkle:version>202612190921</sparkle:version>
+      <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<p>Nook 0.2.2 beta for the Mac</p>
+<ul>
+<li><b>The folded column comes out under the pointer.</b> Fold the column and rest the pointer, still, on the rail: the column slides out over the page, which keeps its width so nothing on it moves. Passing over the rail, or clicking one of its icons, does not bring it. It folds away a moment after the pointer leaves; ⌘S while it is out keeps it out.</li>
+<li><b>The password list answers the keyboard.</b> Under a sign-in field the arrows move between your accounts, Return fills the one picked and Esc puts the list away.</li>
+<li><b>A new group shows at once.</b> Add to Group › New Group, or New Group from Tab, makes the group where you can see it, tabs across the top too, and asks for its name.</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/Coursion-Studio/nook-browser-website/releases/download/mac-0.2.2/Nook-0.2.2.dmg" type="application/octet-stream" sparkle:edSignature="zWLDNEZOIJnc6Gt1ecOQE2+dbyOWDoVLupLPASfLZXHb5U/wFmU6MrIhUuModeRrvltbaSrArXGV1wNWbKQkCQ==" length="13710362"/>
+    </item>
+    <item>
       <title>Nook 0.2.0</title>
       <pubDate>Fri, 18 Dec 2026 14:24:40 +0000</pubDate>
       <sparkle:version>202612181420</sparkle:version>
