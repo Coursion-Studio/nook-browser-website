@@ -56,8 +56,12 @@
     else if (a.bottom > b.bottom - 8) list.scrollTop += a.bottom - b.bottom + 8
   }
 
-  const was = { quiet: 'shield', 'ad-blocker': 'shield', words: 'reader-view', films: 'picture-in-picture', tidy: 'tidy-tabs', beside: 'split-view', asleep: 'sleeping-tabs', extensions: 'chrome-extensions', away: 'everything', find: 'everything', layout: 'everything' }
-  const asked = () => { const id = decodeURIComponent(location.hash.slice(1)); return tabs.find(tab => tab.id === (was[id] || id)) }
+  const was = { quiet: 'shield', phone: 'iphone', gestures: 'iphone', 'ad-blocker': 'shield', words: 'reader-view', films: 'picture-in-picture', tidy: 'tidy-tabs', beside: 'split-view', asleep: 'sleeping-tabs', extensions: 'chrome-extensions', away: 'everything', find: 'everything', layout: 'everything' }
+  const named = () => { const id = decodeURIComponent(location.hash.slice(1)); return $(was[id] || id) }
+  const asked = () => tabs.find(tab => tab === named())
+  // What had a tab of its own once and is a line in Everything it does now: its old address leads to that line.
+  const line = () => { const one = named(); return one && one.matches('#cells .evc') ? one : null }
+  const lead = at => { const one = line(); if (one) goToLine(one, at); else if (asked()) goTo(asked(), at); return one || asked() }
 
   // A tab asked for is the one in front while the page scrolls to it, and until you scroll yourself: near the end of the
   // page it may not reach the top.
@@ -67,8 +71,23 @@
     arrived = null
     settle()
     be(tab)
+    scrollTo(0, 1)   // Safari holds the part the address named in its place until the window is scrolled; the window has nowhere to go
     page.scrollTo({ top: page.scrollTop + tab.getBoundingClientRect().top - page.getBoundingClientRect().top, behavior: at || 'auto' })
     showColumn(false)
+  }
+  // A line in Everything it does: the part as ever, further down only if the line, and the keys or the themes that go with
+  // it, would be out of sight. The keyboard is on it, so what it is about is said.
+  function goToLine(one, at) {
+    if (one.getAttribute('aria-expanded') === 'false') one.click()   // the shortcuts are asked for, not only their name
+    goTo($('everything'), at)
+    window.nookStage.take('everything')
+    one.focus({ preventScroll: true })
+    one.classList.add('here')
+    one.addEventListener('blur', () => one.classList.remove('here'), { once: true })
+    const more = { keys: $('board'), themes: $('chooser') }[one.id] || one
+    const top = $('everything').getBoundingClientRect().top
+    const under = Math.min(more.getBoundingClientRect().bottom - top + 76 - page.clientHeight, one.getBoundingClientRect().top - top - 96)
+    if (under > 0) page.scrollTo({ top: page.scrollTop + top - page.getBoundingClientRect().top + under, behavior: at || 'auto' })
   }
   for (const how of ['wheel', 'touchmove', 'keydown']) page.addEventListener(how, () => { held = null }, { passive: true })
   // However else the page is scrolled (its bar, the middle button): once it has come to rest, moving on lets go.
@@ -116,7 +135,7 @@
     page.addEventListener('scroll', () => { if (page.clientWidth === across) mark(); soon() }, { passive: true })
     new ResizeObserver(() => { if (page.clientWidth !== across) { across = page.clientWidth; keep() } }).observe(page)
     addEventListener('resize', soon)
-    addEventListener('hashchange', () => goTo(asked() || tabs[0]))
+    addEventListener('hashchange', () => { if (!lead()) goTo(tabs[0]) })
     $('go-back').addEventListener('click', () => goTo(tabs[Math.max(0, tabs.indexOf(now) - 1)]))
     $('go-forward').addEventListener('click', () => goTo(tabs[Math.min(tabs.length - 1, tabs.indexOf(now) + 1)]))
     $('again').addEventListener('click', () => say('nook-again', { tab: now.id }))
@@ -189,7 +208,7 @@
   const all = [...document.querySelectorAll('.column a')].filter(link => link.closest('.pins, .tabs, .foot') && !link.closest('.maker'))
     .map(link => ({ name: link.textContent.trim(), where: '', icon: glyph(link), go: () => link.click() }))
   for (const one of document.querySelectorAll('#cells button')) {
-    all.push({ name: one.textContent.trim(), where: 'Everything', icon: glyph(one), go: () => { goTo($('everything')); one.focus({ preventScroll: true }) } })
+    all.push({ name: one.textContent.trim(), where: 'Everything', icon: glyph(one), go: () => goToLine(one) })
   }
   for (const one of document.querySelectorAll('.asked summary')) {
     all.push({ name: one.textContent.trim(), where: 'Questions', icon: glyph(one), go: () => { one.parentElement.open = true; goTo($('questions')); one.focus({ preventScroll: true }) } })
@@ -295,5 +314,12 @@
   if (!root.classList.contains('framed')) addEventListener('load', () => { if (document.activeElement === document.body) page.focus({ preventScroll: true }) })
 
   // Where the address leads, once the rest of the page's scripts are there to hear of it.
-  if (tabs.length && !root.classList.contains('only')) addEventListener('DOMContentLoaded', () => { if (asked()) goTo(asked(), 'instant'); else follow() })
+  if (tabs.length && !root.classList.contains('only')) addEventListener('DOMContentLoaded', () => { if (!lead('instant')) follow() })
+  // A browser puts what the address names at the very top, under the edge of the card. Once it has: the line again, where it
+  // can be read, unless you are already on your way.
+  if (tabs.length && line()) {
+    let off = false
+    for (const how of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(how, () => { off = true }, { passive: true, once: true })
+    addEventListener('load', () => requestAnimationFrame(() => { if (!off && line()) goToLine(line(), 'instant') }))
+  }
 })()

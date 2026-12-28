@@ -1,5 +1,5 @@
-/* Nook's colours: its eight themes, each light and dark, as the app has them. The page wears one, and so does each small
-   window in the list they are chosen from: whatever has data-theme and data-look takes that theme's colours.
+/* Nook's colours: its eight themes, each light and dark, as the app has them. The page wears one, and so does each
+   chip in the list they are chosen from: whatever has data-theme and data-look takes that theme's colours.
    Without the page's script there is neither, and it is Nook's own theme, light or dark as the computer is. */
 
 :root {
@@ -20,21 +20,21 @@
 }
 
 :root, [data-theme="nook"][data-look="light"] {
-  --nook-blue: #2257d6; --nook-blue-over: #1b48b8; --nook-blue-tint: #e4e9f5; --on-nook-blue: #fff;
-  --frame: #ece5d8; --light-1: transparent; --light-2: transparent;
-  --raised: #fdfaf3; --panel: #f2ece0; --tile: rgb(60 40 20 / .05); --tile-over: rgb(60 40 20 / .085); --card: #faf6ee;
-  --card-edge: rgb(60 40 20 / .08);
-  --card-shadow: 0 1px 2px rgb(60 40 20 / .06), 0 10px 28px -14px rgb(60 40 20 / .22);
-  --raised-edge: rgb(60 40 20 / .1);
-  --raised-shadow: inset 0 1px 0 #fff, 0 1px 0 rgb(60 40 20 / .1), 0 2px 3px -1px rgb(60 40 20 / .14);
-  --field-shadow: inset 0 1px 0 #fff, 0 1px 0 rgb(60 40 20 / .08), 0 2px 3px -1px rgb(60 40 20 / .1);
-  --well-shadow: inset 0 1px 3px rgb(60 40 20 / .08);
-  --knob: #fffdf8;
-  --knob-shadow: inset 0 1px 0 #fff, 0 2px 3px rgb(40 25 10 / .35), 0 0 0 .5px rgb(40 25 10 / .2);
-  --trough-shadow: inset 0 2px 3px rgb(40 25 10 / .28), 0 1px 0 rgb(255 255 255 / .7);
+  --nook-blue: #2257d6; --nook-blue-over: #1b48b8; --nook-blue-tint: #e6ebf8; --on-nook-blue: #fff;
+  --frame: #e8e8ea;         /* the app's own: a plain grey frame round a white page */
+  --raised: #fff; --panel: #f3f3f5; --tile: rgb(20 22 32 / .05); --tile-over: rgb(20 22 32 / .085); --card: #fff;
+  --card-edge: rgb(0 0 0 / .07);
+  --card-shadow: 0 1px 2px rgb(20 22 32 / .05), 0 10px 28px -14px rgb(20 22 32 / .2);
+  --raised-edge: rgb(20 22 32 / .1);
+  --raised-shadow: inset 0 1px 0 #fff, 0 1px 0 rgb(20 22 32 / .09), 0 2px 3px -1px rgb(20 22 32 / .13);
+  --field-shadow: inset 0 1px 0 #fff, 0 1px 0 rgb(20 22 32 / .07), 0 2px 3px -1px rgb(20 22 32 / .1);
+  --well-shadow: inset 0 1px 3px rgb(20 22 32 / .08);
+  --knob: #fff;
+  --knob-shadow: inset 0 1px 0 #fff, 0 2px 3px rgb(20 22 32 / .32), 0 0 0 .5px rgb(20 22 32 / .2);
+  --trough-shadow: inset 0 2px 3px rgb(20 22 32 / .24), 0 1px 0 rgb(255 255 255 / .7);
   --accent: var(--nook-blue); --accent-over: var(--nook-blue-over); --accent-soft: var(--nook-blue-tint); --ring: rgb(34 87 214 / .26); --on-accent: var(--on-nook-blue);
-  --ink: #241d16; --dim: #6b6053; --line: #ddd3c3; --hair: #cabfad;
-  --edge: #857a6b;          /* a box you can type in or tick: 3 to 1 against the page */
+  --ink: #18191d; --dim: #5e6169; --line: #dcdce0; --hair: #c6c7cd;
+  --edge: #7f828b;          /* a box you can type in or tick: 3 to 1 against the page */
   --nk-frame: #e8e8ea; --nk-card: #fff; --nk-raised: #fff; --nk-ink: #000; --nk-pill: rgb(0 0 0 / .055); --nk-wash: .09; --nk-fill: 14%;
 }
 
@@ -63,7 +63,7 @@
   --raised-edge: rgb(255 240 220 / .08);
   --raised-shadow: inset 0 1px 0 rgb(255 240 220 / .06), 0 2px 3px -1px rgb(0 0 0 / .6);
   --field-shadow: inset 0 1px 0 rgb(255 240 220 / .04), 0 2px 3px -1px rgb(0 0 0 / .5);
-  --frame: #16130f; --light-1: transparent; --light-2: transparent;
+  --frame: #16130f;
   --raised: #2f2922; --panel: #27221c; --tile: rgb(255 240 220 / .05); --tile-over: rgb(255 240 220 / .085); --card: #1f1b16;
   --accent: var(--nook-blue); --accent-over: var(--nook-blue-over); --accent-soft: var(--nook-blue-tint); --ring: rgb(122 162 255 / .32); --on-accent: var(--on-nook-blue);
   --ink: #f1e9dc; --dim: #b0a493; --line: #342e26; --hair: #463e33; --edge: #7d7365;
@@ -83,7 +83,7 @@
     --knob-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 2px 3px rgb(0 0 0 / .5);
     --trough-shadow: inset 0 2px 3px rgb(0 0 0 / .6), 0 1px 0 rgb(255 240 220 / .05);
     --danger: #ff8478;
-    --frame: #16130f; --light-1: transparent; --light-2: transparent;
+    --frame: #16130f;
     --raised: #2f2922; --panel: #27221c; --tile: rgb(255 240 220 / .05); --tile-over: rgb(255 240 220 / .085); --card: #1f1b16;
     --accent: var(--nook-blue); --accent-over: var(--nook-blue-over); --accent-soft: var(--nook-blue-tint); --ring: rgb(122 162 255 / .32); --on-accent: var(--on-nook-blue);
     --ink: #f1e9dc; --dim: #b0a493; --line: #342e26; --hair: #463e33; --edge: #7d7365;
@@ -110,61 +110,61 @@
 }
 
 [data-theme="paper"][data-look="light"] {
-  --frame: #eee8dd; --light-1: rgb(244 190 110 / .3); --light-2: rgb(150 160 190 / .16);
+  --frame: #eee8dd;
   --raised: #fffdf8; --tile: rgb(70 45 10 / .05); --card: #fffdf8; --accent: #2e4170; --on-accent: #fffdf8; --ink: #2a2520;
 }
 [data-theme="paper"][data-look="dark"] {
-  --frame: #1c1a17; --light-1: rgb(214 160 90 / .15); --light-2: rgb(120 130 170 / .1);
+  --frame: #1c1a17;
   --raised: #2e2a25; --tile: rgb(255 240 210 / .06); --card: #201e1a; --accent: #afbee2; --on-accent: #16130f; --ink: #efe8dc;
 }
 [data-theme="moss"][data-look="light"] {
-  --frame: #e4e9e0; --light-1: rgb(118 172 108 / .3); --light-2: rgb(226 206 128 / .26);
+  --frame: #e4e9e0;
   --raised: #fbfdf8; --tile: rgb(20 60 20 / .05); --card: #fcfdfa; --accent: #2f7d4f; --on-accent: #fff; --ink: #1c251f;
 }
 [data-theme="moss"][data-look="dark"] {
-  --frame: #181d19; --light-1: rgb(98 160 110 / .18); --light-2: rgb(200 180 100 / .09);
+  --frame: #181d19;
   --raised: #27302a; --tile: rgb(210 255 220 / .06); --card: #1c211e; --accent: #6cc48c; --on-accent: #0f1711; --ink: #e8f0e9;
 }
 [data-theme="dusk"][data-look="light"] {
-  --frame: #ece6ef; --light-1: rgb(170 140 255 / .32); --light-2: rgb(255 168 140 / .34);
+  --frame: #ece6ef;
   --raised: #fff; --tile: rgb(60 20 90 / .05); --card: #fff; --accent: #7e46cf; --on-accent: #fff; --ink: #231c2b;
 }
 [data-theme="dusk"][data-look="dark"] {
-  --frame: #1d1922; --light-1: rgb(150 120 240 / .22); --light-2: rgb(240 140 120 / .15);
+  --frame: #1d1922;
   --raised: #302a38; --tile: rgb(240 220 255 / .06); --card: #211d27; --accent: #b394f5; --on-accent: #150f1c; --ink: #f1ebf7;
 }
 [data-theme="harbour"][data-look="light"] {
-  --frame: #e3e8eb; --light-1: rgb(60 190 185 / .24); --light-2: rgb(110 145 190 / .24);
+  --frame: #e3e8eb;
   --raised: #fcfeff; --tile: rgb(10 40 60 / .05); --card: #fcfeff; --accent: #0f7f7a; --on-accent: #fff; --ink: #16212a;
 }
 [data-theme="harbour"][data-look="dark"] {
-  --frame: #161b1f; --light-1: rgb(60 190 185 / .15); --light-2: rgb(90 125 180 / .15);
+  --frame: #161b1f;
   --raised: #232b31; --tile: rgb(210 240 255 / .06); --card: #192025; --accent: #3cc0b9; --on-accent: #0b1416; --ink: #e6eff3;
 }
 [data-theme="clay"][data-look="light"] {
-  --frame: #f0e5dd; --light-1: rgb(228 124 84 / .26); --light-2: rgb(250 196 136 / .3);
+  --frame: #f0e5dd;
   --raised: #fffaf6; --tile: rgb(90 40 10 / .05); --card: #fffbf8; --accent: #bf542b; --on-accent: #fff; --ink: #2b1e17;
 }
 [data-theme="clay"][data-look="dark"] {
-  --frame: #201915; --light-1: rgb(220 110 70 / .17); --light-2: rgb(240 170 110 / .09);
+  --frame: #201915;
   --raised: #33271f; --tile: rgb(255 225 200 / .06); --card: #231b17; --accent: #f08a4f; --on-accent: #1a0f09; --ink: #f6eae2;
 }
 [data-theme="graphite"][data-look="light"] {
-  --frame: #e7e7e9; --light-1: transparent; --light-2: transparent;
+  --frame: #e7e7e9;
   --raised: #fff; --tile: rgb(0 0 0 / .05); --card: #fff; --accent: #1d1d1f; --on-accent: #fff; --ink: #1d1d1f;
 }
 [data-theme="graphite"][data-look="dark"] {
-  --frame: #151516; --light-1: rgb(255 255 255 / .025); --light-2: transparent;
+  --frame: #151516;
   --raised: #2a2a2c; --tile: rgb(255 255 255 / .06); --card: #1b1b1c; --accent: #f2f2f4; --on-accent: #111112; --ink: #f2f2f4;
 }
 /* Spaces takes the colour of the space in front: the teal of Travel, the one in the picture. (Nook's teal itself is
    #14958f in the light; a step darker here, so that white words on it can be read.) */
 [data-theme="spaces"][data-look="light"] {
-  --frame: #d5e2e5; --light-1: rgb(20 149 143 / .3); --light-2: rgb(20 149 143 / .14);
+  --frame: #d5e2e5;
   --raised: #fff; --tile: rgb(0 0 0 / .045); --card: #fff; --accent: #107a75; --on-accent: #fff; --ink: #1d1d1f;
 }
 [data-theme="spaces"][data-look="dark"] {
-  --frame: #203134; --light-1: rgb(60 192 185 / .24); --light-2: rgb(60 192 185 / .1);
+  --frame: #203134;
   --raised: #2f3c40; --tile: rgb(255 255 255 / .06); --card: #202528; --accent: #3cc0b9; --on-accent: #121216; --ink: #f5f5f7;
 }
 
@@ -180,8 +180,6 @@
 
 /* While the site goes through the themes by itself, one colour turns into the next. */
 @property --frame { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --light-1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --light-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --raised { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --tile { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --tile-over { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -195,5 +193,5 @@
 @property --panel { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --hair { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @media (prefers-reduced-motion: no-preference) {
-  .changing { transition: --frame .55s, --light-1 .55s, --light-2 .55s, --raised .55s, --tile .55s, --tile-over .55s, --card .55s, --accent .55s, --accent-soft .55s, --on-accent .55s, --ink .55s, --dim .55s, --line .55s, --panel .55s, --hair .55s; }
+  .changing { transition: --frame .55s, --raised .55s, --tile .55s, --tile-over .55s, --card .55s, --accent .55s, --accent-soft .55s, --on-accent .55s, --ink .55s, --dim .55s, --line .55s, --panel .55s, --hair .55s; }
 }

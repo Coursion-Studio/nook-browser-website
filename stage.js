@@ -302,6 +302,11 @@
       if (!one || !one.ctrl) return false
       play(one)
       return true
+    },
+    /// A part taken as a visitor's press takes it, by an address or a name that leads into it.
+    take(id) {
+      const one = shows.find(one => one.tab.id === id)
+      if (one) one.take()
     }
   }
 

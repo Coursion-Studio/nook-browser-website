@@ -1,0 +1,343 @@
+/* The iPhone section: Nook on an iPhone, drawn at the app's own measures (376 by 796 points of screen) and scaled to the
+   room there is by --s, with what the finger does told beside it. The dial, the springs and the drags are in
+   iphone.js, measured from ios/Sources/ArcDial.swift, PhoneRoot.swift and ColumnView.swift. */
+
+#iphone {
+  --tall: clamp(540px, calc(100dvh - 165px), 846px);   /* under its heading the whole phone is in the window; at most an iPhone at its own size */
+  --wide: min((var(--tall) - 28px) * 398 / 818, 44cqw);
+  padding-top: clamp(20px, 3dvh, 30px);
+}
+#iphone .top { margin-bottom: 16px; padding-bottom: 14px; }
+.nk.ip {
+  --nk-wash: .3;
+  --red: #d2435a;
+  --on-red: #fff;
+  --hair: rgb(0 0 0 / .06);
+  --shade: rgb(0 0 0 / .4);
+  --glass: color-mix(in srgb, var(--raised) 98%, transparent);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+  column-gap: clamp(20px, 5cqw, 56px);
+  height: var(--tall);
+  padding: 14px clamp(20px, 4.4cqw, 52px) 14px clamp(20px, 3.4cqw, 40px);
+}
+[data-theme][data-look="dark"] .nk.ip { --red: #f06a7e; --on-red: #1f070c; --hair: rgb(255 255 255 / .08); --shade: #000; --glass: color-mix(in srgb, var(--nk-ink) 13%, var(--raised)); }
+@media (prefers-color-scheme: dark) { :root:not([data-look]) .nk.ip { --red: #f06a7e; --on-red: #1f070c; --hair: rgb(255 255 255 / .08); --shade: #000; --glass: color-mix(in srgb, var(--nk-ink) 13%, var(--raised)); } }
+
+/* ---- What the finger does ---- */
+.ip-tell { position: relative; display: grid; align-self: center; }
+.ip-tell > div { align-self: center; }
+.ip-tell > div { grid-area: 1 / 1; max-width: 30em; opacity: 0; transition: opacity .2s; }
+.ip-tell > .on { opacity: 1; transition-delay: .08s; }
+.ip-tell h3 { margin: 0 0 7px; font: var(--weight-large) clamp(1.375rem, 1rem + 1.1cqw, 1.75rem)/1.12 var(--face-large); letter-spacing: -.025em; text-wrap: balance; }
+.ip-tell p { margin: 0; color: var(--p2); font: 400 1rem/1.45 var(--face); text-wrap: pretty; }
+.nk.ip .ip-tell p { color: color-mix(in srgb, var(--nk-ink) 66%, transparent); }
+
+.ip .ip-dial .close { --on: var(--on-red); }
+.ip .ip-dial .newTab { --on: var(--on-accent); }
+.ip .ip-dial .close .s { fill: var(--red); }
+.ip .ip-dial .newTab .s { fill: var(--accent); }
+.ip .ip-dial .reopen .s { fill: var(--nk-ink); }
+
+.ip :is(.slate) { --space: var(--t-graphite); }
+.ip :is(.blue) { --space: var(--t-blue); }
+.ip :is(.teal) { --space: var(--t-teal); }
+
+/* ---- The phone ---- */
+.ip-body { position: relative; grid-area: 1 / 2; align-self: center; width: var(--wide); aspect-ratio: 398 / 818; }
+.ip-dev { position: absolute; left: 0; top: 0; width: 398px; height: 818px; border-radius: 64px; background: #0c0c0e; box-shadow: 0 0 0 1.5px #8d8a86, 0 0 0 3px #3b3a3a, 0 44px 70px -34px rgb(0 0 0 / .5), 0 14px 28px -12px rgb(0 0 0 / .25); transform: scale(var(--s, .76)); transform-origin: 0 0; }
+.ip-dev::before, .ip-dev::after { content: ""; position: absolute; z-index: -1; width: 5px; border-radius: 2px; background: #55524f; }
+.ip-dev::before { left: -6px; top: 178px; height: 58px; box-shadow: 0 74px 0 #55524f; }
+.ip-dev::after { right: -6px; top: 210px; height: 92px; }
+.ip-screen { position: absolute; inset: 11px; overflow: hidden; border-radius: 53px; background: var(--frame); font-size: 15px; line-height: 20px; touch-action: pan-y; -webkit-touch-callout: none; }
+.ip-island { position: absolute; left: 50%; top: 23px; width: 118px; height: 35px; margin-left: -59px; border-radius: 18px; background: #000; pointer-events: none; }
+.ip-wash { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--space) 13%, transparent), color-mix(in srgb, var(--space) 5%, transparent) 38%, transparent 62%); }
+.ip-status { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; height: 54px; padding: 6px 26px 0 44px; font: 600 17px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--nk-ink); pointer-events: none; }
+.ip-status svg { width: 74px; height: 16px; }
+.ip-status circle, .ip-status .full { fill: currentColor; stroke: none; }
+.ip-status .rim { opacity: .45; }
+.ip-home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--nk-ink); pointer-events: none; }
+
+/* The page, its bar and what moves aside with them */
+.ip-side { position: absolute; inset: 0; will-change: transform; }
+.ip-cards { position: absolute; left: 6px; top: 54px; width: 364px; height: 650px; }
+.ip-card { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 .5px var(--nk-edge-out), 0 2px 6px rgb(0 0 0 / .07); color: var(--nk-ink); }
+.ip-card.up { z-index: 2; box-shadow: 0 0 0 .5px var(--nk-edge-out), 0 9px 13px rgb(0 0 0 / .13); }
+.ip-card[hidden] { display: none; }
+.ip-card::after { content: ""; position: absolute; inset: 0; background: var(--shade); opacity: var(--dim-by, 0); pointer-events: none; }
+.ip-bar { position: absolute; left: 0; right: 0; top: 704px; height: 58px; color: var(--p2); }
+.ip-btn, .ip-more { position: absolute; top: 8px; display: grid; place-items: center; width: 46px; height: 42px; cursor: pointer; }
+.ip-btn { left: 6px; touch-action: pan-y; }
+.ip-more { right: 6px; cursor: default; }
+.ip-btn svg { width: 25px; height: 25px; }
+.ip-more svg { width: 24px; height: 24px; }
+.ip-pill { position: absolute; left: 58px; top: 8px; width: 260px; height: 42px; overflow: hidden; border-radius: 13px; background: color-mix(in srgb, var(--nk-ink) 5.5%, transparent); color: var(--nk-ink); cursor: grab; touch-action: none; }
+.ip.held, .ip.held * { cursor: grabbing !important; }
+.ip-grab { position: absolute; left: 50%; top: 4px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: var(--p3); }
+.ip-h { position: absolute; inset: 0 34px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; white-space: nowrap; }
+.ip-h[hidden] { display: none; }
+.ip-h > span { overflow: hidden; text-overflow: ellipsis; }
+.ip-h .fav { width: 17px; height: 17px; border-radius: 4px; }
+.ip-h.empty { color: var(--p2); }
+.ip-h.empty .fav { display: none; }
+.ip-re { position: absolute; right: 12px; top: 12px; width: 18px; height: 18px; color: var(--p3); }
+.ip-edge { position: absolute; left: 0; top: 54px; width: 26px; height: 650px; cursor: ew-resize; touch-action: pan-y; }
+.ip.is-open .ip-edge { left: 6px; width: 60px; height: 720px; cursor: pointer; }
+
+.ip-note { position: absolute; z-index: 3; left: 50%; bottom: 14px; display: flex; align-items: center; gap: 14px; height: 40px; max-width: 340px; padding: 0 8px 0 18px; border-radius: 20px; background: rgb(0 0 0 / .82); color: #fff; font-size: 14px; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(-50%, 14px); transition: opacity .2s, transform var(--land), visibility 0s .2s; }
+.ip-note.up { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.ip-note span { overflow: hidden; text-overflow: ellipsis; }
+.ip-note b { padding: 9px 10px; color: #7faefb; font-weight: 600; cursor: pointer; }
+
+/* The column under it */
+.ip-col { position: absolute; left: 0; top: 54px; bottom: 0; width: 313px; overflow: hidden; visibility: hidden; touch-action: pan-y; }
+.ip-track { display: flex; height: 100%; }
+.ip-panel { flex: none; width: 100%; padding: 14px 0 0; }
+.ip-name { display: flex; align-items: center; gap: 9px; height: 40px; margin: 0 20px; color: var(--nk-ink); }
+.ip-name svg { width: 25px; height: 25px; color: var(--space); stroke-width: 1.9; }
+.ip-name b { flex: 1; font: 700 31px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; }
+.ip-name small { color: var(--p3); font-size: 14px; }
+.ip-pins { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 14px 10px; padding-top: 24px; }
+.ip-pins::before { content: ""; position: absolute; left: 6px; right: 0; top: 7px; height: 2px; border-radius: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--space) 60%, transparent), transparent 72%); }
+.ip-pins span { display: grid; place-items: center; height: 46px; border-radius: 12px; background: color-mix(in srgb, var(--nk-ink) 4.5%, transparent); }
+.ip-pins .fav { width: 21px; height: 21px; border-radius: 5px; }
+.ip-row { position: relative; display: flex; align-items: center; gap: 13px; height: 44px; margin: 0 14px 5px; padding: 0 14px; border-radius: 13px; color: var(--p2); font-size: 15.5px; cursor: pointer; }
+.ip-row > span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ip-row svg { width: 20px; height: 20px; }
+.ip-row .fav { border-radius: 5px; }
+.ip-row svg:last-child:not(:first-child) { width: 17px; height: 17px; color: var(--p3); }
+.ip-row.cur { background: var(--raised); box-shadow: 0 0 0 .5px var(--nk-sel), 0 1px 2px rgb(0 0 0 / .1); color: var(--nk-ink); font-weight: 600; }
+.ip-foot { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; align-items: center; gap: 21px; height: 58px; padding: 0 14px 0 16px; color: var(--p2); }
+.ip-foot svg { width: 22px; height: 22px; }
+.ip-dots { flex: 1; display: flex; gap: 7px; }
+.ip-dots i { width: calc(7px + 12px * var(--k, 0)); height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--space) calc(30% + 70% * var(--k, 0)), transparent); }
+
+/* The dial, its chip and the shade under them */
+.ip-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.ip-dial, .ip-touch { position: absolute; inset: 0; width: 376px; height: 796px; overflow: visible; pointer-events: none; }
+.ip-dial { opacity: 0; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .18)); }
+.ip-dial .m { fill: var(--glass); stroke: var(--hair); stroke-width: 1; }
+.ip-dial .s { stroke: none; opacity: 0; }
+.ip-dial .l { color: color-mix(in srgb, var(--on, #fff) calc(var(--k, 0) * 100%), var(--nk-ink)); }
+.ip-dial .reopen .l { color: color-mix(in srgb, var(--card) calc(var(--k, 0) * 100%), var(--nk-ink)); }
+.ip-dial .l use { stroke: currentColor; stroke-width: 2; }
+.ip-dial text { fill: currentColor; stroke: none; font: 600 13.5px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; text-anchor: middle; }
+.ip-dial .n rect { fill: var(--nk-ink); stroke: var(--card); stroke-width: 1.5; }
+.ip-dial .n text { fill: var(--card); font-size: 11.5px; }
+.ip-chip { position: absolute; left: 50%; top: 502px; display: grid; align-items: center; height: 40px; width: max-content; max-width: 344px; padding: 0 16px; border-radius: 20px; background: var(--glass); box-shadow: 0 0 0 .5px var(--hair), 0 6px 14px rgb(0 0 0 / .14); color: var(--nk-ink); opacity: 0; transform: translateX(-50%); pointer-events: none; }
+.ip-chip > span { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-align: center; white-space: nowrap; text-overflow: ellipsis; opacity: 0; }
+.ip-chip .any, .ip-chip .tip { color: color-mix(in srgb, var(--nk-ink) 62%, transparent); font-weight: 500; font-size: 14px; }
+.ip-chip .tip, .ip-chip.tips > span { display: none; }
+.ip-chip.tips .tip { display: block; }
+.ip-chip b { font-weight: 600; }
+.ip-chip em { color: color-mix(in srgb, var(--nk-ink) 62%, transparent); font-style: normal; }
+.ip-chip i { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--red); }
+.ip-chip .reopen i { background: var(--nk-ink); }
+.ip-chip .newTab i { background: var(--accent); }
+
+/* The address, open over the page */
+.ip-blank { display: grid; justify-items: center; align-content: start; padding-top: 48px; }
+.ip-blank small { justify-self: start; margin: 34px 20px 12px; color: var(--p2); font-size: 13px; }
+.ip-blank > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; padding: 0 20px; }
+.ip-blank > div span { display: grid; justify-items: center; gap: 9px; padding: 16px 0 13px; border-radius: 14px; background: color-mix(in srgb, var(--nk-ink) 4.5%, transparent); font-size: 13px; line-height: 1; }
+.ip-blank .fav { width: 26px; height: 26px; border-radius: 6px; }
+.ip-field { position: absolute; left: 0; right: 0; bottom: 0; visibility: hidden; transform: translateY(100%); color: var(--nk-ink); }
+.ip-marks { margin: 0 8px 8px; padding: 12px 8px 8px; border-radius: 18px; background: var(--raised); box-shadow: 0 0 0 .5px var(--nk-edge-out), 0 10px 24px rgb(0 0 0 / .12); }
+.ip-marks small { display: block; margin: 0 8px 4px; color: var(--p2); font-size: 12.5px; }
+.ip-marks .ip-row { height: 42px; margin: 0; padding: 0 8px; color: var(--nk-ink); }
+.ip-type { display: flex; align-items: center; gap: 10px; height: 46px; margin: 0 8px 8px; padding: 0 14px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 .5px var(--nk-edge-out); color: var(--p2); font-size: 16px; }
+.ip-type svg { width: 19px; height: 19px; }
+.ip-type i { width: 2px; height: 21px; margin-right: -8px; border-radius: 1px; background: var(--accent); }
+.ip-keys { padding: 9px 4px 46px; background: color-mix(in srgb, var(--nk-ink) 13%, var(--frame)); }
+.ip-keys div { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+.ip-keys b { display: grid; place-items: center; width: 31.2px; height: 42px; border-radius: 6px; background: var(--raised); box-shadow: 0 1px 0 rgb(0 0 0 / .26); color: var(--nk-ink); font-size: 21px; font-weight: 400; }
+.ip-keys b.wide { flex: 1; font-size: 15px; }
+.ip-keys b.mid { width: 84px; font-size: 15px; }
+.ip-keys b.go { background: var(--accent); color: var(--on-accent); }
+
+.ip-touch path { stroke: none; }
+.ip-touch stop { stop-color: var(--space); }
+.ip-touch circle { fill: var(--space); stroke: #fff; stroke-width: 3; opacity: 0; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .4)); }
+
+/* ---- The drawings on the cards ---- */
+.ip-mini { width: 120px; height: 50px; overflow: hidden; color: var(--ink); stroke-width: 1.6; }
+.nk ~ .tray .slot .well:has(> .ip-mini) { display: grid; place-items: center; overflow: hidden; }
+.ip-mini .q { fill: var(--tile); stroke: var(--hair); stroke-width: 1; }
+.ip-mini .k { fill: color-mix(in srgb, var(--accent) 24%, transparent); stroke: var(--accent); stroke-width: 1; }
+.ip-mini .a { fill: none; stroke: var(--accent); stroke-width: 2; }
+.ip-mini .d { fill: var(--accent); stroke: none; }
+.ip-mini .r { stroke: var(--hair); stroke-width: 3; }
+.ip-mini .pg { fill: var(--card); stroke: var(--hair); stroke-width: 1; }
+.ip-mini .b1 { fill: color-mix(in srgb, var(--t-blue) 22%, transparent); stroke: none; }
+.ip-mini .b2 { fill: color-mix(in srgb, var(--t-teal) 30%, transparent); stroke: none; }
+.ip-mini { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+#ip-slots { --n: 4; }
+
+/* ---- The pages in it ---- */
+.ipp { font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+.ipp h4, .ipp h5, .ipp p, .ipp ul, .ipp ol, .ipp dl, .ipp dd { margin: 0; padding: 0; }
+.ipp ul, .ipp ol { list-style: none; }
+.ipp h4 { font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.ipp small { font-size: 12.5px; }
+.ipp-in { padding: 20px 20px 0; }
+.ipp-in > p { margin-top: 10px; color: color-mix(in srgb, currentColor 68%, transparent); }
+.ipp-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 54px; padding: 0 18px; border-bottom: 1px solid color-mix(in srgb, currentColor 11%, transparent); font-size: 15px; }
+.ipp-bar > svg { width: 21px; height: 21px; }
+.ipp-bar > span:last-child:not(:first-child) { color: color-mix(in srgb, currentColor 58%, transparent); font-size: 13.5px; }
+
+.ipp-salad.ip-card { background: var(--pn-bg); color: var(--pn-ink); }
+.ipp-salad img { display: block; width: 528px; height: 352px; margin: -58px 0 -58px -82px; clip-path: inset(58px 82px); }
+.ipp-salad small { color: var(--pn-green); font-weight: 600; }
+.ipp-salad h4 { margin-top: 5px; font: 700 28px/1.08 var(--pn-serif); }
+.ipp-salad dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin: 16px 0 14px; padding: 11px 0; border-block: 1px solid var(--pn-line); }
+.ipp-salad dt { color: var(--pn-muted); font-size: 12px; }
+.ipp-salad dd { font-weight: 600; }
+.ipp-salad li { padding: 5px 0 5px 25px; background: linear-gradient(var(--pn-bg), var(--pn-bg)) 1.5px 9.5px / 12px 12px no-repeat, linear-gradient(var(--pn-muted), var(--pn-muted)) 0 8px / 15px 15px no-repeat; }
+
+.ipp-bike.ip-card { background: #f3b63f; color: #2a1c05; }
+.ipp-wheel { width: 100%; height: 214px; stroke-width: 1.5; }
+.ipp-wheel circle:first-child { stroke-width: 12; }
+.ipp-wheel .lever { stroke: #b0341f; stroke-width: 9; }
+.ipp-bike .ipp-in { height: 390px; background: #fffaf0; }
+.ipp-bike li { position: relative; padding: 12px 0 12px 44px; border-bottom: 1px solid #eadfc9; counter-increment: s; }
+.ipp-bike ol { margin-top: 10px; counter-reset: s; }
+.ipp-bike li::before { content: counter(s); position: absolute; left: 0; top: 14px; display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #2a1c05; color: #f3b63f; font-weight: 700; }
+.ipp-bike li b, .ipp-bike li span { display: block; }
+.ipp-bike li span { color: #7b6a4c; }
+
+.ipp-bread.ip-card { background: #38291f; color: #f8ecdc; }
+.ipp-bread .ipp-in { padding-top: 40px; }
+.ipp-bread small { color: #e6ad6a; font-weight: 600; }
+.ipp-bread h4 { margin-top: 6px; font: 700 37px/1.03 Georgia, "Times New Roman", serif; }
+.ipp-bread ol { margin-top: 26px; }
+.ipp-bread li { display: grid; grid-template-columns: 70px 1fr; padding: 14px 0; border-top: 1px solid rgb(248 236 220 / .16); font-size: 16px; }
+.ipp-bread li b { color: #e6ad6a; font-variant-numeric: tabular-nums; }
+
+.ipp-weather.ip-card { background: linear-gradient(180deg, #4a8fd0, #a6cdeb 72%, #dcebf5); color: #fff; }
+.ipp-weather svg { width: 27px; height: 27px; stroke: none; }
+.ipp-now { padding: 48px 0 34px; text-align: center; }
+.ipp-now > * { display: block; }
+.ipp-now span { font-size: 21px; font-weight: 500; }
+.ipp-now b { margin: 6px 0 4px 18px; font-size: 92px; font-weight: 200; line-height: 1; letter-spacing: -.04em; }
+.ipp-now small { font-size: 16px; }
+.ipp-hours, .ipp-days { margin: 0 14px 10px !important; border-radius: 16px; background: rgb(28 74 120 / .3); }
+.ipp-hours { display: flex; justify-content: space-between; padding: 14px 16px !important; }
+.ipp-hours span { display: grid; justify-items: center; gap: 7px; }
+.ipp i { font-style: normal; }
+.ipp-days { padding: 4px 16px !important; }
+.ipp-days li { display: grid; grid-template-columns: 1fr 30px 34px 78px 34px; align-items: center; gap: 6px; height: 50px; }
+.ipp-days li + li { border-top: 1px solid rgb(255 255 255 / .2); }
+.ipp-days s { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #a5e0d0, #ffd76b); }
+.ipp-days b { text-align: right; }
+
+.ipp-ferry.ip-card { background: #f4f8f8; color: #0f2e35; }
+.ipp-way { background: #0e6570; color: #fff; }
+.ipp-way small { display: block; padding: 22px 20px 0; color: #a9dcdc; }
+.ipp-way h4 { padding: 4px 20px 0; }
+.ipp-way svg { width: 100%; height: 74px; margin-top: 10px; stroke: none; fill: #f4f8f8; }
+.ipp-way .boat { fill: #ffc65a; stroke: none; }
+.ipp-ferry li { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; height: 58px; margin: 0 20px; border-bottom: 1px solid #d5e2e2; }
+.ipp-ferry li b { font-size: 19px; font-variant-numeric: tabular-nums; }
+.ipp-ferry li i { color: #5c7a7f; }
+.ipp-ferry .next i { padding: 5px 11px; border-radius: 13px; background: #0e6570; color: #fff; font-weight: 600; }
+
+.ipp-map.ip-card { background: #efe9dc; color: #2b2a26; }
+.ipp-map > svg { width: 100%; height: 100%; stroke: #fff; stroke-width: 8; }
+.ipp-map .big { stroke: #f8d98f; stroke-width: 14; }
+.ipp-map .water { fill: #a9d3df; stroke: none; }
+.ipp-map .park { fill: #c4dcb0; stroke: none; }
+.ipp-map .line { stroke: #2f6feb; stroke-width: 7; stroke-dasharray: 1 13; }
+.ipp-map .pin path { fill: #d2435a; stroke: none; }
+.ipp-map .pin circle { fill: #fff; stroke: none; }
+.ipp-map .me { fill: #2f6feb; stroke: #fff; stroke-width: 4; }
+.ipp-find { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 15px; border-radius: 23px; background: #fff; box-shadow: 0 3px 10px rgb(0 0 0 / .16); color: #74716a; font-size: 15px; }
+.ipp-find svg { width: 19px; height: 19px; }
+.ipp-card { position: absolute; left: 14px; right: 14px; bottom: 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 14px 14px 14px 18px; border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
+.ipp-card b { font-size: 17px; }
+.ipp-card span { grid-row: 2; color: #74716a; font-size: 13.5px; }
+.ipp-card i { grid-area: 1 / 2 / 3 / 3; padding: 10px 16px; border-radius: 19px; background: #2f6feb; color: #fff; font-weight: 600; }
+
+.ipp-hotel.ip-card { background: #fbf5ec; color: #2d2233; }
+.ipp-hotel > svg { width: 100%; height: 250px; background: linear-gradient(180deg, #f6b183, #fbdcb4); stroke: none; }
+.ipp-hotel .sun { fill: #fff3d6; }
+.ipp-hotel .far { fill: #d98a72; }
+.ipp-hotel .house { fill: #fdf6ea; }
+.ipp-hotel .roof { fill: #a8432e; }
+.ipp-hotel .panes { fill: #6e8ba0; }
+.ipp-hotel .lit { fill: #ffcf67; }
+.ipp-hotel small { color: #a8432e; font-weight: 600; }
+.ipp-hotel h4 { margin-top: 4px; font: 700 31px/1.08 Georgia, "Times New Roman", serif; }
+.ipp-hotel dl { margin: 16px 0 20px; }
+.ipp-hotel dl div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #e9ddcb; }
+.ipp-hotel dt { color: #86788b; }
+.ipp-hotel dd { font-weight: 600; }
+.ipp-press { display: grid; place-items: center; height: 46px; border-radius: 23px; background: #2d2233; color: #fff; font-weight: 600; }
+
+.ipp-tram.ip-card { background: #fff; color: #24211a; }
+.ipp-tram .ipp-bar { justify-content: start; height: 86px; background: #f7c51d; border: 0; font-size: 19px; line-height: 1.2; }
+.ipp-tram .ipp-bar i { display: grid; place-items: center; width: 54px; height: 46px; border-radius: 10px; background: #24211a; color: #f7c51d; font-size: 25px; font-weight: 700; }
+.ipp-tram .ipp-bar small { display: block; font-size: 14px; font-weight: 400; }
+.ipp-tram ol { padding: 14px 20px 0 !important; }
+.ipp-tram li { position: relative; display: flex; justify-content: space-between; align-items: center; height: 59px; padding-left: 36px; font-size: 17px; }
+.ipp-tram li::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 5px; background: #f7c51d; }
+.ipp-tram li:first-child::before { top: 50%; }
+.ipp-tram li:last-child::before { bottom: 50%; }
+.ipp-tram li::after { content: ""; position: absolute; left: 4px; width: 15px; height: 15px; box-sizing: border-box; border: 4px solid #24211a; border-radius: 50%; background: #fff; }
+.ipp-tram li i { color: #7d7667; font-size: 13.5px; }
+.ipp-tram .here { font-weight: 700; }
+.ipp-tram .here::after { background: #d2435a; }
+
+.ipp-plan h4 { font-size: 23px; }
+.ipp-plan h5, .ipp-notes h5 { margin-top: 22px; font-size: 16px; }
+.ipp-plan li { position: relative; padding: 7px 0 7px 30px; }
+.ipp-plan li::before { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid var(--p3); border-radius: 5px; }
+.ipp-plan .ok { color: var(--p2); }
+.ipp-plan .ok::before { border: 0; background: var(--t-graphite); }
+.ipp-plan .ok::after { content: ""; position: absolute; left: 6px; top: 11px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+
+.ipp-notes.ip-card { background: #fdf3c9; color: #40360f; }
+.ipp-notes article { padding: 0 0 20px; border-bottom: 1px solid rgb(64 54 15 / .15); }
+.ipp-notes h5 { margin-bottom: 5px !important; font-size: 19px; }
+.ipp-notes p { font-size: 16.5px; line-height: 1.5; }
+
+.ipp-day { position: relative; padding: 14px 16px 0 !important; }
+.ipp-day p { height: 82px; padding: 0 0 0 40px; background: linear-gradient(var(--p3), var(--p3)) 40px 9px / 100% 1px no-repeat; text-indent: -40px; color: var(--p2); font-size: 13px; line-height: 18px; }
+.ipp-day span { position: absolute; left: 60px; right: 16px; padding: 8px 12px; border-radius: 9px; background: color-mix(in srgb, var(--c) 18%, var(--card)); box-shadow: inset 3px 0 0 var(--c); font-weight: 600; }
+.ipp-day .a { --c: var(--t-graphite); top: 105px; height: 38px; }
+.ipp-day .b { --c: var(--t-blue); top: 187px; height: 120px; }
+.ipp-day .c { --c: var(--t-green); top: 351px; height: 78px; }
+.ipp-day .d { --c: var(--t-amber); top: 474px; height: 60px; }
+
+/* ---- Where there is room: the phone in the middle, what it shows at its left, and the four to choose from at its right ---- */
+@container (min-width: 821px) {
+  .nk.ip { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); padding-inline: clamp(24px, 3.8cqw, 40px); border-radius: 10px; }
+  .nk.ip ~ .tray { position: absolute; left: calc(50% + var(--wide) / 2 + clamp(26px, 4.6cqw, 52px)); right: clamp(24px, 3.8cqw, 40px); top: 50%; display: block; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: translateY(-50%); }
+  .nk.ip ~ .tray .caught { display: none; }
+  .nk.ip ~ .tray .slots { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .nk.ip ~ .tray .slot { flex-direction: row; align-items: center; gap: 13px; }
+  .nk.ip ~ .tray .slot .well { flex: none; width: 92px; height: 50px; }
+  .nk.ip ~ .tray .lbl { justify-content: start; font-size: .9375rem; }
+}
+
+/* ---- Narrower ---- */
+@container (max-width: 800px) {
+  .nk.ip { column-gap: 22px; padding-inline: 22px 26px; }
+  .ip-tell p { font-size: .9375rem; }
+}
+@container (max-width: 600px) {
+  .nk.ip { grid-template: auto auto / minmax(0, 1fr); justify-items: center; row-gap: 20px; height: auto; padding: 24px 9px 22px; }
+  .ip-tell { align-self: start; justify-self: stretch; padding: 0 13px; }
+  .ip-tell h3 { margin-bottom: 5px; font-size: 1.375rem; }
+  .ip-body { grid-area: 2 / 1; width: min(376px, 100%); height: auto; }
+  .ip-mini { width: 100%; }
+}
+
+/* ---- With less motion asked for: one thing fades into the other ---- */
+.ip.calm .ip-panel { transition: opacity .2s; }
+.ip.calm .ip-track { display: block; position: relative; }
+.ip.calm .ip-panel { position: absolute; inset: 0; opacity: 0; }
+.ip.calm .ip-panel.here { opacity: 1; }
+.ip.calm .ip-note { transform: translate(-50%, 0); transition: opacity .2s; }
+@media (min-width: 860px) {
+  @container (max-width: 600px) { .ip-body { width: min(376px, 100%, (100dvh - 330px) * 398 / 818); } }   /* a narrow window beside the column still holds the whole phone */
+}

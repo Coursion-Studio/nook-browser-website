@@ -77,7 +77,7 @@
     let turn = null, timer = 0
 
     function letGo() {
-      if (!turn || turn.done) return
+      if (!turn || turn.done || !turn.on) return
       turn.done = true
       o.settle(landing(turn.at, turn.dx, turn.step))
     }

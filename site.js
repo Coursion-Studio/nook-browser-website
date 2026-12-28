@@ -23,7 +23,7 @@
 
   const still = matchMedia('(prefers-reduced-motion: reduce)')
 
-  // The colour round the page, and the windows drawn in the list of themes, follow the theme and the side.
+  // The colour round the page, and the themes in the list, follow the theme and the side.
   function dress() {
     const chosen = look.look === 'automatic' ? '' : look.look
     const put = (one, address) => {
@@ -31,7 +31,7 @@
       if (one.getAttribute(name) !== address) one.setAttribute(name, address)
     }
     for (const one of document.querySelectorAll('[data-icon]')) put(one, (chosen || one.dataset.icon) === 'dark' ? 'icon-dark.svg' : 'icon.svg')
-    for (const one of document.querySelectorAll('.thc .win')) one.dataset.look = look.side
+    for (const one of document.querySelectorAll('.evt [data-theme]')) one.dataset.look = look.side
     round()
     setTimeout(round, 700)   // where the colours change little by little, once they have
   }
@@ -40,8 +40,7 @@
     for (const one of document.querySelectorAll('meta[name="theme-color"]')) one.content = frame
   }
 
-  const chooser = $('chooser')
-  const sides = [$('looks'), $('side')].filter(Boolean)
+  const chooser = $('chooser'), side = $('side')
 
   if (look) {
     dress()
@@ -56,34 +55,18 @@
     else change()
   }
 
-  if (look && sides.length) {
-    let marked = null
-    const mark = () => {
-      if (look.look === marked) return
-      marked = look.look
-      for (const set of sides) for (const input of set.querySelectorAll('input')) input.checked = input.value === marked
+  if (look && side) {
+    for (const input of side.querySelectorAll('input')) {
+      input.checked = input.value === look.look
+      input.addEventListener('change', () => wear({ look: input.value }))
     }
-    for (const set of sides) {
-      for (const input of set.querySelectorAll('input')) input.addEventListener('change', () => wear({ look: input.value }))
-      set.hidden = false
-    }
-    mark()
-    document.addEventListener('nook-look', mark)
+    side.hidden = false
   }
 
   if (look && chooser) {
-    const line = $('theme-line')
-
-    function name(input) {
-      const strong = document.createElement('strong')
-      strong.textContent = input.parentElement.querySelector('.choice-name').textContent
-      line.replaceChildren(strong, ' ', input.dataset.line)
-    }
-
     for (const input of chooser.querySelectorAll('input')) {
       input.checked = input.value === look.theme
-      if (input.checked) name(input)
-      input.addEventListener('change', () => { name(input); wear({ theme: input.value }) })
+      input.addEventListener('change', () => wear({ theme: input.value }))
     }
     chooser.hidden = false
   }

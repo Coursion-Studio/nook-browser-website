@@ -1,7 +1,6 @@
-// What can be done in each tab, and what each plays once when you stop on it: a page with its ads gone, an article out of
-// its page, the spaces, tabs tidied, a second page, twenty tabs falling asleep, a film that comes along, an extension, a tab that
-// is on all three devices, the themes. How a play starts, waits and is handed over is in stage.js. Nothing here is kept or
-// sent anywhere.
+// What can be done in each tab, and what each plays once when you stop on it: a page with its ads gone, the spaces, tabs
+// tidied, twenty tabs falling asleep, an extension, what comes over from another browser, a tab that is on all three devices,
+// and everything Nook does. How a play starts, waits and is handed over is in stage.js. Nothing here is kept or sent anywhere.
 
 (function () {
   'use strict'
@@ -51,33 +50,7 @@
   }).observe($('page'))
 
   // The curves and the tweens the small windows below move by.
-  const bez = (x1, y1, x2, y2) => x => {
-    if (x <= 0) return 0
-    if (x >= 1) return 1
-    let t = x
-    for (let i = 0; i < 8; i++) {
-      const cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t - x
-      const dx = 3 * (1 - t) * (1 - t) * x1 + 6 * (1 - t) * t * (x2 - x1) + 3 * t * t * (1 - x2)
-      if (Math.abs(cx) < 1e-5 || !dx) break
-      t -= cx / dx
-    }
-    return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t
-  }
-  const calm = bez(.22, .8, .28, 1)
-  const seg = (t, a, b) => t <= a ? 0 : t >= b ? 1 : calm((t - a) / (b - a))
   const mix = (a, b, p) => a + (b - a) * p
-  function tween(from, to, ms, fn) {
-    if (still.matches) { fn(to); return () => {} }
-    const t0 = performance.now()
-    let id = 0
-    const step = now => {
-      const p = calm(Math.min(1, (now - t0) / ms))
-      fn(Array.isArray(from) ? from.map((f, i) => mix(f, to[i], p)) : mix(from, to, p))
-      if (p < 1) id = requestAnimationFrame(step)
-    }
-    id = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(id)
-  }
 
   // Nook's springs, as SwiftUI's spring(response, dampingFraction): a curve, how long it takes to settle, and the same as a CSS linear() easing.
   function springOf(response, damping) {
@@ -121,11 +94,6 @@
     }, () => {})
   }
   window.nookMotion = { sprung, springly, calmSpring, listSpring, opened }
-
-  const within = (thing, box) => {
-    const a = thing.getBoundingClientRect(), b = box.getBoundingClientRect()
-    return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }
-  }
 
   // ---- Shield: nine pieces of noise on a recipe page. Each flies into its own card in the tray, and each card puts it back ----
 
@@ -317,37 +285,6 @@
     rest()
   }, settle, settle, { free: true })
   settle()
-
-  // ---- Reader view: a page buried in its menu, rail, ads and bars; the book key lifts the story out, and the tray says how much of it was story ----
-
-  {
-    const tab = $('reader-view'), page = tab.querySelector('.rv-page'), keys = [...tab.querySelectorAll('.rv-key')], big = $('rv-big')
-    const num = big.querySelector('b'), said = big.querySelector('.said'), slots = [...tab.querySelectorAll('.slot')]
-    let p = 0, cancel = () => {}
-    function paint(v) {
-      p = v
-      page.style.setProperty('--p', v.toFixed(4))
-      num.textContent = Math.round(25 + 75 * v) + '%'
-      said.textContent = v > .5 ? 'story, was 25%' : 'is the story'
-      const on = v > .5
-      for (const key of keys) key.setAttribute('aria-pressed', String(on))
-      big.setAttribute('aria-pressed', String(on))
-      slots[0].setAttribute('aria-checked', String(!on))
-      slots[1].setAttribute('aria-checked', String(on))
-    }
-    const to = v => { cancel(); cancel = tween(p, v, 620, paint) }
-    const set = v => { cancel(); paint(v) }
-    for (const slot of slots) slot.addEventListener('click', () => to(+slot.dataset.to))
-    for (const one of [...keys, big]) one.addEventListener('click', () => to(p > .5 ? 0 : 1))
-    const begin = () => set(still.matches ? 1 : 0)
-    show('reader-view', async ({ wait, press, rest }) => {
-      await wait(300)
-      await press(keys.find(key => key.offsetParent) || big, () => to(1))
-      await wait(1500)
-      rest()
-    }, begin, () => set(1))
-    begin()
-  }
 
   // ---- Spaces: eighteen tabs in one column, then Work, Home and Travel, each with its own tint and its own mail login: one by its dot, two by a swipe ----
 
@@ -685,97 +622,6 @@
     begin()
   }
 
-  // ---- Split view: three flips between two tabs to copy a ferry time, then the tab is dragged beside the page and the flips are none ----
-
-  {
-    const tab = $('split-view'), stage = tab.querySelector('.sv-stage'), seam = tab.querySelector('.sv-seam')
-    const ta = tab.querySelector('.sv-t[data-p="a"]'), tb = tab.querySelector('.sv-t[data-p="b"]'), pa = tab.querySelector('.sv-a')
-    const ra = tab.querySelector('.sv-r-t[data-p="a"]'), rb = tab.querySelector('.sv-r-t[data-p="b"]'), seen = (t, r) => t.offsetParent && !t.closest('.nk[data-fold="shut"]') ? t : r
-    const panes = [...tab.querySelectorAll('.sv-pane')], slots = [...tab.querySelectorAll('.slot')]
-    const n = $('sv-n'), said = $('sv-said'), typed = $('sv-typed'), fill = tab.querySelector('.sv-fill')
-    const address = tab.querySelector('.nk-pill span'), phoneAddr = tab.querySelector('.nk-ppill span:not(.beg)'), phoneFav = tab.querySelector('.nk-ppill .fav use')
-    const first = { k: 'ferry', w: .5, sp: 0, flip: false, flips: 0, was: 3 }
-    const last = { k: 'ferry', w: .58, sp: 1, typed: '17:10', was: 3 }
-    let st = last, cancel = () => {}
-    const put = (el, k, v) => el.style.setProperty(k, (+v).toFixed(4))
-    function paint(s) {
-      st = s
-      put(stage, '--w', mix(1, s.w, s.sp)); put(stage, '--so', s.sp)
-      put(stage, '--ao', s.sp > 0 ? 1 : (s.flip ? 0 : 1)); put(stage, '--bo', s.sp > 0 ? s.sp : (s.flip ? 1 : 0))
-      stage.classList.toggle('sv-full', s.sp === 0)
-      put(stage, '--do', s.drop || 0); put(stage, '--go', s.g || 0)
-      if (s.gx != null) { stage.style.setProperty('--gx', s.gx + 'px'); stage.style.setProperty('--gy', s.gy + 'px') }
-      for (const one of panes) one.dataset.on = String(one.dataset.k === s.k)
-      const onA = !s.flip || s.sp > 0, beside = s.sp > .5 && s.k === 'ferry'
-      const was = ta.classList.contains('cur') ? ta : tb
-      ta.classList.toggle('cur', onA); ra.classList.toggle('cur', onA)
-      tb.classList.toggle('cur', !onA); rb.classList.toggle('cur', !onA)
-      const now = onA ? ta : tb
-      if (was !== now) opened(now.closest('.nk-col'), now, was.getBoundingClientRect(), false)
-      ta.classList.toggle('side', beside); tb.classList.toggle('side', beside)
-      rb.classList.toggle('lit', beside)
-      pa.classList.toggle('front', s.sp > .5)
-      const where = onA ? 'notes.example' : 'ferries.example'
-      if (address.textContent !== where) {
-        address.textContent = phoneAddr.textContent = where
-        phoneFav.setAttribute('href', onA ? '#f-notes' : '#f-ferry')
-      }
-      const flips = s.flips || 0
-      n.textContent = s.sp > .5 ? '0' : flips
-      said.textContent = s.sp > .5 ? (s.was ? 'flips, was ' + s.was : 'flips') : 'tab flips'
-      typed.textContent = s.typed || ''
-      put(stage, '--caret', s.caret || 0)
-      fill.dataset.done = String((s.typed || '').length === 5)
-      for (const one of slots) one.setAttribute('aria-checked', String(s.sp > .5 ? one.dataset.k === s.k : one.dataset.k === 'one'))
-    }
-    const set = s => { cancel(); paint(s) }
-    for (const one of slots) one.addEventListener('click', () => {
-      cancel()
-      const k = one.dataset.k, a = st.sp
-      if (k === 'one') cancel = tween(a, 0, 460, v => paint({ ...st, sp: v, flip: false, flips: 3 }))
-      else { paint({ ...st, k, was: 3 }); cancel = tween(a, 1, 460, v => paint({ ...st, sp: v })) }
-    })
-    const held = show('split-view', async ({ wait, press, carry, rest }) => {
-      const flip = count => paint({ ...first, flips: count, flip: count % 2 === 1 })
-      const dropAt = () => { const r = stage.getBoundingClientRect(); return { x: r.width * .62 + 30 - 24, y: r.height * .4 + 12 - 14 } }
-      const A = seen(ta, ra), B = seen(tb, rb)
-      const from = within(B, stage)
-      await wait(300)
-      await press(B, () => flip(1))
-      await press(A, () => flip(2), .5, .5, 380)
-      await press(B, () => flip(3), .5, .5, 380)
-      await wait(100)
-      const at = { x: from.x, y: from.y }
-      const handle = { getBoundingClientRect() { const r = stage.getBoundingClientRect(); return { left: r.left + at.x + 24, top: r.top + at.y + 14, width: 0, height: 0 } } }
-      await carry(handle, 650, part => {
-        const to = dropAt()
-        at.x = mix(from.x, to.x, part); at.y = mix(from.y, to.y, part)
-        paint({ ...first, flips: 3, flip: true, g: 1, gx: at.x, gy: at.y, drop: Math.min(seg(part, .1, .6), 1 - seg(part, .92, 1)) })
-      }, .5, .5, 150)
-      const moved = { ...first, flips: 3, flip: true }
-      cancel = tween(0, 1, 600, v => paint({ ...moved, sp: v, g: 0, drop: 0 }))
-      let w = .5
-      const line = { getBoundingClientRect() { const r = stage.getBoundingClientRect(); return { left: r.left + r.width * w + 1, top: r.top + r.height * .5, width: 0, height: 0 } } }
-      await carry(line, 450, part => { w = mix(.5, .58, part); paint({ ...first, flips: 3, flip: true, sp: 1, w, was: 3 }) }, .5, .5, 600)
-      await new Promise(done => {
-        cancel = tween(0, 1, 600, v => { paint({ ...last, w: .58, typed: '17:10'.slice(0, Math.floor(v * 5.01)), caret: v < 1 ? 1 : 0 }); if (v === 1) done() })
-      })
-      set(last)
-      await wait(300)
-      rest()
-    }, () => set(still.matches ? last : first), () => set(last))
-    seam.addEventListener('pointerdown', event => {
-      held.take()
-      if (st.sp < 1) return
-      const r = stage.getBoundingClientRect()
-      const move = ev => paint({ ...st, w: Math.min(.78, Math.max(.3, (ev.clientX - r.left) / r.width)) })
-      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up) }
-      addEventListener('pointermove', move)
-      addEventListener('pointerup', up)
-    })
-    set(still.matches ? last : first)
-  }
-
   // ---- Sleeping tabs ----
 
   const sleepy = $('sleeping-tabs')
@@ -844,115 +690,6 @@
     rest()
   }, settleSleep, settleSleep)
   settleSleep()
-
-  // ---- Picture in picture: the film shrinks to a corner and rides along through Ferry times, Weather and Mail; the tray counts the tabs it came to ----
-
-  {
-    const tab = $('picture-in-picture'), pages = tab.querySelector('.pp-pages'), pip = $('pp-film'), boat = pip.querySelector('.boat')
-    const clock = pip.querySelector('.pp-clock'), bar = pip.querySelector('.pp-bar')
-    const pg = Object.fromEntries([...tab.querySelectorAll('.pg')].map(el => [el.dataset.page, el]))
-    const tabs = [...tab.querySelectorAll('.nk-t')], slots = [...tab.querySelectorAll('.slot')]
-    const count = $('pp-count'), address = tab.querySelector('.nk-pill span'), phoneAddr = tab.querySelector('.nk-ppill span:not(.beg)'), phoneFav = tab.querySelector('.nk-ppill .fav use')
-    const hosts = { film: 'sailing.example', ferry: 'harbourferry.example', weather: 'weather.example', mail: 'mail.example' }
-    const tabOf = go => { const one = tabs.find(t => t.dataset.go === go); return one.offsetParent && !one.closest('.nk[data-fold="shut"]') ? one : slots.find(t => t.dataset.go === go) }
-    const m = { from: 'film', to: 'film', f: 1, k: 0, cx: 1, cy: 1, ft: 72, been: new Set() }
-    let dim = () => {}, fly = () => {}, drag = null
-
-    function paint() {
-      const W = pages.clientWidth, H = pages.clientHeight
-      for (const [name, el] of Object.entries(pg)) el.style.opacity = name === m.to ? m.f : name === m.from ? 1 - m.f : 0
-      const pad = W < 420 ? 12 : 20
-      let bw = W - pad * 2, bh = bw * 9 / 16
-      if (bh > H - 124) { bh = H - 124; bw = bh * 16 / 9 }
-      const big = { l: (W - bw) / 2, t: 56, w: bw, h: bh }
-      const sw = Math.min(250, Math.max(132, W * .44)), sh = sw * 9 / 16
-      const small = { l: mix(12, W - sw - 12, m.cx), t: mix(12, H - sh - 12, m.cy), w: sw, h: sh }
-      const now = { l: mix(big.l, small.l, m.k), t: mix(big.t, small.t, m.k), w: mix(big.w, small.w, m.k), h: mix(big.h, small.h, m.k) }
-      Object.assign(pip.style, { transform: 'translate(' + now.l + 'px, ' + now.t + 'px)', width: now.w + 'px', height: now.h + 'px' })
-      pip.style.setProperty('--k', m.k.toFixed(3))
-      const s = Math.floor(m.ft)
-      clock.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
-      bar.style.setProperty('--done', (m.ft / 252 * 100).toFixed(2) + '%')
-      boat.style.setProperty('--boat', (8 + ((m.ft * 3.2) % 74)).toFixed(2) + '%')
-      const at = m.f > .5 ? m.to : m.from
-      const left = tabs.find(one => one.classList.contains('cur'))
-      for (const one of tabs) { one.classList.toggle('cur', one.dataset.go === at); one.setAttribute('aria-current', String(one.dataset.go === at)) }
-      const went = tabs.find(one => one.classList.contains('cur'))
-      if (left && went && left !== went) opened(went.closest('.nk-col'), went, left.getBoundingClientRect(), false)
-      for (const one of slots) {
-        if (one.classList.contains('home')) one.setAttribute('aria-current', String(at === 'film'))
-        else { one.setAttribute('aria-checked', String(m.been.has(one.dataset.go))); one.setAttribute('aria-current', String(at === one.dataset.go)) }
-      }
-      count.textContent = m.been.size
-      if (address.textContent !== hosts[at]) {
-        address.textContent = phoneAddr.textContent = hosts[at]
-        phoneFav.setAttribute('href', '#f-' + at)
-      }
-    }
-
-    const stand = () => { dim(); fly() }
-    const set = state => { stand(); Object.assign(m, state); paint() }
-    const first = () => ({ from: 'film', to: 'film', f: 1, k: 0, cx: 1, cy: 1, been: new Set() })
-    const last = () => ({ from: 'weather', to: 'mail', f: 1, k: 1, cx: 1, cy: 0, been: new Set(['ferry', 'weather', 'mail']) })
-    function go(where) {
-      const at = m.f > .5 ? m.to : m.from
-      if (where === at) return
-      if (where !== 'film') m.been.add(where)
-      m.from = at; m.to = where; m.f = 0
-      dim(); dim = tween(0, 1, 260, v => { m.f = v; paint() })
-      fly(); fly = tween(m.k, where === 'film' ? 0 : 1, 620, v => { m.k = v; paint() })
-    }
-    for (const one of [...tabs, ...slots]) one.addEventListener('click', () => go(one.dataset.go))
-    tab.querySelector('.pp-home').addEventListener('click', event => { event.stopPropagation(); go('film') })
-
-    const begin = () => set(still.matches ? last() : first())
-    const filmShow = show('picture-in-picture', async ({ wait, press, carry, rest }) => {
-      await wait(300)
-      await press(tabOf('ferry'), () => go('ferry'), .35, .5)
-      await wait(500)
-      await press(tabOf('weather'), () => go('weather'), .35, .5, 460)
-      await wait(300)
-      await carry(pip, 700, part => { m.cy = 1 - part; paint() }, .55, .45)
-      await wait(200)
-      await press(tabOf('mail'), () => go('mail'), .35, .5, 460)
-      await wait(800)
-      rest()
-    }, begin, () => set(last()))
-
-    pip.addEventListener('pointerdown', event => {
-      if (event.target.closest('button') || m.k < .9) return
-      filmShow.take()
-      const r = pip.getBoundingClientRect(), P = pages.getBoundingClientRect()
-      drag = { dx: event.clientX - r.left, dy: event.clientY - r.top, P, w: r.width, h: r.height }
-      pip.setPointerCapture(event.pointerId)
-      fly()
-    })
-    pip.addEventListener('pointermove', event => {
-      if (!drag) return
-      const { P, w, h } = drag
-      m.cx = Math.min(1, Math.max(0, (event.clientX - drag.dx - P.left - 12) / (P.width - w - 24)))
-      m.cy = Math.min(1, Math.max(0, (event.clientY - drag.dy - P.top - 12) / (P.height - h - 24)))
-      paint()
-    })
-    pip.addEventListener('pointerup', () => {
-      if (!drag) return
-      drag = null
-      fly = tween([m.cx, m.cy], [Math.round(m.cx), Math.round(m.cy)], 420, ([x, y]) => { m.cx = x; m.cy = y; paint() })
-    })
-
-    // The film plays on while it is in view.
-    let live = 0, at = 0, seen = false
-    const tick = now => { m.ft += (now - at) / 1000; at = now; paint(); live = requestAnimationFrame(tick) }
-    const keep = () => {
-      const on = seen && !still.matches && !document.hidden
-      if (on && !live) { at = performance.now(); live = requestAnimationFrame(tick) }
-      else if (!on && live) { cancelAnimationFrame(live); live = 0 }
-    }
-    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { seen = entries[entries.length - 1].isIntersecting; keep() }).observe(tab)
-    document.addEventListener('visibilitychange', keep)
-    still.addEventListener('change', keep)
-    begin()
-  }
 
   // ---- Chrome extensions: a sign-in page, and three real ones from the store, each added with one press ----
 
@@ -1124,17 +861,34 @@
     rest()
   }, drest, drest)
 
-  // ---- Everything it does: five shelves, sifted by device, with a count for each ----
+  // ---- Everything it does: five shelves, sifted by device, with a count for each; the shortcuts and the themes are in it ----
 
   const cells = [...$('cells').querySelectorAll('.evc')], shelves = [...$('cells').querySelectorAll('.evs')], about = $('about'), sift = $('sift')
   const sum = $('ev-sum'), say = $('ev-say')
-  const whoseLine = { '': 'on all three', w: 'on Windows', m: 'on the Mac', i: 'on the iPhone' }
-  function tell(button) {
-    for (const one of cells) one.classList.toggle('shown', one === button)
-    sum.hidden = !!button
-    say.hidden = !button
-    say.textContent = button ? button.dataset.about : ''
+  const whoseLine = { '': 'across all three', w: 'on Windows', m: 'on the Mac', i: 'on the iPhone' }
+  function tell(one) {
+    for (const cell of cells) cell.classList.toggle('shown', cell === one)
+    sum.hidden = !!one
+    say.hidden = !one
+    say.textContent = one ? one.dataset.about : ''
   }
+
+  // The keys of the device looked at; before one is chosen, those of the visitor's own.
+  const board = $('board'), mine = /Mac/.test(navigator.platform) && !navigator.maxTouchPoints ? 'm' : 'w'
+  function keysOf(value) {
+    if (value !== 'i') for (const key of board.querySelectorAll('kbd')) key.textContent = (value || mine) === 'm' ? key.dataset.mac : key.dataset.pc
+    board.classList.toggle('off', value === 'i')
+  }
+  const keys = $('keys')
+  function lay(open) {
+    keys.setAttribute('aria-expanded', String(open))
+    board.hidden = !open
+  }
+  keys.addEventListener('click', () => {
+    lay(board.hidden)
+    if (!board.hidden) board.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'instant' : 'smooth' })
+  })
+
   function siftTo(value) {
     let all = 0
     for (const cell of cells) cell.classList.toggle('off', !!value && !!cell.dataset.on && !cell.dataset.on.includes(value))
@@ -1145,15 +899,19 @@
     }
     $('ev-n').textContent = all
     $('ev-on').textContent = whoseLine[value]
+    keysOf(value)
     for (const input of sift.querySelectorAll('input')) input.checked = input.value === value
   }
-  for (const button of cells) {
-    const mine = () => tell(button)
-    button.addEventListener('pointermove', event => { if (event.movementX || event.movementY) mine() })
-    button.addEventListener('focus', mine)
-    button.addEventListener('click', mine)
-    button.addEventListener('pointerleave', () => tell(null))
-    button.addEventListener('blur', () => tell(null))
+  // A theme says its own line, as the rows do. A finger that presses the row it opened shuts it again.
+  let shut = false
+  for (const one of [...cells, ...$('chooser').querySelectorAll('label')]) {
+    const tellIt = () => tell(one)
+    one.addEventListener('pointerdown', event => { shut = event.pointerType !== 'mouse' && one.classList.contains('shown') })
+    one.addEventListener('pointermove', event => { if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) tellIt() })
+    one.addEventListener('focusin', tellIt)
+    one.addEventListener('click', () => { tell(shut ? null : one); shut = false })
+    one.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') tell(null) })
+    one.addEventListener('focusout', () => tell(null))
   }
   const everyWhere = () => { tell(null); siftTo('') }
   show('everything', async ({ wait, press, rest }) => {
@@ -1167,121 +925,5 @@
   }, everyWhere, everyWhere)
   for (const input of sift.querySelectorAll('input')) input.addEventListener('change', () => siftTo(input.value))
   sift.hidden = false
-
-  // ---- Keys: four to learn first, each doing its thing on a window ----
-
-  const ktab = $('keys'), whose = $('keys-for'), kfind = $('kyfind'), kcount = $('ky-n')
-  const kcards = [...ktab.querySelectorAll('.kyc')]
-  const kbase = [['f-mail', 'Inbox (2)'], ['f-voy', 'Lisbon, Travel guide'], ['f-doc', 'Flights to Porto'], ['f-tram', 'Tram 28 times']]
-  const svgNS = 'http://www.w3.org/2000/svg'
-  let ktabs = []
-  const kdraw = () => {
-    $('kytabs').replaceChildren(...ktabs.map(one => {
-      const item = document.createElement('div'), mark = document.createElementNS(svgNS, 'svg'), name = document.createElement('span')
-      item.className = ['nk-row', 'nk-t', ...(one.c || '').split(' ').filter(Boolean).map(c => c === 'on' ? 'cur' : c)].join(' ')
-      mark.setAttribute('class', 'fav')
-      if (one.h) {
-        const use = document.createElementNS(svgNS, 'use')
-        use.setAttribute('href', '#' + one.h)
-        mark.append(use)
-      }
-      name.textContent = one.n
-      item.append(mark, name)
-      return item
-    }))
-  }
-  function kkey(key, quick) {
-    const card = kcards.find(one => one.dataset.k === key)
-    card.classList.add('done')
-    if (!quick && !still.matches) {
-      card.classList.add('down')
-      setTimeout(() => card.classList.remove('down'), 260)
-    }
-    kcount.textContent = kcards.filter(one => one.classList.contains('done')).length
-    for (const one of ktabs) one.c = (one.c || '').replace('on', '').replace('back', '').trim()
-    let fresh = false
-    if (key === 't') {
-      fresh = !ktabs.some(one => one.n === 'New tab')
-      if (fresh) ktabs.push({ h: '', n: 'New tab', c: 'on blank' })
-      kfind.classList.remove('open')
-    }
-    if (key === 'k') {
-      ktabs = ktabs.filter(one => one.n !== 'New tab')
-      kfind.classList.add('open')
-      $('kyq').textContent = 'lis'
-      ktabs[1].c = 'on'
-    }
-    if (key === 'w') { kfind.classList.remove('open'); ktabs[1].c = 'gone' }
-    if (key === 'z') { kfind.classList.remove('open'); ktabs[1].c = 'on back' }
-    const col = $('kytabs').closest('.nk-col'), from = fresh && !quick ? col.querySelector('.nk-new').getBoundingClientRect() : null
-    kdraw()
-    if (fresh && !quick) opened(col, $('kytabs').lastElementChild, from)
-  }
-  function kstart() {
-    ktabs = kbase.map(([h, n]) => ({ h, n }))
-    ktabs[0].c = 'on'
-    kdraw()
-    kfind.classList.remove('open')
-    for (const card of kcards) card.classList.remove('done')
-    kcount.textContent = 0
-  }
-  function krest() {
-    kstart()
-    for (const card of kcards) kkey(card.dataset.k, true)
-  }
-  for (const card of kcards) card.addEventListener('click', () => kkey(card.dataset.k, false))
-  for (const input of whose.querySelectorAll('input')) {
-    input.addEventListener('change', () => { for (const key of ktab.querySelectorAll('kbd')) key.textContent = key.dataset[input.value] })
-  }
-  if (/Mac/.test(navigator.platform) && !navigator.maxTouchPoints) whose.querySelector('[value="mac"]').checked = true
-  whose.hidden = false
-  show('keys', async ({ wait, press, rest }) => {
-    kstart()
-    await wait(400)
-    for (const card of kcards) {
-      await press(card, () => kkey(card.dataset.k, false))
-      await wait(card.dataset.k === 'k' ? 500 : 250)
-    }
-    await wait(200)
-    rest()
-  }, krest, krest)
-
-  // ---- Themes: eight cards, and the site wears the one pressed, then takes its own again ----
-
-  const look = window.nookLook, kinds = [...$('chooser').querySelectorAll('input')]
-  const cards = kinds.map(input => ({ input, card: input.closest('.thc'), mini: input.closest('.thc').querySelector('.win'), dot: input.closest('.thc').querySelector('s') }))
-  function dress() {
-    for (const { input, mini, dot } of cards) {
-      input.checked = input.value === look.theme
-      mini.dataset.look = dot.dataset.look = look.side
-    }
-  }
-  dress()
-  document.addEventListener('nook-look', dress)
-  let shown = cards.length
-  function deal(count) {
-    shown = count
-    cards.forEach(({ card }, n) => card.classList.toggle('off', n >= count))
-  }
-  function wear(theme) {
-    if (look.theme === theme) return
-    $('page').keep(() => look.change({ theme }, false))
-  }
-  show('themes', async ({ wait, press, rest }) => {
-    const own = look.own
-    deal(1)
-    await wait(500)
-    for (let n = 2; n <= cards.length; n++) {
-      deal(n)
-      await wait(150)
-    }
-    await wait(300)
-    const moss = cards.find(one => one.input.value === (own === 'moss' ? 'dusk' : 'moss'))
-    await press(moss.card.querySelector('.win'), () => {})
-    wear(moss.input.value)
-    await wait(1700)
-    wear(own)
-    await wait(300)
-    rest()
-  }, () => { deal(cards.length); wear(look.own) }, () => { deal(cards.length); look.change({ theme: look.theme }) })
+  lay($('page').clientWidth > 640)
 })()

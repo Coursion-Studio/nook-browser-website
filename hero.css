@@ -1,5 +1,5 @@
 .hero-win:focus { outline: none; }
-.hero-win input { user-select: text; }
+.hero-win input { -webkit-user-select: text; user-select: text; }
 .hero-win .sp-panel { position: relative; }
 .hero-win .sp-panel[data-i="0"] .nk-list .nk-row { height: 34px; font-size: inherit; }
 .hero-win :is(.nk-t, .nk-gh, .nk-new, .nk-pins > span) { cursor: pointer; }
