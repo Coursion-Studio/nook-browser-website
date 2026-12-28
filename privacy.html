@@ -1,147 +1,185 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nook — Privacy</title>
-  <meta name="description" content="What Nook does and doesn't do with your data. Short answer: your browsing stays on your Mac." />
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <meta name="theme-color" content="#0A0D1E" />
-  <script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset opt_in_capturing opt_out_capturing set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('phc_ytozD6V5vy8WTaLtbqf7LMBNydwQpchZm4yyXEMDgi2Z',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,respect_dnt:true,loaded:function(p){p.register({app:'Website',site:location.hostname})}});
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://eu-assets.i.posthog.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://eu.i.posthog.com https://eu-assets.i.posthog.com; form-action 'none'; base-uri 'none'">
+  <title>Privacy: Nook</title>
+  <meta name="description" content="What the Nook waitlist keeps, who handles it and how to be taken off it, and what the Nook browser keeps and sends.">
+  <link rel="canonical" href="https://nookbrowser.app/privacy.html">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e6e6e2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nook">
+  <meta property="og:url" content="https://nookbrowser.app/privacy.html">
+  <meta property="og:title" content="Privacy: Nook">
+  <meta property="og:description" content="What the waitlist and the browser keep, who handles it, and how to be taken off.">
+  <meta property="og:image" content="https://nookbrowser.app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nook’s icon, the words “A browser that keeps quiet”, and Nook’s window with a new tab open.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tabs.css">
+  <script src="count.js"></script>
+  <script src="look.js"></script>
+  <script src="site.js" defer></script>
+  <script src="tabs.js" defer></script>
 </head>
 <body>
-  <div class="bg"></div>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 4v16M12 8.5h6.8M12 12h8M12 15.5h6.8"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><path d="M4.5 5.5h9A1.5 1.5 0 0 1 15 7v8H3V7a1.5 1.5 0 0 1 1.5-1.5zM3 18.5h9M17.5 8.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M6.5 5h2A1.5 1.5 0 0 1 10 6.5v2A1.5 1.5 0 0 1 8.5 10h-2A1.5 1.5 0 0 1 5 8.5v-2A1.5 1.5 0 0 1 6.5 5zM15.5 5h2A1.5 1.5 0 0 1 19 6.5v2a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 14 8.5v-2A1.5 1.5 0 0 1 15.5 5zM6.5 14h2a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 8.5 19h-2A1.5 1.5 0 0 1 5 17.5v-2A1.5 1.5 0 0 1 6.5 14zM15.5 14h2a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-2a1.5 1.5 0 0 1 1.5-1.5z"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><path d="M5.5 7h13A1.5 1.5 0 0 1 20 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5v-7A1.5 1.5 0 0 1 5.5 7zM7.5 10.2h.01M11 10.2h.01M14.5 10.2h.01M9 13.8h6"/></symbol>
+    <symbol id="i-noads" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3zM9.5 9.5l5 5M14.5 9.5l-5 5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-1.8-1.3-4.2-2-7-2v12c2.8 0 5.2.7 7 2 1.8-1.3 4.2-2 7-2V5c-2.8 0-5.2.7-7 2zM12 7v12"/></symbol>
+    <symbol id="i-spaces" viewBox="0 0 24 24"><path d="M7 8h9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM8 4.5h9a3.5 3.5 0 0 1 3.5 3.5"/></symbol>
+    <symbol id="i-tidy" viewBox="0 0 24 24"><path d="M5 7h14M8 12h8M10.5 17h3"/></symbol>
+    <symbol id="i-beside" viewBox="0 0 24 24"><path d="M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM12 5v14"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.3 6.3 0 0 0 9.7 9.7z"/></symbol>
+    <symbol id="i-column" viewBox="0 0 24 24"><path d="M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM9.5 5v14"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><path d="M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM10.5 9.3v5.4l4.5-2.7z"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M6 4h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM15 4h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM6 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM20 16.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></symbol>
+    <symbol id="i-others" viewBox="0 0 24 24"><path d="M15 10a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0zM12.5 8.6a5.5 5.5 0 1 1-2.8 6.5"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0-8-8c0 1.6.5 3 1.2 4.3L4 20l3.7-1.2A8 8 0 0 0 12 20zM9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.7.3-1.1.8-1.1 1.5M12 15.8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M8.5 10.5h7a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 17v-4a2.5 2.5 0 0 1 2.5-2.5z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  </svg>
 
-  <div class="container">
-    <nav class="top">
-      <div class="brand">
-        <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;">
-          <img src="icon.png" alt="Nook" />
-          <span>Nook</span>
+  <a class="skip" href="#words">Go to the page</a>
+
+  <div class="window">
+    <header class="column" id="column-itself">
+      <div class="who">
+        <a class="name" href="./">
+          <span class="face"><picture>
+            <source data-icon="dark" srcset="icon-dark.svg" media="(prefers-color-scheme: dark)">
+            <img data-icon="light" src="icon.svg" alt="" width="36" height="36">
+          </picture></span>
+          <span class="word">Nook</span>
         </a>
+        <button class="fold" id="fold" type="button" hidden><svg aria-hidden="true"><use href="#i-column"/></svg><span class="label">Fold the column</span></button>
       </div>
-      <div class="links">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#waitlist">Waitlist</a>
-        <a href="privacy.html">Privacy</a>
+      <nav class="places-of-it" aria-label="This site">
+        <ul class="pins">
+          <li><a href="./#themes"><svg aria-hidden="true"><use href="#i-theme"/></svg><span class="label">Themes</span></a></li>
+          <li><a href="./#devices"><svg aria-hidden="true"><use href="#i-devices"/></svg><span class="label">PC, Mac and iPhone</span></a></li>
+          <li><a href="./#everything"><svg aria-hidden="true"><use href="#i-grid"/></svg><span class="label">Everything it does</span></a></li>
+          <li><a href="./#keys"><svg aria-hidden="true"><use href="#i-keys"/></svg><span class="label">Keys</span></a></li>
+        </ul>
+        <ul class="tabs">
+          <li class="fresh"><a href="./#waitlist"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="label">Join the waitlist</span></a></li>
+          <li class="band teal">
+            <button class="head" type="button" aria-expanded="true"><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="label">Pages</span><small>3</small></button>
+            <ul>
+              <li><a href="./#shield"><svg aria-hidden="true"><use href="#i-noads"/></svg><span class="label">Shield</span></a></li>
+              <li><a href="./#reader-view"><svg aria-hidden="true"><use href="#i-book"/></svg><span class="label">Reader view</span></a></li>
+              <li><a href="./#picture-in-picture"><svg aria-hidden="true"><use href="#i-film"/></svg><span class="label">Picture in picture</span></a></li>
+            </ul>
+          </li>
+          <li class="band amber">
+            <button class="head" type="button" aria-expanded="true"><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="label">Tabs</span><small>4</small></button>
+            <ul>
+              <li><a href="./#spaces"><svg aria-hidden="true"><use href="#i-spaces"/></svg><span class="label">Spaces</span></a></li>
+              <li><a href="./#tidy-tabs"><svg aria-hidden="true"><use href="#i-tidy"/></svg><span class="label">Tidy tabs</span></a></li>
+              <li><a href="./#split-view"><svg aria-hidden="true"><use href="#i-beside"/></svg><span class="label">Split view</span></a></li>
+              <li><a href="./#sleeping-tabs"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="label">Sleeping tabs</span></a></li>
+            </ul>
+          </li>
+          <li><a href="./#chrome-extensions"><svg aria-hidden="true"><use href="#i-puzzle"/></svg><span class="label">Chrome extensions</span></a></li>
+          <li><a href="./#others"><svg aria-hidden="true"><use href="#i-others"/></svg><span class="label">Other browsers</span></a></li>
+          <li><a href="./#questions"><svg aria-hidden="true"><use href="#i-ask"/></svg><span class="label">Questions</span></a></li>
+        </ul>
+      </nav>
+      <div class="foot">
+        <p class="maker">By <a href="https://coursion.studio">Coursion Studio</a></p>
+        <a class="round" href="privacy.html" aria-current="page"><svg aria-hidden="true"><use href="#i-shield"/></svg><span class="label">Privacy</span></a>
       </div>
-    </nav>
+    </header>
 
-    <article class="privacy">
-      <div class="section-label">Privacy</div>
-      <h1>Your browsing stays on your Mac.</h1>
-      <p class="lede">
-        Nook is a local-first browser. This page spells out exactly what
-        the app does and doesn't do with your data. Short version —
-        there's no server, no account, no telemetry.
-      </p>
+    <div class="line">
+      <button class="round" type="button" id="go-back" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <button class="round" type="button" id="go-forward" aria-label="Forward"><svg aria-hidden="true"><use href="#i-forward"/></svg></button>
+      <button class="round" type="button" id="again" aria-label="Again"><svg aria-hidden="true"><use href="#i-reload"/></svg></button>
+      <button class="address" type="button" id="address"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>nookbrowser.app<span id="at-tab"><b> / Privacy</b></span></span></button>
+      <span class="added" id="added"></span>
+      <a class="round" href="privacy.html" aria-label="Privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg></a>
+    </div>
 
-      <h2>What Nook stores, and where</h2>
-      <p>
-        All of your browsing state lives in plain JSON files under
-        <code>~/Library/Application Support/Nook/</code> on your Mac:
-      </p>
-      <ul>
-        <li><strong>state.json</strong> — open tabs, groups, spaces.</li>
-        <li><strong>history.json</strong> — URLs you visited.</li>
-        <li><strong>bookmarks.json</strong> — saved sites.</li>
-        <li><strong>settings.json</strong> — your preferences.</li>
-        <li><strong>permissions.json</strong> — per-site permission decisions.</li>
-        <li><strong>blocking.json</strong> — Shield counters + per-site pauses.</li>
-      </ul>
-      <p>None of these files are uploaded anywhere. They never leave your disk.</p>
+    <main class="page" id="page" tabindex="-1">
+      <article class="words" id="words">
+        <h1>Privacy</h1>
+        <p class="lead">The waitlist keeps your email address and which of Windows, Mac and iPhone you chose, until you ask us to take you off it. The browser has no account and tells us nothing about what you do.</p>
 
-      <h2>What Nook does NOT do</h2>
-      <ul>
-        <li>No analytics service. Not Google, not Plausible, not Mixpanel — nothing.</li>
-        <li>No telemetry. The app doesn't phone home on launch, crash, or update check.</li>
-        <li>No account. You never sign in to Nook itself.</li>
-        <li>No cloud sync (yet). If it ships, it'll be opt-in and documented here.</li>
-        <li>No usage tracking across websites. Shield actively <em>prevents</em> that.</li>
-      </ul>
+        <h2 id="waitlist">The waitlist</h2>
+        <h3>What is kept</h3>
+        <p>The email address you type, and which of Windows, Mac and iPhone you choose. Nothing is sent until you press Join the waitlist.</p>
+        <h3>What it is for</h3>
+        <p>To tell you about trying Nook: that there is a version for you, and how to get it. It is not sold or given to anyone else, and there is no newsletter.</p>
+        <h3>Who handles it</h3>
+        <p>We do: Coursion Studio, who make Nook. The form is run for us by <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>, a company that uses servers in the United States. It receives what you send, keeps it and passes it on to us. Formspree says it may also collect your IP address, the kind of browser you use, the time, and the page you came from, to keep its service safe and running.</p>
+        <h3 id="removal">How to be taken off</h3>
+        <p>Write to <a href="mailto:support@coursion.studio?subject=Take%20me%20off%20the%20Nook%20waitlist">support@coursion.studio</a> from the address you joined with. We delete it from the list, and from Formspree. You can also ask what we have about you, or have it put right. You can do this at any time, and you don’t have to say why.</p>
 
-      <h2>Network traffic that does happen</h2>
-      <p>Only three kinds of traffic ever leave Nook itself:</p>
-      <ul>
-        <li>
-          <strong>Pages you visit.</strong> Standard web requests — those
-          go to whatever site you're loading.
-        </li>
-        <li>
-          <strong>Auto-update checks.</strong> Once on launch and every
-          hour after, the app checks our release feed for a newer
-          version. Can be disabled by quitting the app.
-        </li>
-        <li>
-          <strong>Shield filter lists.</strong> EasyList, EasyPrivacy,
-          and Fanboy's cookie list are refreshed from their upstream
-          URLs periodically. These are the same public lists Ghostery,
-          Brave, and Firefox use.
-        </li>
-      </ul>
-      <p>
-        Widevine (for DRM-protected sites like Netflix / Spotify) is
-        downloaded once from Google's CDM service on first launch. If
-        you never open such a site, Widevine may never activate.
-      </p>
+        <h2 id="site">This website</h2>
+        <p>It sets no cookies. It counts how often its pages are opened, with PostHog on servers in the EU: no cookies, nothing kept in your browser, and no way to tell one visitor from another. Nothing else is loaded from anyone else. If you choose a theme or fold the column, your browser remembers that until you close the tab, and it is sent nowhere. The site is served by GitHub Pages, and GitHub records the IP addresses of visitors to keep its service safe: see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 
-      <h2>AI features</h2>
-      <p>
-        AI tab-renaming uses your Mac's Apple Intelligence on-device
-        models (Foundation Models framework) when available, with a
-        local Ollama fallback at <code>localhost:11434</code>. Nothing
-        leaves your Mac in either case.
-      </p>
+        <h2 id="browser">The browser</h2>
+        <p>Nook isn’t out yet. This is how it works today; if that changes, so will this page.</p>
 
-      <h2>Cookies, storage, and third-party sites</h2>
-      <p>
-        When you visit a site, that site can still set cookies and local
-        storage like in any other browser. Those are scoped to the site.
-        Shield blocks known third-party tracking requests before they
-        reach the network layer, so those sites can't set cookies in the
-        first place. You can pause Shield per-site from the toolbar.
-      </p>
+        <h3>What stays on your device</h3>
+        <p>Your history, sign-ins, saved passwords and private tabs. So do your open tabs, bookmarks and settings, unless they are synced (below). Settings › Privacy clears what Nook remembers. Private tabs leave nothing in your history.</p>
 
-      <h2>Incognito windows</h2>
-      <p>
-        Incognito windows use an in-memory session partition with no
-        disk storage. Cookies, localStorage, cache — everything — is
-        discarded when you close the window. History is not recorded.
-        Bookmarks and settings are not wired. Chrome extensions are
-        not attached.
-      </p>
+        <h3>What Nook sends us</h3>
+        <p>Nothing about you. There is no account, and Nook does not report what you do, how often you use it, or what went wrong.</p>
 
-      <h2>This website</h2>
-      <p>
-        We count page views on this website with PostHog (EU servers), without cookies and
-        without identifying you.
-      </p>
+        <h3>What else goes over the network</h3>
+        <ul>
+          <li><strong>The pages you open.</strong> They work as in any browser: a site you visit can set cookies and see your IP address.</li>
+          <li><strong>Your searches.</strong> They go to the search engine you chose, when you press Enter or Go and not while you type, unless you turn on suggestions.</li>
+          <li><strong>Lists of ads and trackers.</strong> Nook fetches them from the people who make them, EasyList, Fanboy and uBlock Origin. It does not tell them which sites you visit.</li>
+          <li><strong>Languages for translating.</strong> Pages are translated on your device. The first time you need a language it is fetched, from Mozilla on Windows and from Apple on the Mac and the iPhone.</li>
+          <li><strong>Newer versions.</strong> If you were invited to try Nook early on Windows or the Mac, it looks once a day for a newer version of itself. It sends the key from your invitation and its version number, and we see when that key was last used.</li>
+          <li><strong>Chrome extensions, if you add any.</strong> They come from the Chrome Web Store, and Nook asks Google once a day whether there are newer ones. What an extension does with your data is up to whoever makes it.</li>
+          <li><strong>What the engine does itself.</strong> Pages run on Microsoft’s WebView2 on Windows and on Apple’s WebKit on the Mac and the iPhone. To warn you of dangerous sites, these may check an address with Microsoft, or with Apple or a service Apple uses. Microsoft’s engine may also tell Microsoft how it runs, and when it fails.</li>
+        </ul>
 
-      <h2>Contact</h2>
-      <p>
-        Questions or concerns: email
-        <a href="mailto:support@coursion.studio">support@coursion.studio</a>.
-      </p>
+        <h3>Sync</h3>
+        <p>Nook can keep your spaces, tabs, groups, bookmarks and settings the same on your computers and iPhone. It does this through your own iCloud, or through a folder you choose, in Dropbox or OneDrive for example. We have no server for it and cannot see any of it; Apple, or whoever keeps the folder, holds the files.</p>
+        <p>On the Mac and the iPhone, Sync with iCloud is on from the start, and Settings › Sync turns it off. On Windows nothing is synced until you turn it on. History, passwords, sign-ins and private tabs are never synced.</p>
 
-      <p class="foot-note">Last updated: April 2026.</p>
-    </article>
+        <h3>Names for tab groups</h3>
+        <p>Nook can name a new group after what is in it. That is worked out on your device, on the Mac and the iPhone by Apple Intelligence where there is any.</p>
+
+        <h3>Sound, on the Mac</h3>
+        <p>The first time a tab plays sound, macOS may ask whether Nook may record system audio. Nook uses it only to move the mark beside that tab in time with the sound. Nothing is recorded or kept, and Nook works without it.</p>
+
+        <h2 id="contact">Questions</h2>
+        <p>Write to <a href="mailto:support@coursion.studio">support@coursion.studio</a>.</p>
+        <p class="small">Last changed on 23 December 2026.</p>
+      </article>
+      <footer>
+        <p class="small">Nook is made by <a href="https://coursion.studio">Coursion Studio</a>. <a href="./#waitlist">Join the waitlist</a></p>
+      </footer>
+    </main>
   </div>
 
-  <footer>
-    <div class="container footer-row">
-      <div class="foot-left">
-        <img src="icon.png" alt="" aria-hidden="true" />
-        <span>Nook — a Mac browser.</span>
-      </div>
-      <div class="foot-right">
-        <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy</a>
-      </div>
-    </div>
-  </footer>
+  <!-- On a phone, as in Nook on the iPhone: the column's button, where you are, and the way to the waitlist. -->
+  <div class="bar">
+    <button class="round" type="button" id="open-column" aria-label="The column" aria-controls="column-itself" aria-expanded="false"><svg aria-hidden="true"><use href="#i-column"/></svg></button>
+    <button class="address" type="button" id="bar-address"><svg aria-hidden="true"><use id="bar-icon" href="#i-shield"/></svg><span id="bar-name">Privacy</span></button>
+    <a class="round join" href="./#waitlist" aria-label="Join the waitlist"><svg aria-hidden="true"><use href="#i-plus"/></svg></a>
+  </div>
 </body>
 </html>

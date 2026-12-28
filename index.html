@@ -1,361 +1,1056 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-start data-chrome="native">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nook — A Mac browser built for the way you actually browse.</title>
-  <meta name="description" content="An Arc-inspired browser for macOS. Spaces, split view, per-site shield, live tab previews, AI tab names. Closed beta — request an invite." />
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <meta property="og:title" content="Nook — A Mac browser built for the way you actually browse." />
-  <meta property="og:description" content="Arc-inspired, made for Mac. Spaces, split view, per-site shield. Closed beta — request an invite." />
-  <meta property="og:image" content="icon.png" />
-  <meta name="theme-color" content="#0A0D1E" />
-  <script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset opt_in_capturing opt_out_capturing set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('phc_ytozD6V5vy8WTaLtbqf7LMBNydwQpchZm4yyXEMDgi2Z',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,respect_dnt:true,loaded:function(p){p.register({app:'Website',site:location.hostname})}});
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Nothing on this page comes from anywhere else, and the form can only be sent to the waitlist. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://eu-assets.i.posthog.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://formspree.io https://eu.i.posthog.com https://eu-assets.i.posthog.com; form-action https://formspree.io; frame-src 'self'; base-uri 'none'">
+  <title>Nook: a quiet browser for Windows, Mac and iPhone</title>
+  <meta name="description" content="Nook is a quiet web browser for Windows, the Mac and the iPhone. It isn’t out yet. Leave your email address to join the waitlist.">
+  <link rel="canonical" href="https://nookbrowser.app/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e6e6e2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nook">
+  <meta property="og:url" content="https://nookbrowser.app/">
+  <meta property="og:title" content="Nook: a quiet browser for Windows, Mac and iPhone">
+  <meta property="og:description" content="A column of tabs and the page beside it. Not out yet: join the waitlist to try it.">
+  <meta property="og:image" content="https://nookbrowser.app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nook’s icon, the words “A browser that keeps quiet”, and Nook’s window with a new tab open.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tabs.css">
+  <link rel="stylesheet" href="pantry.css">
+  <script src="os.js"></script>
+  <script src="count.js"></script>
+  <script src="look.js"></script>
+  <script src="site.js" defer></script>
+  <script src="tabs.js" defer></script>
+  <script src="stage.js" defer></script>
+  <script src="fold.js" defer></script>
+  <script src="swipe.js" defer></script>
+  <script src="play.js" defer></script>
+  <script src="hero.js" defer></script>
 </head>
 <body>
-  <div class="bg"></div>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="n-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></symbol>
+    <symbol id="n-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="n-fwd" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="n-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4v4.5H15"/></symbol>
+    <symbol id="n-min" viewBox="0 0 24 24"><path d="M6.5 12h11"/></symbol>
+    <symbol id="n-max" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.6"/></symbol>
+    <symbol id="n-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="n-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="n-filter" viewBox="0 0 24 24"><path d="M4.5 7h15M7.5 12h9M10.5 17h3"/></symbol>
+    <symbol id="n-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="n-right" viewBox="0 0 24 24"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="n-history" viewBox="0 0 24 24"><path d="M4.6 13.2A7.5 7.5 0 1 0 6.5 6.9M4.2 4.5v3.8H8M12 8.2v4.1l2.8 1.8"/></symbol>
+    <symbol id="n-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="n-sliders" viewBox="0 0 24 24"><path d="M4 8h8.5M17.5 8H20M4 16h2.5M11.5 16H20"/><circle cx="15" cy="8" r="2.3"/><circle cx="9" cy="16" r="2.3"/></symbol>
+    <symbol id="n-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="n-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></symbol>
+    <symbol id="n-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.4c0 4.3-2.9 7.6-7 8.8-4.1-1.2-7-4.5-7-8.8V6.3z"/></symbol>
+    <symbol id="n-sound" viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.2l5.3 4V5.5l-5.3 4zM16.5 9a4 4 0 0 1 0 6M19 6.8a7 7 0 0 1 0 10.4"/></symbol>
+    <symbol id="n-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4L6 18M18 18l-1.6-1.6M7.6 7.6L6 6"/></symbol>
+    <symbol id="n-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+    <symbol id="n-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="f-arch" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M12 3l8.6 4.3H3.4z"/><rect x="3.8" y="8.2" width="16.4" height="1.4"/><rect x="5" y="10.6" width="1.9" height="7"/><rect x="9" y="10.6" width="1.9" height="7"/><rect x="13.1" y="10.6" width="1.9" height="7"/><rect x="17.1" y="10.6" width="1.9" height="7"/><rect x="3.4" y="18.6" width="17.2" height="2"/></g></symbol>
+    <symbol id="n-plane" viewBox="0 0 24 24"><path d="M21 12c0-.8-.7-1.4-1.5-1.4H15L10.6 3H8.4l2.2 7.6H6.1L4.6 8.4H3l.9 3.6L3 15.6h1.6l1.5-2.2h4.5L8.4 21h2.2l4.4-7.6h4.5c.8 0 1.5-.6 1.5-1.4z"/></symbol>
+    <symbol id="n-home" viewBox="0 0 24 24"><path d="M4.5 10.5L12 4.5l7.5 6V19a1 1 0 0 1-1 1h-4v-5.5h-5V20h-4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="n-work" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></symbol>
+    <symbol id="n-memory" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="1.5"/><path d="M7 17v2.5M10.5 17v2.5M14 17v2.5M17.5 17v2.5M7.5 10h2M11 10h2M14.5 10h2"/></symbol>
+    <symbol id="n-route" viewBox="0 0 24 24"><path d="M5 18h14M7 18c0-5 3-7 5-7s5 2 5 7"/><circle cx="12" cy="6.5" r="2"/></symbol>
+    <symbol id="n-nook" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff" stroke="rgb(0 0 0 / .12)" stroke-width=".6"/><path d="M6.5 17.5V9.5a3 3 0 0 1 3-3h8" fill="none" stroke="#1d1b18" stroke-width="2.6" stroke-linecap="round"/><rect x="9.6" y="9.6" width="8.4" height="8.4" rx="2.4" fill="#2f6fe8"/></symbol>
+    <symbol id="w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" fill="#f6c431" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="#f6c431" stroke-width="1.8"/></symbol>
+    <symbol id="w-moon" viewBox="0 0 24 24"><path d="M15.5 4.5a7.5 7.5 0 1 0 4 12.2 6 6 0 0 1-4-12.2z" fill="#9db4d8" stroke="none"/></symbol>
+    <symbol id="w-cloud" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5" fill="#f6c431" stroke="none"/><path d="M8 19.5h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 19.5z" fill="#c9d3df" stroke="none"/></symbol>
+    <symbol id="f-mail" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#2a6be0"/><rect x="5.5" y="7.5" width="13" height="9.5" rx="1.8" fill="#fff"/><path d="M6 8.5l6 4.6 6-4.6" fill="none" stroke="#2a6be0" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="f-film" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1f2a36"/><path d="M1 15c5-2.5 10-2.5 22 0v2a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6z" fill="#2f6f8c"/><circle cx="16" cy="9" r="3" fill="#ffd9a0"/><path d="M8 7.2v9.6l7.5-4.8z" fill="#fff"/></symbol>
+    <symbol id="f-ferry" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0f7a7a"/><path d="M5 13.5h14l-2.2 4H7.2z" fill="#fff"/><path d="M8 13.5V10h7l1.5 3.5" fill="#fff"/><path d="M4.5 19.5c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 3 1" fill="none" stroke="#8fe0dc" stroke-width="1.2"/></symbol>
+    <symbol id="f-weather" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#3d8fe0"/><circle cx="9.5" cy="9.5" r="3.6" fill="#ffd34d"/><path d="M8.5 18.5h8a3 3 0 0 0 .3-6 4.2 4.2 0 0 0-8 1.1 2.5 2.5 0 0 0-.3 4.9z" fill="#fff"/></symbol>
+    <symbol id="f-notes" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#f3c740"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#5a4510" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="f-sheet" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1e8e5a"/><rect x="6" y="6" width="12" height="12" rx="1.5" fill="#fff"/><path d="M6 10h12M6 14h12M11 6v12" stroke="#1e8e5a" stroke-width="1.2"/></symbol>
+    <symbol id="f-doc" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#3b6fd8"/><path d="M8 5.5h5.5l3 3V18a.5.5 0 0 1-.5.5H8a.5.5 0 0 1-.5-.5V6a.5.5 0 0 1 .5-.5z" fill="#fff"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3" stroke="#3b6fd8" stroke-width="1.1"/></symbol>
+    <symbol id="f-cal" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#fff" stroke="rgb(0 0 0 / .14)" stroke-width=".8"/><path d="M1.5 7a5.5 5.5 0 0 1 5.5-5.5h10A5.5 5.5 0 0 1 22.5 7v1.5h-21z" fill="#e5484d"/><text x="12" y="19.2" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#222">18</text></symbol>
+    <symbol id="f-map" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#dfead2"/><path d="M1 15c6-4 10 0 22-6" fill="none" stroke="#8cc1e8" stroke-width="3"/><path d="M8 1l3 22M1 8l22 3" stroke="#fff" stroke-width="1.6"/><path d="M15 5.5a3.2 3.2 0 0 1 3.2 3.2c0 2.4-3.2 5.8-3.2 5.8s-3.2-3.4-3.2-5.8A3.2 3.2 0 0 1 15 5.5z" fill="#e5484d"/><circle cx="15" cy="8.7" r="1.2" fill="#fff"/></symbol>
+    <symbol id="f-hotel" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#b8325a"/><path d="M5.5 8v10M5.5 15h13v3M5.5 12.5h13a0 0 0 0 1 0 0V15" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="8.7" cy="11" r="1.6" fill="#fff"/><path d="M11 12.5V10h5a2.5 2.5 0 0 1 2.5 2.5" fill="#fff"/></symbol>
+    <symbol id="f-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#d23c3c"/><circle cx="12" cy="12" r="2" fill="#fff"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="f-bread" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#f1e4c8"/><path d="M5 13.5C5 9.5 8 7 12 7s7 2.5 7 6.5V17H5z" fill="#9a6b3c"/><path d="M8.5 10.5l1.5 2M12 9.8l1.2 2.2M15 10.5l1.2 2" stroke="#f1e4c8" stroke-width="1.2" stroke-linecap="round"/></symbol>
+    <symbol id="f-tram" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#f2c230"/><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="#2b2b2b"/><rect x="8" y="8.2" width="8" height="4" rx="1" fill="#f2c230"/><path d="M12 6.5V3.5M9 3.5h6M8.5 20.5l1.5-3M15.5 20.5l-1.5-3" stroke="#2b2b2b" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="f-bike" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#20573d"/><circle cx="7.5" cy="14.5" r="3.3" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="16.5" cy="14.5" r="3.3" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M7.5 14.5l3-5.5h4l2 5.5M10.5 9l2 5.5h-5M9.5 7.5h2.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="f-chat" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#4a5563"/><path d="M6 7.5h12a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-6.5l-3.5 3v-3H6a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z" fill="#fff"/></symbol>
+    <symbol id="f-wiki" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#fff" stroke="rgb(0 0 0 / .14)" stroke-width=".8"/><path d="M4.6 7.4l3.9 10.2 3.5-8.2 3.5 8.2 3.9-10.2" fill="none" stroke="#111" stroke-width="1.55" stroke-linejoin="miter"/><path d="M3.3 7.4h3.4M10.4 7.4h3.2M17.4 7.4h3.3" fill="none" stroke="#111" stroke-width="1"/></symbol>
+    <symbol id="f-voy" viewBox="0 0 24 24"><path d="M1.5 8.4l10.6 2.5-4.3 4z" fill="#2c6fb4"/><path d="M22 2.4l-7.4 9.1-1.9-4.5z" fill="#c0262d"/><path d="M12.3 13.5l2.4 8.6-4.7-6.5z" fill="#2e9a62"/></symbol>
+    <symbol id="f-osm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#bfe0a2"/><path d="M3 15.5c4.5-3.5 9-.5 18-5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M8.5 3l4 18" fill="none" stroke="#efd27c" stroke-width="1.4"/><circle cx="13.6" cy="10.2" r="4.1" fill="rgb(255 255 255 / .6)" stroke="#3f6a35" stroke-width="1.5"/><path d="M10.7 13.2l-4.6 5" fill="none" stroke="#3f6a35" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M6.5 6h11A2.5 2.5 0 0 1 20 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 15.5v-7A2.5 2.5 0 0 1 6.5 6zM4.8 7.2L12 13l7.2-5.8"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 4v16M12 8.5h6.8M12 12h8M12 15.5h6.8"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><path d="M4.5 5.5h9A1.5 1.5 0 0 1 15 7v8H3V7a1.5 1.5 0 0 1 1.5-1.5zM3 18.5h9M17.5 8.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M6.5 5h2A1.5 1.5 0 0 1 10 6.5v2A1.5 1.5 0 0 1 8.5 10h-2A1.5 1.5 0 0 1 5 8.5v-2A1.5 1.5 0 0 1 6.5 5zM15.5 5h2A1.5 1.5 0 0 1 19 6.5v2a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 14 8.5v-2A1.5 1.5 0 0 1 15.5 5zM6.5 14h2a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 8.5 19h-2A1.5 1.5 0 0 1 5 17.5v-2A1.5 1.5 0 0 1 6.5 14zM15.5 14h2a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-2a1.5 1.5 0 0 1 1.5-1.5z"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><path d="M5.5 7h13A1.5 1.5 0 0 1 20 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5v-7A1.5 1.5 0 0 1 5.5 7zM7.5 10.2h.01M11 10.2h.01M14.5 10.2h.01M9 13.8h6"/></symbol>
+    <symbol id="i-loud" viewBox="0 0 24 24"><path d="M4.5 10v4h3l6.5 3.5v-11L7.5 10zM17 9.5a4 4 0 0 1 0 5M19.5 7.5a7.5 7.5 0 0 1 0 9"/></symbol>
+    <symbol id="i-away" viewBox="0 0 24 24"><path d="M5 9V6.5A1.5 1.5 0 0 1 6.5 5H9M13 5h2.5A1.5 1.5 0 0 1 17 6.5V8M5 13v2.5A1.5 1.5 0 0 0 6.5 17H8M11.5 11.5l8.5 3.2-3.8 1.5L14.7 20z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-1.8-1.3-4.2-2-7-2v12c2.8 0 5.2.7 7 2 1.8-1.3 4.2-2 7-2V5c-2.8 0-5.2.7-7 2zM12 7v12"/></symbol>
+    <symbol id="i-spaces" viewBox="0 0 24 24"><path d="M7 8h9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM8 4.5h9a3.5 3.5 0 0 1 3.5 3.5"/></symbol>
+    <symbol id="i-tidy" viewBox="0 0 24 24"><path d="M5 7h14M8 12h8M10.5 17h3"/></symbol>
+    <symbol id="i-beside" viewBox="0 0 24 24"><path d="M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM12 5v14"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><path d="M7.5 6h9A1.5 1.5 0 0 1 18 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 16.5v-9A1.5 1.5 0 0 1 7.5 6zM9.5 9.5h5v5h-5zM9 3.5V6M12 3.5V6M15 3.5V6M9 18v2.5M12 18v2.5M15 18v2.5M3.5 9H6M3.5 12H6M3.5 15H6M18 9h2.5M18 12h2.5M18 15h2.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.3 6.3 0 0 0 9.7 9.7z"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><path d="M16.5 10.5a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15 15l4.5 4.5"/></symbol>
+    <symbol id="i-column" viewBox="0 0 24 24"><path d="M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM9.5 5v14"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.5 9.5h17"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><path d="M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM10.5 9.3v5.4l4.5-2.7z"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M18.5 10V8a3 3 0 0 0-3-3h-9a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3H10M14.5 13h5A1.5 1.5 0 0 1 21 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-5a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5z"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M6 4h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM15 4h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM6 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM20 16.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></symbol>
+    <symbol id="i-others" viewBox="0 0 24 24"><path d="M15 10a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0zM12.5 8.6a5.5 5.5 0 1 1-2.8 6.5"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0-8-8c0 1.6.5 3 1.2 4.3L4 20l3.7-1.2A8 8 0 0 0 12 20zM9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.7.3-1.1.8-1.1 1.5M12 15.8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/></symbol>
+    <symbol id="i-noads" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3zM9.5 9.5l5 5M14.5 9.5l-5 5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M8.5 10.5h7a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 17v-4a2.5 2.5 0 0 1 2.5-2.5z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5.5L4.5 9.5l4 4M5 9.5h9a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></symbol>
+    <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8 3.5 3.5 0 0 1-4-4 3.5 3.5 0 0 1-4-4zM9 10h.01M8.5 15h.01M13.5 14.5h.01M12 11h.01"/></symbol>
+    <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 20.5c4.2-4.4 6.2-7.6 6.2-10.3a6.2 6.2 0 1 0-12.4 0c0 2.7 2 5.9 6.2 10.3zM14.2 10.2a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4.5 12.3V6.5a2 2 0 0 1 2-2h5.8l7.2 7.2-7.8 7.8zM8.7 8.7h.01"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 4.5a5 5 0 0 0-5 5c0 4-2 5.2-2 7h14c0-1.8-2-3-2-7a5 5 0 0 0-5-5zM10 19.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M6 5.5h12A2 2 0 0 1 20 7.5v7a2 2 0 0 1-2 2h-6L7.5 20v-3.5H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M9 3.5h6A2.5 2.5 0 0 1 17.5 6v12a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 18V6A2.5 2.5 0 0 1 9 3.5zM11 6.3h2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M18 6L6 18M9.5 7.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM18.5 16.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v6.5a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 6 4.5zM12 16v3.5M8.5 19.5h7"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><path d="M7.5 5.5h9A2.5 2.5 0 0 1 19 8v7H5V8a2.5 2.5 0 0 1 2.5-2.5zM2.8 18.5h18.4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.5 11.5L12 5l7.5 6.5M6.5 10v7.5A1.5 1.5 0 0 0 8 19h8a1.5 1.5 0 0 0 1.5-1.5V10M10.3 19v-4.5h3.4V19"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><path d="M5.5 8.5h13A1.5 1.5 0 0 1 20 10v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17v-7a1.5 1.5 0 0 1 1.5-1.5zM9 8.5V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5v2M4 12.5h16"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M20 4L4 10.5l6 3 3 6zM10 13.5L20 4"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><path d="M15.5 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM5.5 19a6.5 6.5 0 0 1 13 0"/></symbol>
+    <symbol id="i-noaccount" viewBox="0 0 24 24"><path d="M15.5 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM5.5 19a6.5 6.5 0 0 1 13 0M4.5 4.5l15 15"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4.5h6M10 4.5v5L7 13h10l-3-3.5v-5M12 13v6.5"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><path d="M6 5h12a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 18 10H6a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 6 5zM8 14h11.5M8 18h8"/></symbol>
+    <symbol id="i-frames" viewBox="0 0 24 24"><path d="M7.5 9h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM9 6h7a2.5 2.5 0 0 1 2.5 2.5v7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 4v1.5M12 18.5V20M4 12h1.5M18.5 12H20M6.3 6.3l1.1 1.1M16.6 16.6l1.1 1.1M17.7 6.3l-1.1 1.1M7.4 16.6l-1.1 1.1"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4.5 9.5h3L12 6v12l-4.5-3.5h-3zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="i-private" viewBox="0 0 24 24"><path d="M3.5 14.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0zM13.5 14.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0zM10.5 14c1-.8 2-.8 3 0M5 10l2-4.5M19 10l-2-4.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM4 12h16M12 4c2.1 2.2 3.2 5 3.2 8s-1.1 5.8-3.2 8c-2.1-2.2-3.2-5-3.2-8s1.1-5.8 3.2-8z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 5v4h4M12 8.5V12l2.5 2"/></symbol>
+    <symbol id="i-engine" viewBox="0 0 24 24"><path d="M4 12h4M16 12h4M12 4v4M12 16v4M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5.5H7.5A1.5 1.5 0 0 0 6 7v11.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H15M9.5 4h5v3h-5zM9 13.5h5.5M12.5 11.5l2 2-2 2"/></symbol>
+    <symbol id="i-size" viewBox="0 0 24 24"><path d="M3.5 18L8.5 6l5 12M5.2 14.2h6.6M14.5 18l3-7.5 3 7.5M15.5 15.5h4"/></symbol>
+    <symbol id="i-dark" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 4a8 8 0 0 1 0 16M12 4v16M14.5 5v14M17 6.5v11"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 24 24"><path d="M9.5 6.5v11M14.5 6.5v11"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M11.5 14.5a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 0 1 7.4 0zM10.5 12l8.5-7M15.5 8l2.5 3"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19 9a7.5 7.5 0 0 0-13.5-1.5M5 4v4h4M5 15a7.5 7.5 0 0 0 13.5 1.5M19 20v-4h-4"/></symbol>
+    <symbol id="i-movein" viewBox="0 0 24 24"><path d="M12 4v9M8.5 9.5L12 13l3.5-3.5M5 13v4.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V13"/></symbol>
+    <symbol id="i-update" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15M9 12.2l2.2 2.2 4-4.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6l9.5-5.8z"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4.5 7h8M8.5 5v2M11 7c-.8 3.2-3 5.8-6 7.2M6.5 9.5c1 2 2.8 3.6 5 4.5M12.5 19l3.7-9 3.8 9M13.7 16h5"/></symbol>
+  </svg>
 
-  <div class="container">
-    <nav class="top">
-      <div class="brand">
-        <img src="icon.png" alt="Nook" />
-        <span>Nook</span>
-      </div>
-      <div class="links">
-        <a href="#features">Features</a>
-        <a href="#waitlist">Waitlist</a>
-        <a href="privacy.html">Privacy</a>
-      </div>
-    </nav>
+  <a class="skip" href="#waitlist" data-join>Go to the waitlist</a>
 
-    <header class="hero">
-      <div class="hero-icon-wrap" aria-hidden="true">
-        <div class="hero-icon-glow"></div>
-        <img src="icon.png" alt="" class="hero-icon" />
-      </div>
-      <div class="beta-chip" aria-label="Closed beta">
-        <span class="dot"></span>
-        Closed beta · Coming soon
-      </div>
-      <h1>
-        A Mac browser<br />
-        <span class="grad">for the way you actually browse.</span>
-      </h1>
-      <p class="sub">
-        Spaces, split view, per-site shield, live tab previews, and a
-        fuzzy command palette that finds anything. Built on Chromium
-        so every site just works. Native to macOS, made for your Mac.
-      </p>
-      <div class="cta-row">
-        <a class="btn primary" href="#waitlist">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path fill="currentColor" d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V8H4Zm0 2.35V16h16v-5.65l-7.46 4.66a1 1 0 0 1-1.08 0L4 10.35Z"/>
-          </svg>
-          Join the waitlist
+  <div class="window">
+    <header class="column" id="column-itself">
+      <div class="who">
+        <a class="name" href="#waitlist">
+          <span class="face"><picture>
+            <source data-icon="dark" srcset="icon-dark.svg" media="(prefers-color-scheme: dark)">
+            <img data-icon="light" src="icon.svg" alt="" width="36" height="36">
+          </picture></span>
+          <span class="word">Nook</span>
         </a>
-        <a class="btn outline" href="#features">See what's in it</a>
+        <button class="fold" id="fold" type="button" hidden><svg aria-hidden="true"><use href="#i-column"/></svg><span class="label">Fold the column</span></button>
       </div>
-      <div class="meta-row">
-        <span>macOS 13+ (Ventura or newer)</span>
-        <span class="dot-sep"></span>
-        <span>Apple Silicon &amp; Intel</span>
-        <span class="dot-sep"></span>
-        <span>Free during beta</span>
+      <nav class="places-of-it" aria-label="This site">
+        <ul class="pins">
+          <li><a href="#themes"><svg aria-hidden="true"><use href="#i-theme"/></svg><span class="label">Themes</span></a></li>
+          <li><a href="#devices"><svg aria-hidden="true"><use href="#i-devices"/></svg><span class="label">PC, Mac and iPhone</span></a></li>
+          <li><a href="#everything"><svg aria-hidden="true"><use href="#i-grid"/></svg><span class="label">Everything it does</span></a></li>
+          <li><a href="#keys"><svg aria-hidden="true"><use href="#i-keys"/></svg><span class="label">Keys</span></a></li>
+        </ul>
+        <ul class="tabs">
+          <li class="fresh"><a href="#waitlist" aria-current="true"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="label">Join the waitlist</span></a></li>
+          <li><a href="#spaces"><svg aria-hidden="true"><use href="#i-spaces"/></svg><span class="label">Spaces</span></a></li>
+          <li><a href="#shield"><svg aria-hidden="true"><use href="#i-noads"/></svg><span class="label">Shield</span></a></li>
+          <li class="band amber">
+            <button class="head" type="button" aria-expanded="true"><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="label">Tabs</span><small>3</small></button>
+            <ul>
+              <li><a href="#tidy-tabs"><svg aria-hidden="true"><use href="#i-tidy"/></svg><span class="label">Tidy tabs</span></a></li>
+              <li><a href="#split-view"><svg aria-hidden="true"><use href="#i-beside"/></svg><span class="label">Split view</span></a></li>
+              <li><a href="#sleeping-tabs"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="label">Sleeping tabs</span></a></li>
+            </ul>
+          </li>
+          <li class="band teal">
+            <button class="head" type="button" aria-expanded="true"><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="label">Pages</span><small>2</small></button>
+            <ul>
+              <li><a href="#picture-in-picture"><svg aria-hidden="true"><use href="#i-film"/></svg><span class="label">Picture in picture</span></a></li>
+              <li><a href="#reader-view"><svg aria-hidden="true"><use href="#i-book"/></svg><span class="label">Reader view</span></a></li>
+            </ul>
+          </li>
+          <li><a href="#chrome-extensions"><svg aria-hidden="true"><use href="#i-puzzle"/></svg><span class="label">Chrome extensions</span></a></li>
+          <li><a href="#others"><svg aria-hidden="true"><use href="#i-others"/></svg><span class="label">Other browsers</span></a></li>
+          <li><a href="#questions"><svg aria-hidden="true"><use href="#i-ask"/></svg><span class="label">Questions</span></a></li>
+        </ul>
+      </nav>
+      <div class="foot">
+        <p class="maker">By <a href="https://coursion.studio">Coursion Studio</a></p>
+        <a class="round" href="privacy.html"><svg aria-hidden="true"><use href="#i-shield"/></svg><span class="label">Privacy</span></a>
       </div>
     </header>
+
+    <div class="line">
+      <button class="round" type="button" id="go-back" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <button class="round" type="button" id="go-forward" aria-label="Forward"><svg aria-hidden="true"><use href="#i-forward"/></svg></button>
+      <button class="round" type="button" id="again" aria-label="Again"><svg aria-hidden="true"><use href="#i-reload"/></svg></button>
+      <button class="address" type="button" id="address"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>nookbrowser.app<span id="at-tab"></span></span></button>
+      <a class="round" href="privacy.html" aria-label="Privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg></a>
+    </div>
+
+    <main class="page" id="page" tabindex="-1">
+      <section class="tab start open" id="waitlist" data-glyph="plus" data-name="Join the waitlist">
+        <p class="brand" aria-hidden="true"><span class="face"><picture>
+          <source data-icon="dark" srcset="icon-dark.svg" media="(prefers-color-scheme: dark)">
+          <img data-icon="light" src="icon.svg" alt="" width="36" height="36">
+        </picture></span>Nook</p>
+        <div class="corner">
+          <a class="cue" href="#spaces"><svg aria-hidden="true"><use href="#i-chev"/></svg>Scroll to try it</a>
+          <fieldset class="looks icons" id="side" hidden>
+            <legend class="hidden-words">Light or dark</legend>
+            <div class="looks-row">
+              <label title="Automatic"><input type="radio" name="side" value="automatic" aria-label="Automatic" checked><span><svg aria-hidden="true"><use href="#i-devices"/></svg></span></label>
+              <label title="Light"><input type="radio" name="side" value="light" aria-label="Light"><span><svg aria-hidden="true"><use href="#i-sun"/></svg></span></label>
+              <label title="Dark"><input type="radio" name="side" value="dark" aria-label="Dark"><span><svg aria-hidden="true"><use href="#i-moon"/></svg></span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="hello">
+          <h1>A browser that keeps quiet.</h1>
+        </div>
+        <figure class="shot">
+          <div class="nk teal hero-win" data-fold="open" data-phone="split" data-rail="live" role="group" tabindex="-1" aria-label="Nook’s window, to try: the Travel space with its tabs down the left, and a new tab open."><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg></div><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div><div class="nk-page"><div class="nk-nt"><p class="nt-in"><svg aria-hidden="true"><use href="#n-plane"/></svg>New tab in Travel</p><div class="nt-field"><svg aria-hidden="true"><use href="#n-search"/></svg><i></i><span>Search or enter address</span></div><p class="nt-h">Pinned in Travel</p><div class="nt-cards"><div class="nt-card"><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg><b>openstreetmap.org</b><span>openstreetmap.org</span></div><div class="nt-card"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><b>Wikivoyage – The free worldwide travel guide</b><span>en.wikivoyage.org</span></div><div class="nt-card"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><b>Wikipedia, the free encyclopedia</b><span>en.wikipedia.org</span></div></div><p class="nt-h nt-h2"><span>Pick up where you left off</span><span class="nk-k" data-mac="⇧⌘T">Ctrl+Shift+T</span></p><ul class="nt-recent"><li><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><b>Belém Tower - Wikipedia</b><span>en.wikipedia.org</span><time>Just now</time></li><li><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><b>Porto – Travel guide at Wikivoyage</b><span>en.wikivoyage.org</span><time>Just now</time></li><li><svg class="fav" aria-hidden="true"><use href="#f-arch"/></svg><b>Internet Archive: Digital Library of Free &amp; Borrowable Texts, Movies, Music</b><span>archive.org</span><time>Just now</time></li></ul><p class="nt-note">From your own pinned tabs and history. Nothing here is fetched.</p></div></div></div>
+        </figure>
+        <div class="join">
+          <p class="lead">For Windows, Mac and iPhone. Not out yet.</p>
+          <form id="join" action="https://formspree.io/f/mvzdvadk" method="post">
+            <label class="hidden-words" for="email">Your email address</label>
+            <div class="pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6h11A2.5 2.5 0 0 1 20 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 15.5v-7A2.5 2.5 0 0 1 6.5 6zM4.8 7.2L12 13l7.2-5.8"/></svg>
+              <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Your email address">
+              <button class="button" type="submit"><span class="label"><span class="wide">Join waitlist</span><span class="narrow">Join</span></span><span class="spin" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            </div>
+            <p class="wrong" id="email-wrong" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6h11A2.5 2.5 0 0 1 20 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 15.5v-7A2.5 2.5 0 0 1 6.5 6zM4.8 7.2L12 13l7.2-5.8"/></svg><span id="email-wrong-words"></span></p>
+
+            <fieldset class="for" id="where">
+              <legend class="for-label">For</legend>
+              <label class="dev"><input type="checkbox" name="Windows" value="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v6.5a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 6 4.5zM12 16v3.5M8.5 19.5h7"/></svg>Windows</label>
+              <label class="dev"><input type="checkbox" name="Mac" value="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h9A2.5 2.5 0 0 1 19 8v7H5V8a2.5 2.5 0 0 1 2.5-2.5zM2.8 18.5h18.4"/></svg>Mac</label>
+              <label class="dev"><input type="checkbox" name="iPhone" value="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6A2.5 2.5 0 0 1 17.5 6v12a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 18V6A2.5 2.5 0 0 1 9 3.5zM11 6.3h2"/></svg>iPhone</label>
+            </fieldset>
+
+            <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="_subject" value="New Nook waitlist signup">
+
+            <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/></svg>Only news of Nook. <a href="privacy.html#waitlist">How it’s kept</a></p>
+            <p class="wrong not-sent" id="not-sent" role="alert"></p>
+          </form>
+
+          <div class="sent" id="sent" hidden>
+            <div class="ok">
+              <svg class="settle" viewBox="250 250 524 524" aria-hidden="true">
+                <path class="corner" d="M346 700V432a86 86 0 0 1 86-86h258"/>
+                <rect class="sheet" x="436" y="436" width="288" height="288" rx="70"/>
+                <path class="yes" d="M516 584l44 44 86-92"/>
+              </svg>
+              <div><b id="sent-title" tabindex="-1">You’re on the list</b><span id="sent-words"></span><span id="sent-for" hidden></span></div>
+              <button class="button quiet" type="button" id="another"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Another</button>
+            </div>
+            <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/></svg>Only news of Nook. <a href="privacy.html#waitlist">How it’s kept</a></p>
+          </div>
+          <p class="hidden-words" id="spoken" role="status"></p>
+        </div>
+      </section>
+
+      <section class="tab " id="spaces" data-glyph="spaces" data-name="Spaces">
+        <header class="top amber">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-spaces"/></svg></span>
+          <div><h2>Spaces</h2><p>Work, home and a trip, each with its own tabs.</p></div>
+        </header>
+        <div class="same">
+          <div class="nk sp-win" data-space="0" data-fold="open" data-phone="column">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>mail.example</span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col sp-col">
+            <div class="sp-view" aria-hidden="true"><div class="sp-track">
+            <div class="sp-panel amber" data-i="0"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#i-grid"/></svg></span><b>All tabs</b><small>18</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-row nk-t cur"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (5)</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Q4 plan</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Sourdough, step by step</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-sheet"/></svg><span>Invoices 2026</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Rent for January</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg><span>Lisbon map</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg><span>Standup notes</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-tram"/></svg><span>Tram 28 route</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-hotel"/></svg><span>Harbour Hotel</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Bike repair</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-chat"/></svg><span>Design review</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Recipes</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Hiring</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg><span>Calendar</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-weather"/></svg><span>Weather</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Passport renewal</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg><span>Notes</span></div></div></div>
+            <div class="sp-panel slate" data-i="1"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-work"/></svg></span><b>Work</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-chat"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-sheet"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-row nk-t cur"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (2) · ada@studio</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Q4 plan</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-sheet"/></svg><span>Invoices 2026</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg><span>Standup notes</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-chat"/></svg><span>Design review</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Hiring</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg><span>Calendar</span></div></div></div>
+            <div class="sp-panel blue" data-i="2"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-home"/></svg></span><b>Home</b><small>6</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-row nk-t cur"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (2) · ada@home</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Sourdough, step by step</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Rent for January</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Recipes</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Bike repair</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-weather"/></svg><span>Weather</span></div></div></div>
+            <div class="sp-panel teal" data-i="3"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>5</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-row nk-t cur"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (2) · ada.trips</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg><span>Lisbon map</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-hotel"/></svg><span>Harbour Hotel</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-tram"/></svg><span>Tram 28 route</span></div></div></div>
+            </div></div>
+            <div class="nk-foot"><span class="nk-dots live" role="group" aria-label="Spaces"><button type="button" class="sp-dot amber" data-take data-i="0" aria-label="All tabs" aria-keyshortcuts="Control+1" aria-pressed="true"><span class="sp-tip" aria-hidden="true">All tabs<kbd>⌃1</kbd></span></button><button type="button" class="sp-dot slate" data-take data-i="1" aria-label="Work" aria-keyshortcuts="Control+2" aria-pressed="false"><span class="sp-tip" aria-hidden="true">Work<kbd>⌃2</kbd></span></button><button type="button" class="sp-dot blue" data-take data-i="2" aria-label="Home" aria-keyshortcuts="Control+3" aria-pressed="false"><span class="sp-tip" aria-hidden="true">Home<kbd>⌃3</kbd></span></button><button type="button" class="sp-dot teal" data-take data-i="3" aria-label="Travel" aria-keyshortcuts="Control+4" aria-pressed="false"><span class="sp-tip" aria-hidden="true">Travel<kbd>⌃4</kbd></span></button></span><span class="nk-plus" aria-hidden="true"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page sp-pages" aria-hidden="true">
+              <div class="wp mx sp-pg" data-i="0">
+                <div class="mx-top"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg>Mail</span><span class="find">Search mail</span><span class="me">A</span></div>
+                <div class="mx-side"><span class="write">Write</span><p class="on"><span>Inbox</span><span>5</span></p><p><span>Starred</span><span></span></p><p><span>Sent</span><span></span></p><p><span>Drafts</span><span>1</span></p><p class="mx-acct">ada@studio.example</p></div>
+                <div class="mx-list"><div class="mx-m new"><i class="blue">T</i><b>Theo</b><time>09:20</time><span>Q4 numbers attached</span></div><div class="mx-m new"><i class="slate">L</i><b>Landlord</b><time>09:02</time><span>Rent for January</span></div><div class="mx-m new"><i class="wine">H</i><b>Harbour Hotel</b><time>08:51</time><span>Your booking, 3 nights</span></div><div class="mx-m new"><i class="rose">M</i><b>Mira</b><time>08:30</time><span>Bread on Saturday?</span></div><div class="mx-m new"><i class="teal">D</i><b>Design team</b><time>08:10</time><span>Review at 14:00</span></div><div class="mx-m"><i class="green">B</i><b>Bike shop</b><time>Tue</time><span>Your wheel is trued and ready</span></div></div>
+              </div>
+              <div class="wp mx slate sp-pg" data-i="1">
+                <div class="mx-top"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg>Mail</span><span class="find">Search mail</span><span class="me">A</span></div>
+                <div class="mx-side"><span class="write">Write</span><p class="on"><span>Inbox</span><span>2</span></p><p><span>Starred</span><span></span></p><p><span>Sent</span><span></span></p><p><span>Drafts</span><span>1</span></p><p class="mx-acct">ada@studio.example</p></div>
+                <div class="mx-list"><div class="mx-m new"><i class="blue">T</i><b>Theo</b><time>09:20</time><span>Q4 numbers attached</span></div><div class="mx-m new"><i class="teal">D</i><b>Design team</b><time>08:10</time><span>Review at 14:00</span></div><div class="mx-m"><i class="sand">B</i><b>Billing</b><time>Tue</time><span>Invoice 2291 paid</span></div><div class="mx-m"><i class="green">J</i><b>Jo</b><time>Mon</time><span>Two candidates for Friday</span></div></div>
+              </div>
+              <div class="wp mx sp-pg" data-i="2">
+                <div class="mx-top"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg>Mail</span><span class="find">Search mail</span><span class="me">A</span></div>
+                <div class="mx-side"><span class="write">Write</span><p class="on"><span>Inbox</span><span>2</span></p><p><span>Starred</span><span></span></p><p><span>Sent</span><span></span></p><p><span>Drafts</span><span>1</span></p><p class="mx-acct">ada@home.example</p></div>
+                <div class="mx-list"><div class="mx-m new"><i class="rose">M</i><b>Mira</b><time>10:02</time><span>Bread on Saturday? I’ll bring the starter</span></div><div class="mx-m new"><i class="slate">L</i><b>Landlord</b><time>09:30</time><span>Rent for January</span></div><div class="mx-m"><i class="green">B</i><b>Bike shop</b><time>Tue</time><span>Your wheel is trued and ready</span></div><div class="mx-m"><i class="blue">M</i><b>Mum</b><time>Mon</time><span>Call me Sunday, after lunch</span></div></div>
+              </div>
+              <div class="wp mx teal sp-pg" data-i="3">
+                <div class="mx-top"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg>Mail</span><span class="find">Search mail</span><span class="me">T</span></div>
+                <div class="mx-side"><span class="write">Write</span><p class="on"><span>Inbox</span><span>2</span></p><p><span>Starred</span><span></span></p><p><span>Sent</span><span></span></p><p><span>Drafts</span><span>1</span></p><p class="mx-acct">ada.trips@mail.example</p></div>
+                <div class="mx-list"><div class="mx-m new"><i class="wine">H</i><b>Harbour Hotel</b><time>09:12</time><span>Your booking, 3 nights from 14 March</span></div><div class="mx-m new"><i class="blue">T</i><b>TAP</b><time>08:40</time><span>Boarding pass, LIS, seat 14C</span></div><div class="mx-m"><i class="teal">F</i><b>Ferry line</b><time>Tue</time><span>Ticket for the 17:10 to Cacilhas</span></div><div class="mx-m"><i class="sand">A</i><b>Ana</b><time>Mon</time><span>Dinner in Alfama on Friday?</span></div><div class="mx-m"><i class="slate">L</i><b>Lisboa Card</b><time>Mon</time><span>Your 72-hour card is ready</span></div></div>
+              </div>
+            </div>
+            <div class="sp-pad" aria-hidden="true"><svg><use href="#n-back"/></svg><i></i><i></i></div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>mail.example</span><svg class="end" aria-hidden="true"><use href="#n-again"/></svg></span><svg aria-hidden="true"><use href="#n-more"/></svg></div>
+          </div>
+          <div class="sp-cap">
+            <div class="sp-roll" aria-hidden="true"><div><p><b>18</b>tabs in sight</p><p><b>7</b>in sight, of 18</p><p><b>6</b>in sight, of 18</p><p><b>5</b>in sight, of 18</p></div></div>
+            <span class="sp-keys" aria-hidden="true"><kbd data-mac="⌃">Alt</kbd><kbd>1</kbd><span>–</span><kbd>4</kbd></span>
+            <span class="hidden-words" id="sp-said" role="status"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab " id="shield" data-glyph="noads" data-name="Shield">
+        <header class="top teal">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-noads"/></svg></span>
+          <div><h2>Shield</h2><p>Ads, trackers, pop-ups and nags, gone.</p></div>
+        </header>
+        <div class="same" id="same">
+          <div class="nk blue sh-win" data-fold="shut" data-phone="line" aria-hidden="true">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>pantrynotes.example/recipes/red-cabbage-salad<span class="sh-tags">?utm_source=pinterest&amp;utm_medium=social&amp;fbclid=IwAR2kQ9</span></span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><button type="button" class="shieldbox nk-shield" id="shield-button" tabindex="-1"><svg aria-hidden="true"><use href="#n-shield"/></svg><b class="badge-n" id="badge">9</b></button></div>
+            <div class="nk-col">
+            <div class="nk-top" aria-hidden="true"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-home"/></svg></span><b>Home</b><small>5</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div>
+            <div class="nk-list">
+            <div class="nk-row nk-t cur"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Crunchy red cabbage salad</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (2)</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-weather"/></svg><span>Weather</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-radio"/></svg><span>Radio Lisboa · live</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Brake pads, 105</span></div>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue on"></i><i class="teal"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page">
+              <div class="news-page pn-site pn-b">
+              <div class="takes-room app"><div><div class="asks-app"><svg class="a-x" aria-hidden="true"><use href="#i-cross"/></svg><span class="a-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17c0-6 4-10 10-10 0 6-4 10-10 10zM7 17l5-5"/></svg></span><span class="a-name"><span class="a-t">Pantry Notes</span><span class="a-s">Recipes offline, no ads</span><span class="a-stars">★★★★★ <small>12k</small></span></span><span class="a-open">Open</span></div></div></div>
+              <header class="pn-head"><span class="pn-logo"><span class="pn-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17c0-6 4-10 10-10 0 6-4 10-10 10zM7 17l5-5"/></svg></span>Pantry Notes</span><span class="pn-nav"><span class="on">Recipes</span><span>Weeknight</span><span>Baking</span><span>Seasonal</span><span>Meal plans</span></span><span class="pn-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="pn-sign">Sign in</span><span class="pn-sub">Subscribe</span><svg class="pn-burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></header>
+              <div class="pn-body">
+                <div class="pn-main">
+                  <p class="pn-crumb">Recipes<i>/</i>Salads<i>/</i>Quick</p>
+                  <div class="pn-title">Crunchy red cabbage salad</div>
+                  <p class="pn-dek">Ten minutes, one bowl, and it still crunches at tomorrow’s lunch.</p>
+                  <div class="pn-by"><span class="pn-av">MO</span><span class="pn-who"><b>Maya Okafor</b><small>Updated 12 Nov 2026</small></span><span class="pn-rate"><i>★★★★★</i>4.8 <small>(312)</small></span><span class="pn-jump">Jump to recipe</span></div>
+                  <img class="pn-hero" src="pictures/pantry/hero.webp" alt="">
+                  <div class="takes-room strip"><div><div class="ad across"><span class="x-head"><i>You may like</i><small>Sponsored links</small></span><span class="x-row"><span class="x-card"><img src="pictures/pantry/ad-3.webp" alt=""><span>Chefs are quietly ditching non-stick for this<small>KitchenDeals</small></span></span><span class="x-card"><img src="pictures/pantry/ad-2.webp" alt=""><span>The $19 knife everyone is buying this winter<small>Bladeworks</small></span></span><span class="x-card"><img src="pictures/pantry/ad-1.webp" alt=""><span>Doctors say stop eating this after 8 pm<small>HealthDaily</small></span></span></span></div></div></div>
+                  <p class="pn-p">I make this when the fridge is nearly empty and I want something loud. Salting the cabbage first is the whole trick.</p>
+                  <div class="pn-h">More from the kitchen</div><ul class="pn-more"><li><img src="pictures/pantry/roots.webp" alt=""><span>Roast roots with parsley</span></li><li><img src="pictures/pantry/pear-cake.webp" alt=""><span>Spiced pear cake</span></li><li><img src="pictures/pantry/berries.webp" alt=""><span>Raspberry yoghurt cups</span></li><li><img src="pictures/pantry/ginger.webp" alt=""><span>Ginger and lemon tea</span></li></ul>
+                </div>
+                <div class="pn-card"><div class="c-top"><span class="c-name">Recipe</span><span class="c-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"/></svg>Print</span></div><div class="c-facts"><span><small>Prep</small>10 min</span><span><small>Serves</small>4</span><span><small>Calories</small>180</span></div><div class="c-h">Ingredients</div><ul class="c-ing"><li>½ red cabbage, finely shredded</li><li>2 peppers, red and yellow</li><li>1 red onion, thinly sliced</li><li>1 red chilli</li><li>Juice of 2 limes</li><li>3 tbsp olive oil, 1 tsp honey</li></ul><div class="c-h">Method</div><ol class="c-steps"><li>Salt the cabbage and leave it for five minutes.</li><li>Slice the peppers, onion and chilli.</li><li>Whisk lime, oil and honey, then toss it all.</li></ol></div>
+                <div class="ad tall"><span class="t-choice">Ad<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l7 5-7 5z"/></svg></span><img src="pictures/pantry/ad-pans.webp" alt=""><span class="t-brand">IRONWELL</span><span class="t-say">Cast iron, 40% off</span><span class="t-go">Shop the sale</span></div>
+              </div>
+              <footer class="pn-foot"><span class="pn-logo"><span class="pn-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17c0-6 4-10 10-10 0 6-4 10-10 10zM7 17l5-5"/></svg></span>Pantry Notes</span><span>Recipes</span><span>About</span><span>Newsletter</span><span>Privacy</span><span class="f-c">© 2026</span></footer>
+              <div class="over asks-video"><img src="pictures/pantry/ad-1.webp" alt=""><span class="v-ad">Ad · 0:12</span><span class="v-mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></svg></span><span class="v-bar"><i></i></span><svg class="shut" aria-hidden="true"><use href="#i-cross"/></svg><svg class="v-play" aria-hidden="true"><use href="#i-play"/></svg></div>
+              <div class="over asks-push"><span class="p-from">pantrynotes.example wants to</span><span class="p-what"><svg aria-hidden="true"><use href="#i-bell"/></svg>Show notifications</span><div class="choose"><span>Block</span><span class="push">Allow</span></div></div>
+              <div class="over asks-news"><img src="pictures/pantry/berries.webp" alt=""><div class="n-words"><svg class="n-x" aria-hidden="true"><use href="#i-cross"/></svg><b>Don’t miss a recipe</b><span>Get our free 7-day meal plan when you sign up.</span><em>Your email</em><div class="choose"><span class="push">Subscribe</span></div><small>No thanks</small></div></div>
+              <div class="over asks-sticky"><span class="s-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg></span><div class="s-ban"><span class="s-ad">Ad</span><span class="s-brand">FreshCrate</span><span class="s-say"><b>16 free meals</b> + free delivery</span><span class="s-go">Claim offer</span></div></div>
+              <div class="over asks-cookies"><b>We value your privacy</b><span>We and our 814 partners store and access information on your device to personalise ads and content.</span><div class="choose"><span class="no">Manage</span><span class="no">Reject all</span><span class="push">Accept all</span></div></div>
+            </div>
+            </div>
+          </div>
+          <div class="tray">
+            <button type="button" class="caught" id="all" aria-pressed="true" aria-label="Shield on, 9 caught"><svg aria-hidden="true"><use href="#i-noads"/></svg><b id="count" aria-live="polite">9</b><span class="said">caught</span></button>
+            <ul class="slots" id="slots" aria-label="What Nook caught before you saw it">
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Tracking junk in the address" data-noise="tags"><span class="well"><span class="mn m-tags"><i>pantrynotes</i><em>?utm=pin</em></span><span class="ghost"><svg aria-hidden="true"><use href="#i-tag"/></svg></span></span><span class="lbl">Trackers</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="App banner" data-noise="app"><span class="well"><span class="mn m-app"><s><u>Open</u></s><q></q><q></q></span><span class="ghost"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></span><span class="lbl">App banner</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Notification ask" data-noise="push"><span class="well"><span class="mn m-push"><s><svg aria-hidden="true"><use href="#i-bell"/></svg><q></q><q></q></s></span><span class="ghost"><svg aria-hidden="true"><use href="#i-bell"/></svg></span></span><span class="lbl">Alerts</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Newsletter pop-up" data-noise="news"><span class="well"><span class="mn m-news"><s><svg aria-hidden="true"><use href="#i-mail"/></svg><q></q><u></u></s></span><span class="ghost"><svg aria-hidden="true"><use href="#i-mail"/></svg></span></span><span class="lbl">Newsletter</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Sponsored links" data-noise="strip"><span class="well"><span class="mn m-strip"><s><q></q><q></q><q></q></s></span><span class="ghost"><svg aria-hidden="true"><use href="#i-globe"/></svg></span></span><span class="lbl">Sponsored</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Sidebar ad" data-noise="side"><span class="well"><span class="mn m-side"><q></q><q></q><s><svg aria-hidden="true"><use href="#i-percent"/></svg></s></span><span class="ghost"><svg aria-hidden="true"><use href="#i-percent"/></svg></span></span><span class="lbl">Side ad</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Sticky ad at the bottom" data-noise="sticky"><span class="well"><span class="mn m-sticky"><q></q><q></q><s>Air fryer<u></u></s></span><span class="ghost"><svg aria-hidden="true"><use href="#i-pin"/></svg></span></span><span class="lbl">Sticky ad</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Autoplay video ad" data-noise="video"><span class="well"><span class="mn m-video"><s><svg aria-hidden="true"><use href="#i-play"/></svg></s></span><span class="ghost"><svg aria-hidden="true"><use href="#i-film"/></svg></span></span><span class="lbl">Autoplay</span></button></li>
+              <li><button type="button" class="slot" role="switch" aria-checked="true" aria-label="Cookie wall" data-noise="cookies"><span class="well"><span class="mn m-cookies"><q></q><q></q><s><svg aria-hidden="true"><use href="#i-cookie"/></svg><u></u></s></span><span class="ghost"><svg aria-hidden="true"><use href="#i-cookie"/></svg></span></span><span class="lbl">Cookies</span></button></li>
+            </ul>
+          </div>
+          <div class="flight pn-fly" id="flight" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="tab " id="tidy-tabs" data-glyph="tidy" data-name="Tidy tabs">
+        <header class="top amber">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-tidy"/></svg></span>
+          <div><h2>Tidy tabs</h2><p>Twelve loose tabs, one press, three groups.</p></div>
+        </header>
+        <div class="same">
+          <div class="nk blue sp-win" data-fold="open" data-phone="column">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>ferries.example</span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col">
+            <div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-home"/></svg></span><b>Home</b><small>12</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><button type="button" class="td-key" data-take aria-label="Tidy tabs" aria-keyshortcuts="Control+Meta+T"><svg aria-hidden="true"><use href="#n-filter"/></svg></button></div></div>
+            <div class="nk-list">
+            <div class="td-list"><div class="td-b" data-g="0" inert><button type="button" class="td-h" data-take aria-expanded="true" data-name="Bike repair" data-site="bikes.example"><svg aria-hidden="true"><use href="#n-down"/></svg><span><b>Bike repair</b></span><small>3</small></button></div><div class="td-b" data-g="1" inert><button type="button" class="td-h" data-take aria-expanded="true" data-name="Sourdough" data-site="bread.example"><svg aria-hidden="true"><use href="#n-down"/></svg><span><b>Sourdough</b></span><small>4</small></button></div><div class="td-b" data-g="2" inert><button type="button" class="td-h" data-take aria-expanded="true" data-name="Lisbon trip" data-site="rail.example and 4 more"><svg aria-hidden="true"><use href="#n-down"/></svg><span><b>Lisbon trip</b></span><small>5</small></button></div><div class="nk-row nk-t td-t" data-g="2" data-i="0"><svg class="fav" aria-hidden="true"><use href="#f-tram"/></svg><span>Tram 28</span></div><div class="nk-row nk-t td-t" data-g="1" data-i="1"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Sourdough</span></div><div class="nk-row nk-t td-t" data-g="0" data-i="2"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Brake pads</span></div><div class="nk-row nk-t td-t cur" data-g="2" data-i="3"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span></div><div class="nk-row nk-t td-t" data-g="1" data-i="4"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Oven care</span></div><div class="nk-row nk-t td-t" data-g="0" data-i="5"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Night ride</span></div><div class="nk-row nk-t td-t" data-g="2" data-i="6"><svg class="fav" aria-hidden="true"><use href="#f-map"/></svg><span>Where to eat</span></div><div class="nk-row nk-t td-t" data-g="1" data-i="7"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Rye flour</span></div><div class="nk-row nk-t td-t" data-g="2" data-i="8"><svg class="fav" aria-hidden="true"><use href="#f-hotel"/></svg><span>Hotel</span></div><div class="nk-row nk-t td-t" data-g="0" data-i="9"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Helmets</span></div><div class="nk-row nk-t td-t" data-g="1" data-i="10"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Starter</span></div><div class="nk-row nk-t td-t" data-g="2" data-i="11"><svg class="fav" aria-hidden="true"><use href="#f-map"/></svg><span>Lisbon map</span></div></div>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue on"></i><i class="teal"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page">
+              <div class="wp fr td-pg">
+                <div class="wp-bar fr-bar"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg>Lisbon Ferries</span><nav><span>Times</span><span>Fares</span><span>Piers</span></nav></div>
+                <p class="fr-route">Cais do Sodré <svg aria-hidden="true"><use href="#n-fwd"/></svg> Cacilhas</p>
+                <div class="fr-tt"><p><b>16:40</b><span>Every 20 min</span><em>Pier 1</em></p><p class="hit"><b>17:10</b><span>Last fast boat</span><em>Pier 2</em></p><p><b>17:30</b><span>Slow boat</span><em>Pier 1</em></p><p><b>18:00</b><span>Slow boat</span><em>Pier 1</em></p></div>
+              </div>
+            </div>
+            <div class="nk-put"><span>12 tabs put in 3 groups</span><button type="button" data-take>Undo</button></div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>ferries.example</span><svg class="end" aria-hidden="true"><use href="#n-again"/></svg></span><svg aria-hidden="true"><use href="#n-more"/></svg></div>
+          </div>
+          <div class="td-under">
+            <div class="sp-cap">
+              <div class="sp-roll" aria-hidden="true"><div><p><b>12</b>loose tabs</p><p><b>3</b>groups, named on your device</p></div></div>
+              <span class="sp-keys" aria-hidden="true"><kbd data-mac="⌃">Ctrl</kbd><kbd data-mac="⌘">Shift</kbd><kbd data-mac="T">Y</kbd></span>
+              <span class="hidden-words" id="td-said" role="status"></span>
+            </div>
+            <p class="td-note">Nook names each group on your device. On a Mac or iPhone, Apple Intelligence does it; without it, a group keeps the name of its site.</p>
+</div>
+        </div>
+      </section>
+
+      <section class="tab " id="split-view" data-glyph="beside" data-name="Split view">
+        <header class="top amber">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-beside"/></svg></span>
+          <div><h2>Split view</h2><p>Pages side by side: two on the Mac, up to four on Windows.</p></div>
+        </header>
+        <div class="same">
+          <div class="nk teal" data-fold="shut" data-phone="rail" aria-hidden="true">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>notes.example</span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col">
+            <div class="nk-top" aria-hidden="true"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>4</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div>
+            <div class="nk-list">
+            <div class="nk-row nk-t sv-t cur" data-p="a"><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg><span>Lisbon budget</span></div>
+            <div class="nk-row nk-t sv-t" data-p="b"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-hotel"/></svg><span>Harbour Hotel</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg><span>Lisbon map</span></div>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-rail" aria-hidden="true"><span class="tile"><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span class="tile"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span class="tile"><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span class="tile sv-r-t cur" data-p="a"><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span><span class="tile sv-r-t" data-p="b"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg></span><span class="tile"><svg class="fav" aria-hidden="true"><use href="#f-hotel"/></svg></span><span class="tile"><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span class="tile plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><span class="vd"><i class="slate"></i><i class="blue"></i><i class="on"></i></span><span class="tile gear"><svg aria-hidden="true"><use href="#n-sliders"/></svg></span></div>
+            <div class="nk-split sv-stage">
+              <div class="nk-page sv-a"><div class="wp nt"><p class="nt-crumb">Notes / Travel</p><h4>Lisbon budget</h4><table>
+                <tr><td>Hotel, 3 nights</td><td>€312</td></tr><tr><td>Flights</td><td>€186</td></tr><tr><td>Tram passes</td><td>€24</td></tr>
+                <tr class="sv-fill"><td>Ferry back at</td><td><b class="sv-field"><i id="sv-typed"></i><u></u></b></td></tr><tr><td>Ferry tickets</td><td>€8</td></tr><tr class="sum"><td>Total</td><td>€530</td></tr></table></div></div>
+              <div class="nk-page sv-b">
+                <div class="wp fr sv-pane" data-k="ferry"><div class="wp-bar fr-bar"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg>Tejo Ferries</span><nav><span>Times</span><span>Fares</span></nav></div>
+                  <p class="fr-route">Cais do Sodré <svg aria-hidden="true"><use href="#n-fwd"/></svg> Cacilhas</p>
+                  <div class="fr-tt"><p><b>16:40</b><span>Every 20 min</span><em>Pier 2</em></p><p class="hit"><b>17:10</b><span>Last fast boat</span><em>Pier 2</em></p><p><b>17:30</b><span>Slow boat</span><em>Pier 1</em></p><p><b>18:00</b><span>Slow boat</span><em>Pier 1</em></p><p><b>18:30</b><span>Slow boat</span><em>Pier 1</em></p></div></div>
+                <div class="wp sv-pane sv-map" data-k="map"><div class="wp-bar"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg>Lisbon map</span><nav><span>Search</span><span>Routes</span></nav></div>
+                  <span class="sv-land"></span><span class="sv-river"></span><span class="sv-pin one"></span><span class="sv-pin two"></span></div>
+              </div>
+              <span class="nk-handle sv-seam" data-take><i></i></span>
+              <span class="sv-drop"><svg aria-hidden="true"><use href="#i-beside"/></svg></span>
+              <span class="nk-row sv-ghost"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span></span>
+            </div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg><span>notes.example</span><svg class="end" aria-hidden="true"><use href="#n-again"/></svg></span><svg aria-hidden="true"><use href="#n-more"/></svg></div>
+          </div>
+          <div class="tray">
+            <div class="caught big"><svg aria-hidden="true"><use href="#i-flip"/></svg><b class="num" id="sv-n">0</b><span class="said" id="sv-said">tab flips</span></div>
+            <ul class="slots" role="radiogroup" aria-label="Beside">
+              <li><button type="button" class="slot" role="radio" data-take data-k="one" aria-checked="false"><span class="well keep"><span class="sv-mini one"><i></i></span></span><span class="lbl">One page</span></button></li>
+              <li><button type="button" class="slot" role="radio" data-take data-k="ferry" aria-checked="true"><span class="well keep"><span class="sv-mini"><i></i><i class="teal"></i></span></span><span class="lbl">Ferry times</span></button></li>
+              <li><button type="button" class="slot" role="radio" data-take data-k="map" aria-checked="false"><span class="well keep"><span class="sv-mini"><i></i><i class="blue"></i></span></span><span class="lbl">Map</span></button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab " id="sleeping-tabs" data-glyph="moon" data-name="Sleeping tabs">
+        <header class="top amber">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-moon"/></svg></span>
+          <div><h2>Sleeping tabs</h2><p>Tabs you left rest, and give memory back.</p></div>
+        </header>
+        <div class="same">
+          <div class="nk blue" data-fold="open" data-phone="column" aria-hidden="true">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>mail.example</span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col">
+            <div class="nk-top" aria-hidden="true"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-home"/></svg></span><b>Home</b><small>20</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div>
+            <div class="nk-list">
+            <button type="button" class="nk-row nk-t sl-t cur" data-i="0" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (2)</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="1" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-radio"/></svg><span>Radio Lisboa · live</span><svg class="nk-snd" aria-hidden="true"><use href="#n-sound"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="2" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="3" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Sourdough, step by step</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="4" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Q4 plan</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="5" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-hotel"/></svg><span>Harbour Hotel</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="6" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Brake pads, 105</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="7" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-sheet"/></svg><span>Invoices 2026</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="8" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-tram"/></svg><span>Tram 28 route</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="9" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-weather"/></svg><span>Weather</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="10" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-bike"/></svg><span>Night ride</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="11" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Rye flour</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="12" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg><span>Calendar</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button type="button" class="nk-row nk-t sl-t" data-i="13" tabindex="-1"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Recipes</span><svg class="sl-m" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <p class="nk-row nk-more">6 more</p>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue on"></i><i class="teal"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page">
+              <div class="wp mx">
+                <div class="mx-top"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg>Mail</span><span class="find">Search mail</span><span class="me">A</span></div>
+                <div class="mx-side"><span class="write">Write</span><p class="on"><span>Inbox</span><span>2</span></p><p><span>Starred</span><span></span></p><p><span>Sent</span><span></span></p><p><span>Drafts</span><span>1</span></p><p class="mx-acct">ada@home.example</p></div>
+                <div class="mx-list"><div class="mx-m new"><i class="rose">M</i><b>Mira</b><time>10:02</time><span>Bread on Saturday? I’ll bring the starter</span></div><div class="mx-m new"><i class="slate">L</i><b>Landlord</b><time>09:30</time><span>Rent for January</span></div><div class="mx-m"><i class="green">B</i><b>Bike shop</b><time>Tue</time><span>Your wheel is trued and ready</span></div><div class="mx-m"><i class="blue">M</i><b>Mum</b><time>Mon</time><span>Call me Sunday, after lunch</span></div><div class="mx-m"><i class="sand">L</i><b>Library</b><time>Mon</time><span>Two books due on Friday</span></div></div>
+              </div>
+            </div>
+            <div class="nk-pop sl-pop">
+              <h5><svg aria-hidden="true"><use href="#n-memory"/></svg>Memory<b class="num" id="sl-gb">0.4 GB</b></h5>
+              <div class="sl-meter"><i class="sl-used"></i><i class="sl-free"></i></div>
+              <p class="sl-scale"><span>0</span><span id="sl-freed"></span><span>2.6 GB</span></p>
+              <ul class="sl-legend"><li><i class="aw"></i><b id="sl-aw">2</b><span>awake</span></li><li><i class="as"></i><b id="sl-as">0</b><span>asleep</span></li><li><i class="lg"></i><b id="sl-lg">18</b><span>let go</span></li></ul>
+              <p class="sl-foot"><svg aria-hidden="true"><use href="#n-sound"/></svg>Playing sound? Left awake.</p>
+            </div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>mail.example</span><svg class="end" aria-hidden="true"><use href="#n-again"/></svg></span><svg aria-hidden="true"><use href="#n-more"/></svg></div>
+          </div>
+          <div class="tray">
+            <button type="button" class="caught big" id="sl-all" aria-label="Memory given back, press to flip between just now and an hour"><svg aria-hidden="true"><use href="#i-memory"/></svg><b class="num" id="sl-n" aria-live="polite">2.2</b><span class="said">GB given back</span></button>
+            <ul class="slots" role="radiogroup" aria-label="Time away"><li><button type="button" class="slot" role="radio" data-i="0" aria-checked="false"><span class="well keep"><span class="sl-mini"><b>2.6</b><small>GB</small><i></i></span></span><span class="lbl"><svg><use href="#i-sun"/></svg>Just now</span></button></li><li><button type="button" class="slot" role="radio" data-i="1" aria-checked="false"><span class="well keep"><span class="sl-mini"><b>1.2</b><small>GB</small><i></i></span></span><span class="lbl"><svg><use href="#i-moon"/></svg>10 min</span></button></li><li><button type="button" class="slot" role="radio" data-i="2" aria-checked="true"><span class="well keep"><span class="sl-mini"><b>0.4</b><small>GB</small><i></i></span></span><span class="lbl"><svg><use href="#i-moon"/></svg>1 hour</span></button></li></ul>
+          </div>
+        </div>
+        <details class="fine"><summary><svg aria-hidden="true"><use href="#i-ask"/></svg>How much lighter?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>With twenty public pages open in Nook for Windows, all but one forgotten, Nook and its engine took 2.6 GB of the PC’s memory awake, 1.2 GB asleep and 0.4 GB let go. Measured on 13 December 2026 on a test copy of Windows 11 with 8 GB, without sitting out the wait: the middle of three runs. The picture is an example: in the measurement nineteen of the twenty were put to sleep, where here a tab playing sound, Radio Lisboa, is left alone, as it is in Nook. The times are Windows’s, where a tab sleeps and is then let go. On the Mac a tab skips the sleep and is let go after an hour; on the iPhone, after ten minutes.</p></details>
+      </section>
+      <section class="tab " id="picture-in-picture" data-glyph="film" data-name="Picture in picture">
+        <header class="top teal">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-film"/></svg></span>
+          <div><h2>Picture in picture</h2><p>The film follows you to any tab.</p></div>
+        </header>
+        <div class="same">
+          <div class="nk blue" data-fold="shut">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>sailing.example</span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col">
+            <div class="nk-top" aria-hidden="true"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-home"/></svg></span><b>Home</b><small>4</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div>
+            <div class="nk-list">
+            <button type="button" class="nk-row nk-t cur" data-take data-go="film"><svg class="fav" aria-hidden="true"><use href="#f-film"/></svg><span>Evening sail · Harbour Films</span><svg class="nk-snd" aria-hidden="true"><use href="#n-sound"/></svg></button>
+            <button type="button" class="nk-row nk-t" data-take data-go="ferry"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span></button>
+            <button type="button" class="nk-row nk-t" data-take data-go="weather"><svg class="fav" aria-hidden="true"><use href="#f-weather"/></svg><span>Harbour, tonight</span></button>
+            <button type="button" class="nk-row nk-t" data-take data-go="mail"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (4)</span></button>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue on"></i><i class="teal"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page pp-pages">
+              <div class="wp pg pg-film" data-page="film">
+                <div class="wp-bar"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-film"/></svg>Harbour Films</span><nav><b>Films</b><span>Shorts</span><span>Live</span></nav><span class="end dim">Sign in</span></div>
+                <p class="pp-title"><b>Evening sail</b><span class="dim">Harbour Films · 4:12 · A boat goes out at dusk</span></p>
+              </div>
+              <div class="wp fr pg" data-page="ferry">
+                <div class="wp-bar fr-bar"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg>Harbour Ferry</span><nav><span>Times</span><span>Fares</span><span>Piers</span></nav></div>
+                <p class="fr-route">Harbour <svg aria-hidden="true"><use href="#n-fwd"/></svg> Gull Island</p>
+                <div class="fr-tt"><p><b>17:10</b><span>Kittiwake</span><em>Pier 2</em></p><p><b>18:25</b><span>Tern</span><em>Pier 1</em></p><p><b>19:40</b><span>Marigold</span><em>Pier 2</em></p><p><b>21:05</b><span>Puffin</span><em>Pier 1</em></p></div>
+              </div>
+              <div class="wp wx pg" data-page="weather">
+                <div class="wp-bar wx-bar"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-weather"/></svg>Harbour Weather</span><nav><b>Tonight</b><span>Hourly</span><span>10 days</span><span>Radar</span></nav><span class="end dim">°C</span></div>
+                <div class="wx-now"><h4>Harbour, tonight</h4><span class="wx-big"><svg aria-hidden="true"><use href="#w-sun"/></svg>14°</span><p><b>Clear, light wind</b><span class="dim">NW 9 km/h · Sunset 20:41</span></p></div>
+                <div class="wx-hours"><span class="dim">18:00<svg aria-hidden="true"><use href="#w-sun"/></svg><b>15°</b></span><span class="dim">19:00<svg aria-hidden="true"><use href="#w-sun"/></svg><b>15°</b></span><span class="dim">20:00<svg aria-hidden="true"><use href="#w-cloud"/></svg><b>14°</b></span><span class="dim">21:00<svg aria-hidden="true"><use href="#w-moon"/></svg><b>13°</b></span><span class="dim">22:00<svg aria-hidden="true"><use href="#w-moon"/></svg><b>12°</b></span><span class="dim">23:00<svg aria-hidden="true"><use href="#w-moon"/></svg><b>12°</b></span></div>
+                <div class="wx-sea"><span><small class="dim">Water</small><b>13°</b></span><span><small class="dim">Waves</small><b>0.4 m</b></span><span><small class="dim">Tide</small><b>High 21:12</b></span></div>
+              </div>
+              <div class="wp mx pg" data-page="mail">
+                <div class="mx-top"><span class="logo"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg>Mail</span><span class="find">Search mail</span><span class="me">A</span></div>
+                <div class="mx-side"><span class="write">Write</span><p class="on"><span>Inbox</span><span>4</span></p><p><span>Starred</span><span></span></p><p><span>Sent</span><span></span></p><p><span>Drafts</span><span>1</span></p><p class="mx-acct">ada@home.example</p></div>
+                <div class="mx-list"><div class="mx-m new"><i class="rose">M</i><b>Mira</b><time>10:02</time><span>Saturday sail? Bring the thermos</span></div><div class="mx-m new"><i class="teal">H</i><b>Harbour Club</b><time>09:40</time><span>Your berth is booked for Sunday</span></div><div class="mx-m new"><i class="green">F</i><b>Ferry line</b><time>Tue</time><span>Ticket for the 17:10 to Gull Island</span></div><div class="mx-m new"><i class="blue">T</i><b>Theo</b><time>Mon</time><span>Photos from last week</span></div></div>
+              </div>
+              <div class="nk-pipw" id="pp-film" data-take>
+                <span class="sea" aria-hidden="true"><span class="sun"></span><span class="water"></span><span class="boat"><svg viewBox="0 0 40 30"><path d="M19 3v19M19 4l12 16H19zM17 7L8 20h9z" /><path d="M5 23h30l-4 5H9z"/></svg></span></span>
+                <span class="pp-x" aria-hidden="true"><svg aria-hidden="true"><use href="#n-close"/></svg></span>
+                <span class="pp-bar" aria-hidden="true"><i></i></span>
+                <span class="pp-clock num" aria-hidden="true">1:12</span>
+                <span class="pp-keys"><button type="button" class="pp-home" data-take aria-label="Back to its tab"><svg><use href="#i-pop"/></svg></button></span>
+              </div>
+            </div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-film"/></svg><span>sailing.example</span><svg class="end" aria-hidden="true"><use href="#n-again"/></svg></span><svg aria-hidden="true"><use href="#n-more"/></svg></div>
+          </div>
+          <div class="tray">
+            <div class="caught big" aria-live="polite"><svg aria-hidden="true"><use href="#i-film"/></svg><b class="num" id="pp-count">0</b><span class="said" id="pp-said">tabs it came to</span></div>
+            <ul class="slots" aria-label="Go to a tab">
+              <li><button type="button" class="slot" data-take data-go="ferry" aria-checked="false"><span class="well"><span class="mini-pg mp-ferry"><q></q><q></q><q></q></span><span class="mini-film"></span><span class="ghost"><svg aria-hidden="true"><use href="#i-film"/></svg></span></span><span class="lbl">Ferry times</span></button></li>
+              <li><button type="button" class="slot" data-take data-go="weather" aria-checked="false"><span class="well"><span class="mini-pg mp-weather"><em>14°</em></span><span class="mini-film"></span><span class="ghost"><svg aria-hidden="true"><use href="#i-film"/></svg></span></span><span class="lbl">Weather</span></button></li>
+              <li><button type="button" class="slot" data-take data-go="mail" aria-checked="false"><span class="well"><span class="mini-pg mp-mail"><q></q><q></q><q></q></span><span class="mini-film"></span><span class="ghost"><svg aria-hidden="true"><use href="#i-film"/></svg></span></span><span class="lbl">Mail</span></button></li>
+              <li><button type="button" class="slot home" data-take data-go="film"><span class="well keep"><span class="mini-film big-film"></span></span><span class="lbl"><svg aria-hidden="true"><use href="#i-pop"/></svg>Its tab</span></button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab " id="reader-view" data-glyph="book" data-name="Reader view">
+        <header class="top teal">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+          <div><h2>Reader view</h2><p>Just the story, nothing around it.</p></div>
+        </header>
+        <div class="same">
+          <div class="nk blue" data-fold="shut" aria-hidden="true">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>slowpost.example</span><button type="button" class="rv-key" data-take tabindex="-1" aria-pressed="false" aria-label="Reader view"><svg aria-hidden="true"><use href="#i-book"/></svg></button><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col">
+            <div class="nk-top" aria-hidden="true"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-home"/></svg></span><b>Home</b><small>5</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-notes"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div>
+            <div class="nk-list">
+            <div class="nk-row nk-t cur"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>How to do nothing · The Slow Post</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Inbox (2)</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-weather"/></svg><span>Weather</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-bread"/></svg><span>Sourdough, step by step</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-ferry"/></svg><span>Ferry times</span></div>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue on"></i><i class="teal"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page rv-page">
+              <div class="rv-junk">
+              <div class="rv-mast"><b>The Slow Post</b><span>News</span><span>Life</span><span>Food</span><span>Travel</span><em>Subscribe</em></div>
+              <div class="rv-share"><span><svg><use href="#i-star"/></svg></span><span><svg><use href="#i-mail"/></svg></span><span><svg><use href="#i-chat"/></svg></span><span><svg><use href="#i-bell"/></svg></span></div>
+              <div class="rv-side"><span class="promo"><small>Ad</small><b>Mattress sale</b>Up to 50% off</span><span class="promo two"><small>Ad</small><b>Sleep better</b>100 nights free</span></div>
+              <div class="rv-video"><svg><use href="#i-play"/></svg><span>Ad · 0:14</span></div>
+              <div class="rv-sticky"><span>Sponsored</span>Ten habits to drop<b>Read more</b></div>
+              </div>
+              <article class="rv-story">
+              <p class="rv-kicker">Life</p>
+              <h3>How to do nothing for ten minutes</h3>
+              <p class="rv-by">Mira Holt · 4 min</p>
+              <p>Sit by a window. Leave the phone in the other room, where it can be busy by itself.</p>
+              <div class="rv-inline"><i>Promoted</i><span>You won’t believe this chair</span><span>Doctors love this tea</span></div>
+              <p>The first minute is the longest. You will think of a letter you never answered. Let it wait; it has waited this long.</p>
+              <p>Around the sixth, the light moves across the floor, and you notice that it does this every day.</p>
+              <p>By the tenth you have done nothing at all, and it was not nothing.</p>
+              </article>
+            </div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>slowpost.example</span><button type="button" class="rv-key end" data-take tabindex="-1" aria-pressed="false" aria-label="Reader view"><svg aria-hidden="true"><use href="#i-book"/></svg></button></span><svg aria-hidden="true"><use href="#n-more"/></svg></div>
+          </div>
+          <div class="tray">
+            <button type="button" class="caught big" data-take id="rv-big" aria-pressed="false"><svg aria-hidden="true"><use href="#i-book"/></svg><b class="num">25%</b><span class="said">is the story</span></button>
+            <ul class="slots" role="radiogroup" aria-label="How the page is shown">
+              <li><button type="button" class="slot" role="radio" data-take data-to="0" aria-checked="true"><span class="well keep"><span class="rv-mini m-page"><i class="mm"></i><i class="ms"></i><i class="mt"><q></q><q></q><q></q><q></q></i><i class="ma"></i><i class="mb"></i></span></span><span class="lbl">Page <small>25%</small></span></button></li>
+              <li><button type="button" class="slot" role="radio" data-take data-to="1" aria-checked="false"><span class="well keep"><span class="rv-mini m-read"><i class="mt"><q></q><q></q><q></q><q></q><q></q></i></span></span><span class="lbl">Reader <small>100%</small></span></button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="tab " id="chrome-extensions" data-glyph="puzzle" data-name="Chrome extensions">
+        <header class="top">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-puzzle"/></svg></span>
+          <div><h2>Chrome extensions</h2><p>The ones you already use. One press each.</p></div>
+        </header>
+        <div class="xw">
+          <div class="nk slate xnews" data-fold="shut" aria-hidden="true">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>postbox.example</span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><div class="xbar"><span class="xb on" data-x="op"><img src="logos/1password.svg" alt=""></span><span class="xb on" data-x="ub"><img src="logos/ublockorigin.svg" alt=""><b class="xn">9</b></span><span class="xb on" data-x="gr"><img src="logos/grammarly-icon.svg" alt=""></span><svg class="xpz" aria-hidden="true"><use href="#i-puzzle"/></svg></div><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col">
+            <div class="nk-top" aria-hidden="true"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-work"/></svg></span><b>Work</b><small>5</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-sheet"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div>
+            <div class="nk-list">
+            <div class="nk-row nk-t cur"><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>Sign in · Postbox</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-doc"/></svg><span>Q4 plan</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-sheet"/></svg><span>Invoices 2026</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg><span>Calendar</span></div>
+            <div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-chat"/></svg><span>Design review</span></div>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate on"></i><i class="blue"></i><i class="teal"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page xpage">
+              <div class="xform">
+              <strong>Sign in to Postbox</strong>
+              <label>Email<span class="xf" data-f="mail"><em>sam.lee@postbox.example</em><img class="xg" src="logos/grammarly-icon.svg" alt=""></span></label>
+              <label>Password<span class="xf" data-f="pass"><em>••••••••••••</em><img class="xk" src="logos/1password.svg" alt=""></span></label>
+              <span class="xgo">Sign in</span>
+              </div>
+            </div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg><span>postbox.example</span><svg class="end" aria-hidden="true"><use href="#n-again"/></svg></span><div class="xbar xbar-phone"><span class="xb on" data-x="op"><img src="logos/1password.svg" alt=""></span><span class="xb on" data-x="ub"><img src="logos/ublockorigin.svg" alt=""><b class="xn">9</b></span><span class="xb on" data-x="gr"><img src="logos/grammarly-icon.svg" alt=""></span><svg class="xpz" aria-hidden="true"><use href="#i-puzzle"/></svg></div></div>
+          </div>
+          <div class="tray xtray">
+            <div class="caught xcount"><svg aria-hidden="true"><use href="#i-puzzle"/></svg><b id="x-n">3</b><span class="said">added</span></div>
+            <ul class="slots xslots">
+              <li><button type="button" class="slot xs" role="switch" aria-checked="true" data-x="op"><span class="xwell" aria-hidden="true"><span class="off"><img src="logos/1password.svg" alt=""><em><svg><use href="#i-plus"/></svg>Add</em></span><span class="on"><span class="mf"><i>••••••••</i><img src="logos/1password.svg" alt=""></span></span></span><span class="xl"><b class="xname">1Password</b><small class="xdid"><svg aria-hidden="true"><use href="#i-key"/></svg>Filled in</small></span></button></li>
+              <li><button type="button" class="slot xs" role="switch" aria-checked="true" data-x="ub"><span class="xwell" aria-hidden="true"><span class="off"><img src="logos/ublockorigin.svg" alt=""><em><svg><use href="#i-plus"/></svg>Add</em></span><span class="on"><span class="mp"><span class="mk"><img src="logos/ublockorigin.svg" alt=""><b class="xn">9</b></span><span class="ml"><q></q><s></s><q></q></span></span></span></span><span class="xl"><b class="xname">uBlock Origin</b><small class="xdid"><svg aria-hidden="true"><use href="#i-noads"/></svg><span class="xn">9</span> blocked</small></span></button></li>
+              <li><button type="button" class="slot xs" role="switch" aria-checked="true" data-x="gr"><span class="xwell" aria-hidden="true"><span class="off"><img src="logos/grammarly-icon.svg" alt=""><em><svg><use href="#i-plus"/></svg>Add</em></span><span class="on"><span class="mgr"><span>Thanks, Sam</span><img src="logos/grammarly-icon.svg" alt=""></span></span></span><span class="xl"><b class="xname">Grammarly</b><small class="xdid"><svg aria-hidden="true"><use href="#i-check"/></svg>Checking</small></span></button></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="facts"><li><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows</li><li><svg aria-hidden="true"><use href="#i-mac"/></svg>macOS 15.4 or later</li><li><svg aria-hidden="true"><use href="#i-puzzle"/></svg>From the Chrome Web Store</li></ul>
+      </section>
+
+      <section class="tab " id="everything" data-glyph="grid" data-name="Everything it does">
+        <header class="top">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-grid"/></svg></span>
+          <div><h2>Everything it does</h2><p><span id="about" role="status"><span id="ev-sum"><b id="ev-n">37</b> things, <span id="ev-on">on all three</span>. Blue ones have a tab of their own.</span><span id="ev-say" hidden></span></span></p></div>
+          <fieldset class="looks icons" id="sift" hidden>
+            <legend class="hidden-words">Show what Nook does on</legend>
+            <div class="looks-row">
+              <label title="Everything"><input type="radio" name="sift" value="" aria-label="Everything" checked><span><svg aria-hidden="true"><use href="#i-grid"/></svg></span></label>
+              <label title="Windows"><input type="radio" name="sift" value="w" aria-label="Windows"><span><svg aria-hidden="true"><use href="#i-windows"/></svg></span></label>
+              <label title="Mac"><input type="radio" name="sift" value="m" aria-label="Mac"><span><svg aria-hidden="true"><use href="#i-mac"/></svg></span></label>
+              <label title="iPhone"><input type="radio" name="sift" value="i" aria-label="iPhone"><span><svg aria-hidden="true"><use href="#i-phone"/></svg></span></label>
+            </div>
+          </fieldset>
+        </header>
+        <div class="ev" id="cells">
+          <div class="evs"><p class="evh">Tabs<b>12</b></p>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="Separate sets of tabs, each with a name, a picture and a colour."><svg aria-hidden="true"><use href="#i-spaces"/></svg>Spaces</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="A space can keep its own, so a site knows you as someone else there."><svg aria-hidden="true"><use href="#i-person"/></svg>Separate logins</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="As tiles at the top. Closing one only puts it to rest."><svg aria-hidden="true"><use href="#i-pin"/></svg>Pinned tabs</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Tabs together under a name and a colour, open or folded."><svg aria-hidden="true"><use href="#i-group"/></svg>Tab groups</button>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="Loose tabs go into groups. Undo puts them back."><svg aria-hidden="true"><use href="#i-tidy"/></svg>Tidy tabs</button>
+            <button type="button" class="evc" data-on="w m" aria-describedby="about" data-about="Down the side, folded to icons, or across the top."><svg aria-hidden="true"><use href="#i-column"/></svg>Side or top</button>
+            <button type="button" class="evc tried" data-on="w m" aria-describedby="about" data-about="With a handle between them."><svg aria-hidden="true"><use href="#i-beside"/></svg>Split view</button>
+            <button type="button" class="evc" data-on="w m" aria-describedby="about" data-about="Carry a tab out, and it has a window of its own."><svg aria-hidden="true"><use href="#i-frames"/></svg>Tab to window</button>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="Tabs you left give memory back. Closed later, if you like."><svg aria-hidden="true"><use href="#i-moon"/></svg>Sleeping tabs</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Sites that should never sleep."><svg aria-hidden="true"><use href="#i-sun"/></svg>Keep awake</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="The tab playing sound is marked. One press mutes it."><svg aria-hidden="true"><use href="#i-sound"/></svg>Mute a tab</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Their own cookies, and nothing kept in your history."><svg aria-hidden="true"><use href="#i-private"/></svg>Private tabs</button>
+          </div>
+          <div class="evs"><p class="evh">Quiet<b>7</b></p>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="Ads and trackers are never fetched."><svg aria-hidden="true"><use href="#i-noads"/></svg>Shield</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Nook presses “Reject” on the notices it knows, and hides most others."><svg aria-hidden="true"><use href="#i-cookie"/></svg>Cookie banners</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Where you are is told no. On Windows, notifications too."><svg aria-hidden="true"><use href="#i-place"/></svg>Fewer prompts</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="The tags that say where you came from are taken off."><svg aria-hidden="true"><use href="#i-tag"/></svg>Clean links</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Choose a box, and that site never shows it again."><svg aria-hidden="true"><use href="#i-away"/></svg>Hide any box</button>
+            <button type="button" class="evc" data-on="w m" aria-describedby="about" data-about="If you like, nothing plays until you click."><svg aria-hidden="true"><use href="#i-wait"/></svg>No autoplay</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Asks for https before anything else."><svg aria-hidden="true"><use href="#i-lock"/></svg>HTTPS first</button>
+          </div>
+          <div class="evs"><p class="evh">Reading<b>5</b></p>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="Reading mode, set like a page in a book."><svg aria-hidden="true"><use href="#i-book"/></svg>Reader view</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="For a site with no dark look, or for all of them."><svg aria-hidden="true"><use href="#i-dark"/></svg>Dark mode</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="On your device. On a Mac from macOS 15, on the iPhone from iOS 18."><svg aria-hidden="true"><use href="#i-translate"/></svg>Translate</button>
+            <button type="button" class="evc" data-on="w m" aria-describedby="about" data-about="Set it once, and that site stays so."><svg aria-hidden="true"><use href="#i-size"/></svg>Text size</button>
+            <button type="button" class="evc tried" data-on="w m" aria-describedby="about" data-about="They stay on screen when you change tabs."><svg aria-hidden="true"><use href="#i-film"/></svg>Picture in picture</button>
+          </div>
+          <div class="evs"><p class="evh">Finding<b>5</b></p>
+            <button type="button" class="evc" aria-describedby="about" data-about="An address or words. Nothing is sent until you press Enter or Go, unless you ask for suggestions."><svg aria-hidden="true"><use href="#i-globe"/></svg>Address bar</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Finishes what you type from your own history, on your device."><svg aria-hidden="true"><use href="#i-history"/></svg>Autocomplete</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Google, DuckDuckGo, Bing, Brave Search, Ecosia or Kagi."><svg aria-hidden="true"><use href="#i-engine"/></svg>Search engine</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="One step to a copied address."><svg aria-hidden="true"><use href="#i-paste"/></svg>Paste and go</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="By a few letters of its name, in any space. Ctrl+K tries it on this site."><svg aria-hidden="true"><use href="#i-find"/></svg>Find a tab</button>
+          </div>
+          <div class="evs"><p class="evh">Yours<b>8</b></p>
+            <button type="button" class="evc tried" data-on="w m" aria-describedby="about" data-about="From the Chrome Web Store. On a Mac, with macOS 15.4 or later."><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Chrome extensions</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Remembered and filled in. They stay on the device you saved them on."><svg aria-hidden="true"><use href="#i-key"/></svg>Passwords</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="Nothing to sign in to, and nothing sent to us about what you do."><svg aria-hidden="true"><use href="#i-noaccount"/></svg>No account</button>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="Tabs, spaces and bookmarks the same on each, through your iCloud or a folder. Still being tested."><svg aria-hidden="true"><use href="#i-sync"/></svg>Sync</button>
+            <button type="button" class="evc" aria-describedby="about" data-about="A page of their own, easy to search."><svg aria-hidden="true"><use href="#i-star"/></svg>Bookmarks</button>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="From Arc, Chrome and its relatives, Firefox or Safari. On the iPhone, from a file."><svg aria-hidden="true"><use href="#i-movein"/></svg>Import</button>
+            <button type="button" class="evc tried" aria-describedby="about" data-about="The frame changes, never the page."><svg aria-hidden="true"><use href="#i-theme"/></svg>Eight themes</button>
+            <button type="button" class="evc" data-on="w m" aria-describedby="about" data-about="Put in when you close Nook. Nothing restarts by itself."><svg aria-hidden="true"><use href="#i-update"/></svg>Quiet updates</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab " id="devices" data-glyph="devices" data-name="PC, Mac and iPhone">
+        <header class="top">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-devices"/></svg></span>
+          <div><h2>PC, Mac and iPhone</h2><p>Open a tab on one. It’s on the others too.</p></div>
+        </header>
+        <div class="dv">
+          <div class="dvrow go">
+            <div class="dvd pc" data-d="pc"><p class="dvh"><svg><use href="#i-windows"/></svg>Windows</p><div class="dvs"><ul class="dvt"><li><i class="h3"></i>Inbox</li><li><i class="h1"></i>Weather, Lisbon</li><li class="new"><i class="h4"></i>Lisbon flights</li></ul><button type="button" class="dvplus" aria-label="Open a tab on the PC"><svg><use href="#i-plus"/></svg></button></div></div>
+            <div class="dvlink"><span class="dvfile"><svg><use href="#i-sync"/></svg><b>Your iCloud or a folder</b><small>No account</small></span></div>
+            <div class="dvd mac" data-d="mac"><p class="dvh"><svg><use href="#i-mac"/></svg>Mac</p><div class="dvs"><ul class="dvt"><li><i class="h3"></i>Inbox</li><li><i class="h1"></i>Weather, Lisbon</li><li class="new"><i class="h4"></i>Lisbon flights</li></ul><button type="button" class="dvplus" aria-label="Open a tab on the Mac"><svg><use href="#i-plus"/></svg></button></div></div>
+            <div class="dvd ph" data-d="ph"><p class="dvh"><svg><use href="#i-phone"/></svg>iPhone</p><div class="dvs"><ul class="dvt"><li><i class="h3"></i>Inbox</li><li><i class="h1"></i>Weather, Lisbon</li><li class="new"><i class="h4"></i>Lisbon flights</li></ul><button type="button" class="dvplus" aria-label="Open a tab on the iPhone"><svg><use href="#i-plus"/></svg></button></div></div>
+          </div>
+          <div class="tray dvtray">
+            <div class="dvgrp"><p class="dvg"><svg><use href="#i-sync"/></svg>Travels</p><span class="dvc on"><svg><use href="#i-frames"/></svg>Tabs</span><span class="dvc on"><svg><use href="#i-spaces"/></svg>Spaces</span><span class="dvc on"><svg><use href="#i-star"/></svg>Bookmarks</span></div>
+            <div class="dvgrp"><p class="dvg"><svg><use href="#i-lock"/></svg>Stays put</p><span class="dvc"><svg><use href="#i-history"/></svg>History</span><span class="dvc"><svg><use href="#i-key"/></svg>Passwords</span><span class="dvc"><svg><use href="#i-person"/></svg>Sign-ins</span><span class="dvc"><svg><use href="#i-private"/></svg>Private tabs</span></div>
+          </div>
+        </div>
+        <ul class="facts"><li><svg aria-hidden="true"><use href="#i-noaccount"/></svg>Never through us</li><li><svg aria-hidden="true"><use href="#i-history"/></svg>Still being tested</li></ul>
+      </section>
+
+      <section class="tab themes" id="themes" data-glyph="theme" data-name="Themes">
+        <header class="top">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-theme"/></svg></span>
+          <div><h2>Themes</h2><p>Eight of them. Press one, and this site wears it.</p></div>
+          <fieldset class="looks" id="looks" hidden>
+            <legend class="hidden-words">Light or dark</legend>
+            <div class="looks-row">
+              <label><input type="radio" name="look" value="automatic" checked><span><svg aria-hidden="true"><use href="#i-devices"/></svg>Automatic</span></label>
+              <label><input type="radio" name="look" value="light"><span><svg aria-hidden="true"><use href="#i-sun"/></svg>Light</span></label>
+              <label><input type="radio" name="look" value="dark"><span><svg aria-hidden="true"><use href="#i-moon"/></svg>Dark</span></label>
+            </div>
+          </fieldset>
+        </header>
+        <fieldset class="chooser" id="chooser" hidden>
+          <legend class="hidden-words">Choose a theme</legend>
+          <div class="choices th">
+            <label class="choice thc">
+              <input type="radio" name="theme" value="nook" data-line="Its own look, with the blue of its icon." checked>
+              <span class="win" data-theme="nook" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="nook" data-look="light"></s><span class="choice-name">Nook</span></span>
+            </label>
+            <label class="choice thc">
+              <input type="radio" name="theme" value="paper" data-line="Warm paper and a blue-black ink, with the names set in a serif.">
+              <span class="win" data-theme="paper" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="paper" data-look="light"></s><span class="choice-name">Paper</span></span>
+            </label>
+            <label class="choice thc">
+              <input type="radio" name="theme" value="moss" data-line="Sage and a deep leaf green, for long days of reading.">
+              <span class="win" data-theme="moss" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="moss" data-look="light"></s><span class="choice-name">Moss</span></span>
+            </label>
+            <label class="choice thc">
+              <input type="radio" name="theme" value="dusk" data-line="Lavender going to peach, with a plum accent: the evening one.">
+              <span class="win" data-theme="dusk" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="dusk" data-look="light"></s><span class="choice-name">Dusk</span></span>
+            </label>
+            <label class="choice thc">
+              <input type="radio" name="theme" value="harbour" data-line="Cool slate and sea-glass teal, the names a touch lighter.">
+              <span class="win" data-theme="harbour" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="harbour" data-look="light"></s><span class="choice-name">Harbour</span></span>
+            </label>
+            <label class="choice thc">
+              <input type="radio" name="theme" value="clay" data-line="Terracotta and apricot, the names heavier: the friendly one.">
+              <span class="win" data-theme="clay" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="clay" data-look="light"></s><span class="choice-name">Clay</span></span>
+            </label>
+            <label class="choice thc">
+              <input type="radio" name="theme" value="graphite" data-line="No colour of its own: greys, and ink for what is chosen. For focus.">
+              <span class="win" data-theme="graphite" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="graphite" data-look="light"></s><span class="choice-name">Graphite</span></span>
+            </label>
+            <label class="choice thc">
+              <input type="radio" name="theme" value="spaces" data-line="Takes the colour of the space you are in, here the teal of Travel.">
+              <span class="win" data-theme="spaces" data-look="light"><div class="nk teal mini" aria-hidden="true"><span class="nk-glow"></span><span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span><button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button><div class="nk-col"><div class="nk-top"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Travel</b><small>7</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-osm"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg></span></div><div class="nk-row nk-new on"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div><div class="nk-list"><div class="nk-g rose"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-down"/></svg><span>Lisbon</span><em>3</em></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Lisbon – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>Sintra – Travel guide at Wikivoyage</span></div><div class="nk-row nk-t"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Trams in Lisbon - Wikipedia</span></div></div><div class="nk-g blue"><div class="nk-row nk-gh"><svg aria-hidden="true"><use href="#n-right"/></svg><span>Things to eat</span><em>3</em></div></div><div class="nk-row nk-t nk-loose"><svg class="fav" aria-hidden="true"><use href="#f-wiki"/></svg><span>Lighthouse - Wikipedia</span></div></div><div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div></div></div></span>
+              <span class="nm"><s data-theme="spaces" data-look="light"></s><span class="choice-name">Spaces</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <p class="hidden-words" id="theme-line" aria-live="polite"></p>
+      </section>
+
+      <section class="tab " id="keys" data-glyph="keys" data-name="Keys">
+        <header class="top">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-keys"/></svg></span>
+          <div><h2>Keys</h2><p>Four to learn first. Press one.</p></div>
+          <fieldset class="looks" id="keys-for" hidden><legend class="hidden-words">Keys for</legend><div class="looks-row">
+            <label><input type="radio" name="keys-for" value="pc" checked><span><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows</span></label>
+            <label><input type="radio" name="keys-for" value="mac"><span><svg aria-hidden="true"><use href="#i-mac"/></svg>Mac</span></label>
+          </div></fieldset>
+        </header>
+        <div class="ky">
+          <div class="nk kywin teal" data-fold="open" data-phone="column" aria-hidden="true">
+            <span class="nk-glow"></span>
+            <span class="nk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nk-caps" aria-hidden="true"><span><svg aria-hidden="true"><use href="#n-min"/></svg></span><span><svg aria-hidden="true"><use href="#n-max"/></svg></span><span><svg aria-hidden="true"><use href="#n-close"/></svg></span></span>
+            <button class="nk-fold" type="button" aria-expanded="true" aria-label="Hide tabs"><svg aria-hidden="true"><use href="#n-sidebar"/></svg></button>
+            <div class="nk-line" aria-hidden="true"><svg aria-hidden="true"><use href="#n-back"/></svg><svg class="off" aria-hidden="true"><use href="#n-fwd"/></svg><svg aria-hidden="true"><use href="#n-again"/></svg><span class="nk-pill"><svg aria-hidden="true"><use href="#n-lock"/></svg><span>lisbon.example</span><svg class="nk-star" aria-hidden="true"><use href="#n-star"/></svg></span><svg class="nk-shield" aria-hidden="true"><use href="#n-shield"/></svg></div>
+            <div class="nk-col">
+            <div class="nk-top" aria-hidden="true"><div class="nk-space"><span class="nk-sp"><svg aria-hidden="true"><use href="#n-plane"/></svg></span><b>Trip</b><small>4</small></div><div class="nk-pins"><span><svg class="fav" aria-hidden="true"><use href="#f-mail"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-cal"/></svg></span><span><svg class="fav" aria-hidden="true"><use href="#f-map"/></svg></span></div><div class="nk-row nk-new"><svg aria-hidden="true"><use href="#n-plus"/></svg><span>New tab</span><span class="nk-k" data-mac="⌘T">Ctrl+T</span><svg aria-hidden="true"><use href="#n-filter"/></svg></div></div>
+            <div class="nk-list">
+            <div id="kytabs"></div>
+            </div>
+            <div class="nk-foot" aria-hidden="true"><span class="nk-dots"><i class="slate"></i><i class="blue"></i><i class="teal on"></i></span><span class="nk-plus"><svg aria-hidden="true"><use href="#n-plus"/></svg></span><svg aria-hidden="true"><use href="#n-history"/></svg><svg aria-hidden="true"><use href="#n-download"/></svg><svg aria-hidden="true"><use href="#n-sliders"/></svg></div>
+            </div>
+            <div class="nk-page kypage">
+              <div class="kyfind" id="kyfind"><span><svg aria-hidden="true"><use href="#i-find"/></svg><b id="kyq"></b><i></i></span><p><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg>Lisbon, Travel guide</p></div>
+              <div class="kysheet"><b></b><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="nk-phone" aria-hidden="true"><svg aria-hidden="true"><use href="#n-sidebar"/></svg><span class="nk-ppill"><span class="beg"></span><svg class="fav" aria-hidden="true"><use href="#f-voy"/></svg><span>lisbon.example</span><svg class="end" aria-hidden="true"><use href="#n-again"/></svg></span><svg aria-hidden="true"><use href="#n-more"/></svg></div>
+          </div>
+          <div class="tray kytray">
+            <div class="caught"><svg aria-hidden="true"><use href="#i-keys"/></svg><b id="ky-n">4</b><span class="said">tried</span></div>
+            <ul class="slots kyslots">
+              <li><button type="button" class="kyc done" data-k="t"><kbd data-pc="Ctrl+T" data-mac="⌘T">Ctrl+T</kbd><span>New tab</span></button></li>
+              <li><button type="button" class="kyc done" data-k="k"><kbd data-pc="Ctrl+K" data-mac="⌘K">Ctrl+K</kbd><span>Find a tab</span></button></li>
+              <li><button type="button" class="kyc done" data-k="w"><kbd data-pc="Ctrl+W" data-mac="⌘W">Ctrl+W</kbd><span>Close it</span></button></li>
+              <li><button type="button" class="kyc done" data-k="z"><kbd data-pc="Ctrl+Shift+T" data-mac="⇧⌘T">Ctrl+Shift+T</kbd><span>Bring it back</span></button></li>
+            </ul>
+          </div>
+        </div>
+        <details class="allkeys"><summary><svg aria-hidden="true"><use href="#i-keys"/></svg>All 16 keys<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <ul class="board" id="board">
+          <li><svg aria-hidden="true"><use href="#i-plus"/></svg><span>New tab</span><kbd data-mac="⌘T" data-pc="Ctrl+T">Ctrl+T</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-globe"/></svg><span>Address</span><kbd data-mac="⌘L" data-pc="Ctrl+L">Ctrl+L</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-find"/></svg><span>Find a tab</span><kbd data-mac="⌘K" data-pc="Ctrl+K">Ctrl+K</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-cross"/></svg><span>Close</span><kbd data-mac="⌘W" data-pc="Ctrl+W">Ctrl+W</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-undo"/></svg><span>Bring back</span><kbd data-mac="⇧⌘T" data-pc="Ctrl+Shift+T">Ctrl+Shift+T</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-frames"/></svg><span>New window</span><kbd data-mac="⌘N" data-pc="Ctrl+N">Ctrl+N</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-private"/></svg><span>Private tab</span><kbd data-mac="⇧⌘N" data-pc="Ctrl+Shift+N">Ctrl+Shift+N</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-spaces"/></svg><span>Second space</span><kbd data-mac="⌃2" data-pc="Alt+2">Alt+2</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-column"/></svg><span>Fold the column</span><kbd data-mac="⌘S" data-pc="Ctrl+S">Ctrl+S</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-beside"/></svg><span>Split view</span><kbd data-mac="⇧⌘B" data-pc="Ctrl+Shift+B">Ctrl+Shift+B</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-book"/></svg><span>Reader view</span><kbd data-mac="⇧⌘R" data-pc="F9">F9</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-away"/></svg><span>Hide any box</span><kbd data-mac="⇧⌘H" data-pc="Ctrl+Shift+H">Ctrl+Shift+H</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-film"/></svg><span>Picture in picture</span><kbd data-mac="⇧⌘P" data-pc="Ctrl+Shift+P">Ctrl+Shift+P</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Copy the address</span><kbd data-mac="⇧⌘C" data-pc="Ctrl+Shift+C">Ctrl+Shift+C</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-paste"/></svg><span>Paste and go</span><kbd data-mac="⇧⌘V" data-pc="Ctrl+Shift+V">Ctrl+Shift+V</kbd></li>
+          <li><svg aria-hidden="true"><use href="#i-star"/></svg><span>Bookmark</span><kbd data-mac="⌘D" data-pc="Ctrl+D">Ctrl+D</kbd></li>
+          </ul>
+        </details>
+
+      </section>
+
+      <section class="tab " id="others" data-glyph="others" data-name="Other browsers">
+        <header class="top">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-movein"/></svg></span>
+          <div><h2>Other browsers</h2><p>Move in. Your spaces and pins come along.</p></div>
+          <fieldset class="looks" id="mv-os"><legend class="hidden-words">On</legend><div class="looks-row">
+            <label><input type="radio" name="mv-os" value="w" checked><span><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows</span></label>
+            <label><input type="radio" name="mv-os" value="m"><span><svg aria-hidden="true"><use href="#i-mac"/></svg>Mac</span></label>
+          </div></fieldset>
+        </header>
+        <div class="mv">
+          <div class="news mvwin">
+            <div class="news-line mvfrom">
+              <button type="button" class="mvsrc" data-src="arc" aria-pressed="true">Arc</button>
+              <button type="button" class="mvsrc" data-src="chrome" aria-pressed="false"><img src="logos/google-chrome.svg" alt="">Chrome</button>
+              <button type="button" class="mvsrc" data-src="edge" aria-pressed="false"><img src="logos/microsoft-edge.svg" alt="">Edge</button>
+              <button type="button" class="mvsrc" data-src="brave" aria-pressed="false"><img src="logos/brave.svg" alt="">Brave</button>
+              <button type="button" class="mvsrc" data-src="firefox" aria-pressed="false"><img src="logos/firefox.svg" alt="">Firefox</button>
+              <button type="button" class="button mvgo"><svg aria-hidden="true"><use href="#i-movein"/></svg><span>Bring it over</span></button>
+            </div>
+            <div class="news-page mvpage">
+              <div class="mvcol mvold">
+                <p class="mvwho"><b id="mv-name">Arc</b></p>
+                <div class="mvfav"><i class="h3">G</i><i class="h1">M</i><i class="h4">Y</i><i class="h2">N</i><i class="h5">C</i><i class="h7">S</i></div>
+                <p class="mvspace"><span class="dot h3"></span>Work</p>
+                <ul class="mvpins"><li><i class="h3"></i>Roadmap, Q1</li><li><i class="h1"></i>Team standup notes</li><li><i class="h4"></i>Design review</li></ul>
+                <div class="mvspaces"><span class="h3">Work</span><span class="h5">Home</span><span class="h2">Trip</span></div>
+              </div>
+              <div class="mvarrow" aria-hidden="true"><svg><use href="#i-forward"/></svg></div>
+              <div class="mvcol mvnew">
+                <p class="mvwho"><img src="icon.svg" alt=""><b>Nook</b></p>
+                <div class="mvfav"><i class="h3">G</i><i class="h1">M</i><i class="h4">Y</i><i class="h2">N</i><i class="h5">C</i><i class="h7">S</i></div>
+                <p class="mvspace"><span class="dot h3"></span>Work</p>
+                <ul class="mvpins"><li><i class="h3"></i>Roadmap, Q1</li><li><i class="h1"></i>Team standup notes</li><li><i class="h4"></i>Design review</li></ul>
+                <div class="mvspaces"><span class="h3">Work</span><span class="h5">Home</span><span class="h2">Trip</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tray mvtray">
+            <div class="caught mvcount"><svg aria-hidden="true"><use href="#i-movein"/></svg><b id="mv-n">5</b><span class="said">brought over</span></div>
+            <ul class="slots mvslots">
+              <li><span class="mvc" data-k="spaces" data-arc><svg aria-hidden="true"><use href="#i-spaces"/></svg><b data-n="3">3</b><span>Spaces</span><em>From Arc</em></span></li>
+              <li><span class="mvc" data-k="fav" data-arc><svg aria-hidden="true"><use href="#i-star"/></svg><b data-n="6">6</b><span>Favourites</span><em>From Arc</em></span></li>
+              <li><span class="mvc" data-k="pins" data-arc><svg aria-hidden="true"><use href="#i-pin"/></svg><b data-n="9">9</b><span>Pinned tabs</span><em>From Arc</em></span></li>
+              <li><span class="mvc" data-k="marks"><svg aria-hidden="true"><use href="#i-star"/></svg><b data-n="214">214</b><span>Bookmarks</span></span></li>
+              <li><span class="mvc" data-k="hist"><svg aria-hidden="true"><use href="#i-history"/></svg><b data-n="3180">3,180</b><span>History</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="facts"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Your old browser stays as it was</li><li><svg aria-hidden="true"><use href="#i-beside"/></svg>Runs next to it</li><li><svg aria-hidden="true"><use href="#i-person"/></svg>The numbers are an example: yours are your own</li></ul>
+      </section>
+
+      <section class="tab " id="questions" data-glyph="ask" data-name="Questions">
+        <header class="top">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-ask"/></svg></span>
+          <div><h2>Questions</h2><p>Something else? <a href="mailto:support@coursion.studio">support@coursion.studio</a></p></div>
+        </header>
+        <div class="asked">
+          <details><summary><svg aria-hidden="true"><use href="#i-tag"/></svg>Is it free?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes, the beta is free. No ads, no account.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-mac"/></svg>What does it need?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Windows 10 or 11, macOS 14 or later, or iOS 17 or later.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-engine"/></svg>Is it built on Chrome?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>No. On the Mac and the iPhone it runs on Apple’s WebKit. On Windows it runs on Microsoft’s WebView2, the engine inside Edge.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-shield"/></svg>Does it collect data about me?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>No. Nook has no analytics and no tracking, and your history stays on your device. Your tabs only ever go to your own iCloud or folder. <a href="privacy.html">How we handle it</a></p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-movein"/></svg>Can I bring my tabs from Chrome or Arc?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. Nook brings your bookmarks and history from Chrome, its relatives and Firefox. From Arc it brings your spaces, favourites and pins too.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-history"/></svg>When can I try it?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>No date yet. We’re testing it ourselves first. Join the waitlist and we’ll write.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-noads"/></svg>A site doesn’t work?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Press the shield and turn blocking off there. Nook remembers.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-cookie"/></svg>Why is that cookie notice still there?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>It says “accept or pay”. Nook leaves those to you, because it never says yes for you.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Which extensions work?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Those that work on pages and from their own button, such as blockers and password managers. Not those that need Chrome’s side panel.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-engine"/></svg>What does it run on?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>The engine your system already has: Microsoft’s WebView2 on Windows, Apple’s WebKit on the Mac and the iPhone. That’s why Nook’s own program is about 4 MB on Windows.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-sync"/></svg>Sync without an account?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Each device writes one small file to your iCloud, or to a folder you choose. Your history, passwords, sign-ins and private tabs are never in it.</p></details>
+          <details><summary><svg aria-hidden="true"><use href="#i-others"/></svg>How does it compare with other browsers?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="beside-yours">
+            <div class="only-here">
+              <h3><svg aria-hidden="true"><use href="#i-check"/></svg>Only Nook</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-cookie"/></svg><span><b>Says No to cookie notices</b>Brave hides them</span></li>
+                <li><svg aria-hidden="true"><use href="#i-place"/></svg><span><b>Tells sites no when they ask where you are</b>The others ask you</span></li>
+                <li><svg aria-hidden="true"><use href="#i-tag"/></svg><span><b>Takes known tracking tags off links</b>Brave takes some; Safari and Firefox once you turn it on</span></li>
+              </ul>
+            </div>
+            <div class="">
+              <h3><svg aria-hidden="true"><use href="#i-beside"/></svg>Some of them too</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-noads"/></svg><span><b>Blocks ads from the start</b>Brave; Chrome and Edge only the most intrusive</span></li>
+                <li><svg aria-hidden="true"><use href="#i-spaces"/></svg><span><b>Sets of tabs you switch between</b>Safari, and Edge if you sign in</span></li>
+                <li><svg aria-hidden="true"><use href="#i-column"/></svg><span><b>Tabs down the side</b>All of them</span></li>
+                <li><svg aria-hidden="true"><use href="#i-puzzle"/></svg><span><b>Chrome extensions</b>Edge, Chrome, Brave</span></li>
+              </ul>
+            </div>
+            <div class="">
+              <h3><svg aria-hidden="true"><use href="#i-cross"/></svg>Not Nook yet</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-update"/></svg><span><b>Out today</b>All of them</span></li>
+                <li><svg aria-hidden="true"><use href="#i-phone"/></svg><span><b>On Android</b>All but Safari</span></li>
+                <li><svg aria-hidden="true"><use href="#i-puzzle"/></svg><span><b>Extensions in a side panel</b>Chrome and Edge</span></li>
+              </ul>
+            </div>
+          </div>
+            <p class="small after">Checked on 23 December 2026, at each maker’s own pages where they say. Something wrong? <a href="mailto:support@coursion.studio">support@coursion.studio</a></p>
+          </details>
+          <details><summary><svg aria-hidden="true"><use href="#i-devices"/></svg>What is on each device?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <table class="matrix">
+            <thead><tr><td></td><th scope="col"><svg aria-hidden="true"><use href="#i-windows"/></svg><span class="hidden-words">Windows</span></th><th scope="col"><svg aria-hidden="true"><use href="#i-mac"/></svg><span class="hidden-words">Mac</span></th><th scope="col"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="hidden-words">iPhone</span></th></tr></thead>
+            <tbody>
+                <tr><th scope="row"><svg aria-hidden="true"><use href="#i-beside"/></svg>Split view</th><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="dash" aria-label="No"></span></td></tr>
+                <tr><th scope="row"><svg aria-hidden="true"><use href="#i-frames"/></svg>Several windows</th><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="dash" aria-label="No"></span></td></tr>
+                <tr><th scope="row"><svg aria-hidden="true"><use href="#i-top"/></svg>Tabs on top</th><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="dash" aria-label="No"></span></td></tr>
+                <tr><th scope="row"><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Chrome extensions</th><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="dash" aria-label="No"></span></td></tr>
+                <tr><th scope="row"><svg aria-hidden="true"><use href="#i-key"/></svg>Remembers passwords</th><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td></tr>
+                <tr><th scope="row"><svg aria-hidden="true"><use href="#i-globe"/></svg>Can be your main browser</th><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg aria-hidden="true"><use href="#i-check"/></svg></span></td><td><span class="dash" aria-label="No"></span></td></tr>
+            </tbody>
+          </table>
+          </details>
+        </div>
+      </section>
+
+      <footer class="last">
+        <a class="button" href="#waitlist" data-join><svg aria-hidden="true"><use href="#i-plus"/></svg>Join the waitlist</a>
+        <p class="small">Nook is made by <a href="https://coursion.studio">Coursion Studio</a>. <a href="privacy.html">Privacy</a></p>
+        <p class="small">Names and logos belong to their owners.</p>
+      </footer>
+    </main>
   </div>
 
-  <div class="container">
-    <section class="showcase-intro" id="features">
-      <div class="section-label">The parts you'll use every day</div>
-      <h2>A browser that respects your attention.</h2>
-      <p class="lede">Small things that add up — the difference between a Chromium reskin and a tool that feels like home.</p>
-    </section>
-
-    <section class="showcase">
-      <div class="showcase-row">
-        <div class="showcase-copy">
-          <div class="chip chip-pink">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>
-            Spaces
-          </div>
-          <h3>Life in tabs,<br />not chaos in tabs.</h3>
-          <p>Separate contexts for work, side projects, research, and the rabbit holes you're not proud of. Each space has its own color, icon, gradient theme, and auto-sleep policy. Switch with <kbd>⌘⌃1–6</kbd>; drag pills to reorder.</p>
-          <ul class="pills">
-            <li>Up to 6 spaces</li><li>Per-space themes</li><li>Aggressive auto-sleep</li><li>Drag-reorder</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="showcase-row reverse">
-        <div class="showcase-copy">
-          <div class="chip chip-cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v6H4zM14 6h6v4h-6zM14 14h6v4h-6zM4 16h6v2H4z"/></svg>
-            Tab groups
-          </div>
-          <h3>Color-coded, collapsible,<br />drag-to-reorder.</h3>
-          <p>Collapse 20 research tabs to a single pill. Pick a color, give it a name — or let on-device AI pick one for you based on what's inside. Reshuffle by dragging; move tabs in and out as the project evolves.</p>
-          <ul class="pills">
-            <li>Per-group color</li><li>Collapsible</li><li>AI-named</li><li>Drag-reorder</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="showcase-row">
-        <div class="showcase-copy">
-          <div class="chip chip-blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>
-            Shield
-          </div>
-          <h3>Ads, trackers, and cookie<br />banners — gone.</h3>
-          <p>Ghostery's filter lists running in-process at the network layer. EasyList + EasyPrivacy + Fanboy cookie banners. Per-site pause when a page needs it. A live counter in the toolbar shows what you're not loading.</p>
-          <ul class="pills">
-            <li>EasyList</li><li>EasyPrivacy</li><li>Cookie banners</li><li>Per-site exceptions</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="showcase-row">
-        <div class="showcase-copy">
-          <div class="chip chip-purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            Command Palette
-          </div>
-          <h3>One shortcut,<br />everything at once.</h3>
-          <p><kbd>⌘K</kbd> opens a fuzzy search across actions, open tabs, history, bookmarks, and settings. Type a few letters — arrow keys navigate, Enter activates. No context switching, no menu hunting.</p>
-          <ul class="pills">
-            <li>Fuzzy match</li><li>Switch to open tab</li><li>Jump to settings</li><li>Bookmarks &amp; history</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="showcase-row reverse">
-        <div class="showcase-copy">
-          <div class="chip chip-pink">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.7 4.2 4.5.4-3.4 3 1 4.4L12 11.8 8.2 14l1-4.4L5.8 6.6l4.5-.4L12 2zM7 18l2-2 2 2M13 18l2-2 2 2M12 22v-6"/></svg>
-            On-device AI
-          </div>
-          <h3>Your AI,<br />your model, your Mac.</h3>
-          <p>Nook names your tabs and groups without ever touching the cloud. Default to Apple Foundation Models — free, fast, offline. Prefer something bigger? Point Nook at your local Ollama and pick any model you've pulled: Llama, Qwen, Mistral, GPT-OSS. Every AI call stays on your machine.</p>
-          <ul class="pills">
-            <li>Apple Foundation Models</li><li>Ollama (pick your model)</li><li>Offline</li><li>Zero telemetry</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="showcase-row">
-        <div class="showcase-copy">
-          <div class="chip chip-cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>
-            Split view
-          </div>
-          <h3>Two tabs, one window.<br />Your docs next to your code.</h3>
-          <p>Pair any two tabs side-by-side with <kbd>⌘⌥\</kbd>. Real split panes — each tab keeps its own page, its own audio, its own everything. Close one side and the other takes the full width again.</p>
-          <ul class="pills">
-            <li>50/50 split</li><li>Independent audio</li><li>One shortcut to toggle</li>
-          </ul>
-        </div>
-      </div>
-
-    </section>
-
-    <section class="more-section">
-      <div class="section-label">And more</div>
-      <h2>The rest of what Nook does.</h2>
-      <p class="lede">Every feature below is built in — no extensions to install, no settings buried three menus deep.</p>
-
-      <div class="more-grid">
-        <article class="more-card">
-          <div class="more-icon chip-amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/></svg>
-          </div>
-          <h3>Live tab previews</h3>
-          <p>Every tab you've touched gets a live thumbnail. Hover in the sidebar, a card slides out with a fresh snapshot + title + URL. No more "which tab was that again?"</p>
-        </article>
-
-        <article class="more-card">
-          <div class="more-icon chip-purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.2 4.2l4.3 4.3M15.5 15.5l4.3 4.3M1 12h6M17 12h6M4.2 19.8l4.3-4.3M15.5 8.5l4.3-4.3"/></svg>
-          </div>
-          <h3>Customizable top to bottom</h3>
-          <p>Per-space gradient themes, four alternate app icons, vertical or horizontal tab layout, pick your search engine (Google, DuckDuckGo, Kagi, Bing, or a custom template). Your browser, your rules.</p>
-        </article>
-
-        <article class="more-card">
-          <div class="more-icon chip-cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 21H3v-7M21 3l-8 8M3 21l8-8"/></svg>
-          </div>
-          <h3>Chrome extensions — real ones</h3>
-          <p>Full Chrome Web Store install flow, not a bolted-on subset. 1Password, Dark Reader, Raindrop, Bitwarden, React DevTools — anything built for Chrome runs here. That's the whole reason Nook uses Chromium instead of WebKit.</p>
-        </article>
-
-        <article class="more-card">
-          <div class="more-icon chip-amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l3.5 2"/><path d="M19 3l2 2M3 19l2 2"/></svg>
-          </div>
-          <h3>Smart sleep</h3>
-          <p>Background tabs release their renderer process after 30 minutes idle (or 5 min on aggressive spaces). Memory stays low, tabs wake instantly on click, and the scroll position + video timestamp come back where you left them.</p>
-        </article>
-
-        <article class="more-card">
-          <div class="more-icon chip-pink">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          </div>
-          <h3>Import from anywhere</h3>
-          <p>Bookmarks + open tabs from Chrome, Safari, Arc, and Dia. First-run onboarding walks you through it; a few clicks and your spaces come over. Imported tabs start sleeping so they don't slam your Mac.</p>
-        </article>
-
-        <article class="more-card">
-          <div class="more-icon chip-purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10l20 0M2 14l20 0"/><path d="M5 6h14M5 18h14"/></svg>
-          </div>
-          <h3>Trackpad gestures</h3>
-          <p>Two-finger swipe left or right on any page — back and forward, with Chromium's native rubber-band animation. No shortcut to remember; it works the way Safari's always has.</p>
-        </article>
-
-        <article class="more-card">
-          <div class="more-icon chip-cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5zM5 13a7 7 0 0 0 14 0M12 20v2"/></svg>
-          </div>
-          <h3>Privacy without effort</h3>
-          <p>Incognito windows run in a disposable session — zero disk, zero history, zero extensions attached. Shield exceptions are per-site and persistent. Permissions (camera, mic, location) prompt once, remember forever, revokable anytime.</p>
-        </article>
-      </div>
-    </section>
+  <!-- On a phone, as in Nook on the iPhone: the column's button, where you are, and the way to the waitlist. -->
+  <div class="bar">
+    <button class="round" type="button" id="open-column" aria-label="The column" aria-controls="column-itself" aria-expanded="false"><svg aria-hidden="true"><use href="#i-column"/></svg></button>
+    <button class="address" type="button" id="bar-address"><svg aria-hidden="true"><use id="bar-icon" href="#i-plus"/></svg><span id="bar-name">Join the waitlist</span></button>
+    <a class="round join" href="#waitlist" aria-label="Join the waitlist"><svg aria-hidden="true"><use href="#i-plus"/></svg></a>
   </div>
-
-  <section class="disclaimer-wrap" id="beta">
-    <div class="container">
-      <div class="disclaimer">
-        <div class="disclaimer-badge">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 22h20L12 2z"/><path d="M12 9v6M12 18h.01"/></svg>
-        </div>
-        <div class="disclaimer-body">
-          <h3>A few honest words.</h3>
-          <p>
-            Nook is in closed beta while we polish the rough edges
-            you'd otherwise have to ignore. Invites go out in small
-            batches — join the waitlist and you'll get one as soon as
-            a slot opens.
-          </p>
-          <p>
-            No telemetry, no usage tracking, no email list beyond this
-            one. Nothing leaves your Mac unless you ask it to — the
-            <a href="privacy.html">privacy page</a> has the short
-            version.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="download-wrap" id="waitlist">
-    <div class="container">
-      <div class="download-card">
-        <img src="icon.png" alt="" class="download-icon" aria-hidden="true" />
-        <h2>Request a closed-beta invite.</h2>
-        <p class="lede">One email, one heads-up when your invite is ready. No newsletter, no drip campaign. You'll hear from us exactly once.</p>
-        <form
-          id="waitlist-form"
-          class="waitlist-form"
-          action="https://formspree.io/f/mvzdvadk"
-          method="POST"
-        >
-          <label class="sr-only" for="waitlist-email">Email address</label>
-          <input
-            id="waitlist-email"
-            name="email"
-            type="email"
-            required
-            autocomplete="email"
-            placeholder="you@domain.com"
-          />
-          <!-- Honeypot: real users leave this blank, bots fill it in → Formspree drops the submission silently. -->
-          <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <input type="hidden" name="_subject" value="New Nook waitlist signup" />
-          <button class="btn primary big" type="submit">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path fill="currentColor" d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V8H4Zm0 2.35V16h16v-5.65l-7.46 4.66a1 1 0 0 1-1.08 0L4 10.35Z"/>
-            </svg>
-            <span class="waitlist-btn-label">Join waitlist</span>
-          </button>
-        </form>
-        <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></div>
-        <div class="fineprint">
-          <span>macOS 13 Ventura or newer</span>
-          <span class="dot-sep"></span>
-          <span>Apple Silicon + Intel</span>
-          <span class="dot-sep"></span>
-          <span>Unsubscribe any time</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container footer-row">
-      <div class="foot-left">
-        <img src="icon.png" alt="" aria-hidden="true" />
-        <span>Nook — a Mac browser.</span>
-      </div>
-      <div class="foot-right">
-        <a href="privacy.html">Privacy</a>
-        <a href="#waitlist">Waitlist</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Intercept the Formspree submit so the user stays on nookbrowser.app
-    // with an inline success state instead of being redirected to
-    // Formspree's generic "thank you" page. The action URL + method still
-    // work as a no-JS fallback.
-    (function () {
-      const form = document.getElementById('waitlist-form')
-      const status = document.getElementById('waitlist-status')
-      if (!form || !status) return
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault()
-        const btn = form.querySelector('button[type="submit"]')
-        const label = form.querySelector('.waitlist-btn-label')
-        const originalLabel = label ? label.textContent : 'Join waitlist'
-        if (btn) btn.setAttribute('aria-disabled', 'true')
-        if (label) label.textContent = 'Sending…'
-        status.textContent = ''
-        status.classList.remove('ok', 'err')
-        try {
-          const res = await fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' }
-          })
-          if (res.ok) {
-            form.reset()
-            form.style.display = 'none'
-            status.textContent = "You're on the list. We'll email when your invite is ready."
-            status.classList.add('ok')
-          } else {
-            const data = await res.json().catch(() => ({}))
-            status.textContent =
-              (data && data.errors && data.errors[0] && data.errors[0].message) ||
-              'Something went wrong. Please try again in a moment.'
-            status.classList.add('err')
-            if (btn) btn.removeAttribute('aria-disabled')
-            if (label) label.textContent = originalLabel
-          }
-        } catch (err) {
-          status.textContent = 'No network. Try again when you reconnect.'
-          status.classList.add('err')
-          if (btn) btn.removeAttribute('aria-disabled')
-          if (label) label.textContent = originalLabel
-        }
-      })
-    })()
-  </script>
 </body>
 </html>
