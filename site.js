@@ -1,29 +1,18 @@
-// How the column folds, the themes, and the waitlist form. Without this file the form still works: it is sent the
-// ordinary way, and Formspree shows a page of its own after it.
+// The themes, where an address of old leads, and the waitlist form. Without this file the form still works: it is sent
+// the ordinary way, and Formspree shows a page of its own after it.
 
 (function () {
   'use strict'
 
   const $ = id => document.getElementById(id)
 
-  // ---- The column folded to its icons, and back ----
-
   const look = window.nookLook
-  const fold = $('fold')
-
-  if (fold && look) {
-    const say = () => { fold.querySelector('.label').textContent = look.folded ? 'Open the column' : 'Fold the column' }
-    fold.hidden = false
-    say()
-    fold.addEventListener('click', () => look.change({ folded: !look.folded }))
-    document.addEventListener('nook-look', say)
-  }
 
   // ---- The themes ----
 
   const still = matchMedia('(prefers-reduced-motion: reduce)')
 
-  // The colour round the page, and the themes in the list, follow the theme and the side.
+  // The colour the browser takes on round the page, and the themes in the list, follow the theme and the side.
   function dress() {
     const chosen = look.look === 'automatic' ? '' : look.look
     const put = (one, address) => {
@@ -36,7 +25,7 @@
     setTimeout(round, 700)   // where the colours change little by little, once they have
   }
   function round() {
-    const frame = getComputedStyle(document.documentElement).getPropertyValue('--frame').trim()
+    const frame = getComputedStyle(document.documentElement).getPropertyValue($('join') ? '--frame' : '--card').trim()   // what is at its top
     for (const one of document.querySelectorAll('meta[name="theme-color"]')) one.content = frame
   }
 
@@ -48,9 +37,12 @@
   }
 
   function wear(what) {
-    // Some themes set their headings wider: where you are on the page stays where it is.
-    const page = $('page')
-    const change = () => page && page.keep ? page.keep(() => look.change(what)) : look.change(what)
+    // Some themes set their headings wider: the one that was pressed stays where it is.
+    const change = () => {
+      const top = 'theme' in what ? chooser.getBoundingClientRect().top : 0
+      look.change(what)
+      if (top) scrollBy({ top: chooser.getBoundingClientRect().top - top, behavior: 'instant' })
+    }
     if (document.startViewTransition && !still.matches) document.startViewTransition(change)
     else change()
   }
@@ -69,6 +61,45 @@
       input.addEventListener('change', () => wear({ theme: input.value }))
     }
     chooser.hidden = false
+  }
+
+  // ---- On a Mac, the Mac's keys ----
+
+  if (/Mac/.test(navigator.platform) && !navigator.maxTouchPoints) {
+    for (const key of document.querySelectorAll('kbd[data-mac]')) key.textContent = key.dataset.mac
+  }
+
+  // ---- Where an address leads ----
+
+  const was = { quiet: 'shield', phone: 'iphone', gestures: 'iphone', 'ad-blocker': 'shield', words: 'reader-view', films: 'picture-in-picture', tidy: 'tidy-tabs', beside: 'split-view', asleep: 'sleeping-tabs', extensions: 'chrome-extensions', away: 'everything', find: 'everything', layout: 'everything' }
+  const named = () => { const id = decodeURIComponent(location.hash.slice(1)); return $(was[id] || id) }
+
+  // A line in Everything it does: the part as ever, further down only if the line, and the keys or the themes that go with
+  // it, would be out of sight. The keyboard is on it, so what it is about is said.
+  function goToLine(one, behavior) {
+    if (one.getAttribute('aria-expanded') === 'false') one.click()   // the shortcuts are asked for, not only their name
+    const top = $('everything').getBoundingClientRect().top
+    const more = { keys: $('board'), themes: chooser }[one.id] || one
+    const under = Math.min(more.getBoundingClientRect().bottom - top + 24 - innerHeight, one.getBoundingClientRect().top - top - 96)
+    scrollTo({ top: scrollY + top + Math.max(0, under), behavior })
+    one.focus({ preventScroll: true })
+    one.classList.add('here')
+    one.addEventListener('blur', () => one.classList.remove('here'), { once: true })
+  }
+
+  // The browser goes to what the address names by itself. Not to what has another name now, nor to a line as it should be read.
+  function lead(behavior) {
+    const one = location.hash && named()
+    if (!one) return
+    if (one.matches('#cells .evc')) goToLine(one, behavior)
+    else if (one.id !== decodeURIComponent(location.hash.slice(1))) one.scrollIntoView({ behavior })
+  }
+  if ($('everything')) {
+    addEventListener('hashchange', () => lead('auto'))
+    addEventListener('load', () => requestAnimationFrame(() => {
+      lead('instant')
+      requestAnimationFrame(() => document.documentElement.classList.add('there'))
+    }))
   }
 
   // ---- The waitlist ----

@@ -1,10 +1,9 @@
-/* The site is laid out as Nook is: the frame, a column of tabs at its left, and the page as a card beside it.
-   The colours are Nook's own, in themes.css. */
+/* One plain page: the first screen, then what Nook does, one part after another. The colours are Nook's own, in themes.css. */
 
 :root {
   --calm: cubic-bezier(.22, .8, .28, 1);
-  --column: 248px;
   --pad: clamp(20px, 4vw, 60px);
+  --side: clamp(20px, 4.4vw, 64px);   /* of the first screen, and of what is at its top */
   --text: 1.0625rem;
   --face: "Instrument Sans", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
 }
@@ -13,6 +12,8 @@
 [hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Only once the page is there: an address that names a part opens at it, without a ride through all the others. */
+@media (prefers-reduced-motion: no-preference) { html.there { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
@@ -34,7 +35,7 @@ h3 { font-size: var(--text); font-weight: 600; line-height: 1.4; }
 
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--hair); }
 a:not([class]):hover { color: var(--accent); text-decoration-color: currentColor; }
-p a, .note a, .maker a, .small a, summary + p a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+p a, .note a, .small a, summary + p a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
@@ -71,238 +72,34 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 }
 .skip:focus { transform: none; }
 
-/* The window: the frame, the column at its left, the line above the page, and the page as a card that scrolls by itself,
-   all as in Nook. */
-
-/* The frame stays where it is whatever is scrolled to: only the page moves. */
-html { height: 100%; overflow: hidden; }
-body { position: fixed; inset: 0; overflow: hidden; overflow: clip; }
 .sprite { position: absolute; width: 0; height: 0; }
 svg { width: 20px; height: 20px; }
 
-.window {
-  display: grid;
-  grid-template: 46px minmax(0, 1fr) / var(--column) minmax(0, 1fr);
-  height: 100vh;
-  height: 100dvh;
-  padding: 0 8px 8px 0;
+/* At the top of the page, and gone with it: the name, and light or dark */
+.masthead { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 27px var(--side) 0; }
+.brand { display: flex; align-items: center; gap: 12px; font: var(--weight-large) 1.375rem/1 var(--face-large); letter-spacing: -.02em; text-decoration: none; }
+.face { display: grid; place-items: center; flex: none; }
+.face img { display: block; width: 34px; height: 34px; }
+.corner { display: flex; align-items: center; gap: 14px; }
+.corner .looks span { padding: 6px 11px; }
+.corner .looks span svg { width: 19px; height: 19px; }
+@media (max-width: 859px) {
+  .masthead { padding-top: 17px; }
+  .brand { font-size: 1.25rem; }
+  .face img { width: 30px; height: 30px; }
+  .corner { gap: 10px; }
+  .corner .looks span { padding: 7px 8px; }
+  .corner .looks span svg { width: 20px; height: 20px; }
+  .corner .looks label::after { content: ""; position: absolute; inset: -5px 0; }
 }
-.column { grid-area: 1 / 1 / 3; position: relative; z-index: 3; display: flex; flex-direction: column; min-height: 0; padding: 12px 10px 8px; }
-.line { grid-area: 1 / 2; position: relative; display: flex; align-items: center; gap: 2px; padding: 0 2px; }
-/* The page runs under the column too, and is cut to its card: so the start can have the whole window, and give it back. */
-.page {
-  position: relative;   /* what is placed inside it, seen or not, stays inside it */
-  grid-area: 2 / 1 / 3 / 3;
-  container: page / inline-size;
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-  overflow-anchor: none;   /* tabs.js keeps the place */
-  scroll-behavior: smooth;
-  padding: 0 var(--pad) 0 calc(var(--column) + var(--pad));
-  outline: 0;
-  background: linear-gradient(transparent var(--hero, 0px), var(--card) var(--hero, 0px)) local;
-  clip-path: inset(0 0 0 var(--column) round 14px);
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--ink) 24%, transparent) transparent;
-}
-.window::before { content: ""; grid-area: 2 / 2; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), var(--card-shadow); }
 
-.round { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--dim); cursor: pointer; }
-.round:hover { background: var(--tile); color: var(--ink); }
-.round:disabled { opacity: .36; background: none; cursor: default; }
-.round svg { width: 18px; height: 18px; }
-.address { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 0 1 540px; min-width: 0; height: 32px; margin: 0 auto; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--dim); font: 400 .875rem/1 var(--face); cursor: pointer; }
-.address:hover { background: var(--tile-over); }
-.address svg { width: 15px; height: 15px; }
-.address span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
-.address b { color: var(--ink); font-weight: 600; }
+.page { position: relative; container: page / inline-size; min-height: 100svh; padding: 0 var(--pad); overflow-x: clip; background: var(--card); }
 
-/* The column, as a little Nook: the name over a rule in the space's tint, pins, plain rows, groups as tinted bands. */
-.column {
-  --p2: color-mix(in srgb, var(--nk-ink) 52%, transparent);
-  --p3: color-mix(in srgb, var(--nk-ink) 27%, transparent);
-  --tint: var(--accent);
-  padding: 0 14px 8px;
-}
-.column::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 260px; background: linear-gradient(180deg, color-mix(in srgb, var(--tint) calc(var(--nk-wash) * 100%), transparent) 0, transparent 100%); pointer-events: none; }
-.who { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 52px 6px 0; }
-.who::after { content: ""; position: absolute; left: 6px; right: 6px; top: calc(100% + 10px); height: 1.5px; border-radius: 1px; background: linear-gradient(90deg, var(--tint), transparent 72%); opacity: .6; }
-.name { display: flex; align-items: center; gap: 10px; font: 700 24px/29px var(--face); letter-spacing: -.4px; text-decoration: none; white-space: nowrap; }
-.name:hover { color: inherit; }
-.face { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 6px; color: var(--hue, var(--accent)); }
-.face img { display: block; width: 24px; height: 24px; }
-.face svg { width: 20px; height: 20px; }
-.face:has(> svg) { background: color-mix(in srgb, var(--hue) 14%, transparent); }
-.fold { position: absolute; right: -6px; top: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--p2); font: 400 .9375rem/1.4 var(--face); cursor: pointer; }
-.fold svg { width: 19px; height: 19px; }
-.fold:hover { background: var(--tile); color: var(--ink); }
-.foot .label, .fold .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-.places-of-it { flex: 1; min-height: 0; margin: 23.5px -4px 0; padding: 2px 4px; overflow: hidden auto; scrollbar-width: none; }
-/* Two tiles, as pinned tabs are, for the two parts one comes back to: what they are is written on them. */
-.pins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-.pins a { position: relative; display: grid; align-content: space-between; height: 78px; padding: 11px 6px 11px 12px; border-radius: 12px; background: var(--tile); color: var(--p2); font: 450 .8125rem/1.2 var(--face); text-decoration: none; }
-.pins .label { text-wrap: balance; }
-.pins a:hover { color: var(--ink); background: var(--tile-over, var(--tile)); }
-.pins svg { width: 18px; height: 18px; }
-.tabs { display: flex; flex-direction: column; gap: 2px; }
-.tabs a, .head { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 8px 0 10px; border: 0; border-radius: 9px; background: none; color: var(--p2); font: 400 .875rem/1.2 var(--face); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.tabs a:hover { background: var(--tile); color: var(--ink); }
-.tabs a svg { flex: none; width: 16px; height: 16px; color: var(--p2); }
-.fresh a, .fresh a svg { color: var(--p3); }
-.fresh a svg { width: 14px; height: 14px; }
-.tabs a[aria-current], .pins a[aria-current], .round[aria-current] { background: var(--nk-raised, var(--raised)); box-shadow: inset 0 0 0 var(--nk-sel-w) var(--nk-sel), var(--nk-drop); color: var(--nk-ink, var(--ink)); font-weight: 600; }
-.tabs a[aria-current] svg { color: var(--nk-ink, var(--ink)); }
-.pins a[aria-current] { color: var(--accent); }
-.tabs > .band { --hue: var(--t-teal); display: flex; flex-direction: column; gap: 2px; margin: 4px 0; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--hue) 11%, transparent); }
-.tabs > .band.amber { --hue: var(--t-amber); }
-.tabs > .band ul { display: flex; flex-direction: column; gap: 2px; }
-.tabs > .band ul a { padding-left: 26px; }
-.head { height: 30px; color: var(--hue); font-weight: 600; }
-.head svg { flex: none; width: 14px; height: 14px; padding: 2px; color: var(--p3); transition: transform .25s var(--calm); }
-.head small { margin-left: auto; color: var(--p3); font-size: .75rem; font-weight: 400; font-variant-numeric: tabular-nums; }
-.head:hover { background: none; color: var(--hue); }
-.head[aria-expanded="false"] svg { transform: rotate(-90deg); }
-.head[aria-expanded="false"] + ul { display: none; }
 .teal { --hue: #4f8f89; }
 .amber { --hue: #b48749; }
 .blue { --hue: #5876b0; }
 .slate { --hue: #707a8a; }
 .rose { --hue: #b06a72; }
-.foot { display: flex; align-items: center; justify-content: space-between; height: 32px; margin: 8px -2px 2px; padding: 0 2px 0 10px; }
-.maker { color: var(--p2); font-size: .8125rem; white-space: nowrap; }
-.foot .round { width: 28px; height: 28px; color: var(--p2); }
-
-/* A space's colour washes the frame, as in Nook. */
-body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: color-mix(in srgb, var(--wash, transparent) 16%, transparent); opacity: 0; transition: opacity .5s; }
-[data-space="home"] { --wash: #5876b0; }
-[data-space="work"] { --wash: #707a8a; }
-[data-space="travel"] { --wash: #4f8f89; }
-:is([data-space="home"], [data-space="work"], [data-space="travel"]) body::after { opacity: 1; }
-
-/* Beside the page the column is slim, so that the page has the window. On a phone it is the whole menu, and keeps its size. */
-@media (min-width: 860px) {
-  :root { --column: 196px; }
-  .column { padding-inline: 12px; }
-  .who { min-height: 30px; padding: 44px 6px 0; }
-  .who::after { top: calc(100% + 8px); }
-  .name { gap: 8px; font-size: 19px; line-height: 24px; letter-spacing: -.3px; }
-  .face, .face img { width: 20px; height: 20px; }
-  .places-of-it { margin-top: 18px; }
-  .pins { gap: 6px; margin-bottom: 10px; }
-  .pins a { height: 62px; padding: 9px 4px 8px 9px; border-radius: 10px; font-size: .75rem; }
-  .pins svg { width: 16px; height: 16px; }
-  .tabs, .tabs > .band, .tabs > .band ul { gap: 1px; }
-  .tabs a { height: 30px; gap: 8px; padding-inline: 8px 6px; border-radius: 8px; font-size: .8125rem; }
-  .tabs a svg { width: 15px; height: 15px; }
-  .tabs > .band ul a { padding-left: 22px; }
-  .head { height: 28px; gap: 8px; padding-inline: 8px 6px; font-size: .8125rem; }
-  .maker { font-size: .75rem; }
-}
-
-/* Folded: a rail of the same icons, the name beside one when the pointer or the keyboard is on it. */
-@media (min-width: 860px) {
-  .folded:root { --column: 60px; }
-  .folded .column { z-index: 5; padding-inline: 8px; }
-  .folded .who { flex-direction: column; gap: 4px; padding: 8px 0 0; }
-  .folded .who::after { display: none; }
-  .folded .fold { position: relative; right: auto; top: auto; }
-  .folded .name { margin: 0; }
-  .folded .word, .folded .maker, .folded .head { display: none; }
-  .folded .places-of-it { overflow: visible; margin-top: 4px; }
-  .folded .pins { grid-template-columns: 1fr; gap: 2px; margin-bottom: 4px; }
-  .folded .pins a { background: none; }
-  .folded .pins a, .folded .tabs a { display: grid; place-content: center; place-items: center; gap: 0; width: 44px; height: 29px; padding: 0; }
-  .folded .tabs > .band { margin: 3px 0; padding: 3px 0 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
-  .folded .tabs > .band ul a { padding: 0; }
-  .folded .head[aria-expanded="false"] + ul { display: grid; }
-  .folded .foot { justify-content: center; padding: 4px 0 0; }
-  .fold .label, .folded .tabs .label, .folded .pins .label {
-    position: absolute;
-    z-index: 9;
-    left: calc(100% + 12px);
-    top: 50%;
-    width: auto;
-    height: auto;
-    clip-path: none;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: var(--raised);
-    box-shadow: 0 0 0 1px var(--line), 0 6px 20px -6px rgb(0 0 0 / .2);
-    color: var(--ink);
-    font-size: .875rem;
-    font-weight: 400;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translate(-4px, -50%);
-    transition: opacity .14s, transform .2s var(--calm);
-    pointer-events: none;
-  }
-  .fold:hover .label, .fold:focus-visible .label, .folded :is(.tabs, .pins) a:is(:hover, :focus-visible) .label { opacity: 1; transform: translate(0, -50%); }
-  .column:has(.fold:is(:hover, :focus-visible)) { z-index: 5; }
-}
-
-/* A page of this site beside another: the page alone */
-.framed :is(.column, .line, .bar, .skip) { display: none !important; }
-.framed .window { display: block; padding: 0; }
-.framed .window::before { display: none; }
-.framed .page { position: static; height: 100%; padding: 0 var(--pad); background: var(--card); clip-path: none; }
-
-/* On a phone, as in Nook on the iPhone: the page on its card, a bar under it, and the column underneath */
-.bar { display: none; }
-@media (max-width: 859px) {
-  .window { display: block; padding: 0; }
-  .line { display: none; }
-  .page { position: fixed; inset: 0; z-index: 2; padding: 0 calc(6px + var(--pad)) calc(66px + env(safe-area-inset-bottom)); clip-path: inset(6px 6px calc(66px + env(safe-area-inset-bottom)) round 14px); }
-  .window::before { position: fixed; inset: 6px 6px calc(66px + env(safe-area-inset-bottom)); z-index: 1; border-radius: 14px; }
-  .page { transition: transform .42s var(--calm), clip-path .55s var(--calm); }
-  .window::before { transition: transform .42s var(--calm), opacity .4s; }
-  .column { position: fixed; inset: 0 66px 0 0; padding: 16px 14px calc(72px + env(safe-area-inset-bottom)); visibility: hidden; transition: visibility 0s .42s; }
-  .fold { display: none; }
-  .who { padding-top: 8px; }
-  .tabs a { height: 42px; font-size: 1rem; }
-  .tabs a svg { width: 21px; height: 21px; }
-  .head { height: 36px; font-size: .9375rem; }
-  .pins a { height: 92px; padding: 13px 10px 13px 14px; font-size: .9375rem; }
-  .pins svg { width: 21px; height: 21px; }
-  .fresh a { height: 46px; }
-  .open-column .column { visibility: visible; transition-delay: 0s; }
-  .open-column .page, .open-column .window::before { transform: translateX(calc(100vw - 64px)); }
-  .open-column .page { overflow: hidden; cursor: pointer; }
-  .open-column .page > * { pointer-events: none; }
-  .bar { position: fixed; z-index: 3; inset: auto 0 0; display: flex; align-items: center; gap: 8px; padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); }
-  .bar .round, .bar .address { border: 0; background: var(--raised); box-shadow: 0 0 0 1px var(--line), var(--raised-shadow); color: var(--ink); }
-  .bar .round { width: 48px; height: 48px; border-radius: 12px; }
-  .bar .round svg { width: 20px; height: 20px; }
-  .bar .join { background: var(--accent); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .18); color: var(--on-accent); }
-  .bar .address { flex: 1; height: 48px; border-radius: 12px; font-size: 1rem; font-weight: 600; }
-  .bar .address svg { color: var(--accent); }
-  .bar .address svg { width: 20px; height: 20px; }
-}
-
-/* The start: the whole window is the waitlist and a picture of Nook. Scrolled on, the column and the line come in, the page
-   is cut to its card, and the site is Nook. */
-
-.at-start .page { clip-path: inset(0 round 0); }
-.at-start .window::before, .at-start .line { opacity: 0; visibility: hidden; }
-.at-start .column { opacity: 0; visibility: hidden; transform: translateX(-70%); }
-@media (max-width: 859px) {
-  .at-start .column { transform: none; }
-  .at-start .bar { visibility: hidden; transform: translateY(calc(100% + 16px)); }
-}
-@media (min-width: 860px) {
-  .page { transition: clip-path .55s var(--calm), padding-left .26s var(--calm); }
-  .window::before { transition: opacity .4s; }
-  .column { transition: transform .55s var(--calm), opacity .3s, visibility 0s; }
-  .at-start .column { transition: transform .4s var(--calm), opacity .25s, visibility 0s .4s; }
-  .line { transition: opacity .35s .12s, visibility 0s; }
-  .at-start .line { transition: opacity .2s, visibility 0s .2s; }
-}
-@media (max-width: 859px) {
-  .bar { transition: transform .5s var(--calm), visibility 0s; }
-  .at-start .bar { transition: transform .35s var(--calm), visibility 0s .35s; }
-}
-
 
 .start .lead { margin-top: 18px; font-size: 1.125rem; }
 .start .lead + .lead { margin-top: 10px; }
@@ -409,7 +206,7 @@ form { margin-top: 34px; }
 
 /* Privacy */
 
-.words { max-width: 680px; margin: 0 auto; padding: clamp(40px, 9dvh, 88px) 0 0; }
+.words { max-width: 680px; margin: 0 auto; padding: clamp(108px, 16svh, 160px) 0 0; }
 .words .lead { margin-top: 18px; font-size: 1.125rem; }
 .words h2 { margin-top: 56px; }
 .words h3 { margin-top: 26px; }
@@ -417,10 +214,10 @@ form { margin-top: 34px; }
 .words h3 + p:not(.lead), .words h3 + ul { margin-top: 4px; }
 .words ul { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
 .words li::marker { color: var(--dim); }
-.words + footer { max-width: 680px; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); }
+.words + footer { max-width: 680px; margin: 56px auto 0; padding: 22px 0 56px; border-top: 1px solid var(--line); }
 .words + footer .small { margin-top: 0; }
 
-/* A narrower page: what is on it goes by how wide the page itself is, so it also fits beside another */
+/* A narrower page: what is on it goes by how wide the page itself is */
 @container page (max-width: 546px) {
   .start .lead { font-size: var(--text); }
   .wide { display: none; }
@@ -431,7 +228,6 @@ form { margin-top: 34px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .window { transition: grid-template-columns .26s var(--calm); }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
   .spin { animation: spin-breathe 1.2s ease-in-out infinite alternate; }
   .spin i:nth-child(2) { animation: spin-turn 1.6s linear infinite; }
@@ -442,7 +238,6 @@ form { margin-top: 34px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .button:active, .looks label:active span svg { transform: none; }
-  .page { scroll-behavior: auto; }
 }
 
 @keyframes spin-breathe { from { transform: scale(.88); } to { transform: scale(1.06); } }
@@ -452,5 +247,5 @@ form { margin-top: 34px; }
 
 @media (forced-colors: active) {
   .dev input { opacity: 1; width: 14px; inset: auto 4px; }
-  :is(.tabs, .pins) a[aria-current], .dev:has(:checked), .looks input:checked { outline: 2px solid Highlight; }
+  .dev:has(:checked), .looks input:checked { outline: 2px solid Highlight; }
 }

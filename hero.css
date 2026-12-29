@@ -1,7 +1,6 @@
 .hero-win:focus { outline: none; }
 .hero-win input { -webkit-user-select: text; user-select: text; }
 .hero-win .sp-panel { position: relative; }
-.hero-win .sp-panel[data-i="0"] .nk-list .nk-row { height: 34px; font-size: inherit; }
 .hero-win :is(.nk-t, .nk-gh, .nk-new, .nk-pins > span) { cursor: pointer; }
 .hero-win :is(.nk-t, .nk-gh, .nk-new, .nk-pins > span, .sp-dot):focus { outline: none; }
 .hero-win :is(.nk-t, .nk-gh, .nk-new, .nk-pins > span):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

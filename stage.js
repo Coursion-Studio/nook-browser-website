@@ -1,319 +1,258 @@
-// A part of the page plays once you stop on it: when it has been the one in the middle for a moment, a hand goes to its
-// buttons and presses them, and what they do is seen, once. Then it rests, with Again by its name. It does not begin while a
-// pointer moves about there; once begun it runs to its end, and a part that a visitor presses something in is theirs from
-// then on, as they left it. What each part plays is in play.js. Where less motion is asked for, nothing plays until Play is
-// pressed.
+// The examples play for as long as they are clearly in view: one scene after another, a rest on what each ends in, and
+// round again. Out of view or in a hidden tab, time stands still in them. Pressed or dragged by a visitor, an
+// example is theirs, and takes up its round again a while after the last touch. What each one plays is in play.js and
+// iphone.js. Where less motion is asked for nothing plays: what a scene ends in stands still, and its name shows it.
 
 (function () {
   'use strict'
 
   const root = document.documentElement
-  const page = document.getElementById('page')
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   const nap = ms => new Promise(done => setTimeout(done, ms))
-  const over = Symbol('over')   // what a play is ended with, in the middle of anything
-  const stay = 300
+  const over = Symbol('over')        // what a scene is ended with, in the middle of anything
+  const rest = 2000                  // on what a scene ends in
+  const back = 6000                  // from the last touch to its own round
+  const enough = .4, little = .3     // how much of it is seen as it begins, and as it stops
   const shows = []
-  let front = null   // the part most in view
-  let soon = 0
 
-  function makeHand() {
-    const hand = document.createElement('span')
-    hand.className = 'hand out'
-    hand.setAttribute('aria-hidden', 'true')
-    hand.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5.500 3.500l13.500 7.700-6 1.700-3.300 5.600z"/></svg>'
-    return hand
+  // ---- How large it is drawn: so that what its scenes are about, which `data-fit` says the size of, fits the room ----
+
+  const least = 1, most = 1.4
+  const sizes = new ResizeObserver(all => {
+    for (const { target, contentRect: { width, height } } of all) {
+      const [w, h] = target.dataset.fit.split(' ')
+      target.style.setProperty('--size', Math.max(least, Math.min(most, width / w, height / h)).toFixed(3))
+    }
+  })
+  for (const shown of document.querySelectorAll('.shown[data-fit]')) sizes.observe(shown)
+
+  // ---- When it plays ----
+
+  function look(one) {
+    const on = !!one.run && one.seen && !document.hidden && !(one.paused && one.alone)
+    if (one.on === on) return
+    one.on = on
+    one.tab.classList.toggle('held', !on && !!one.run)
+    if (on) wake(one)
   }
+  function wake(one) {
+    for (const go of one.waiting.splice(0)) go()
+  }
+  const lookAll = () => { for (const one of shows) look(one) }
 
-  // It does not begin while somebody is about: a pointer moving over it, or the keyboard in it. Once begun it waits only
-  // while a list or the phone's column lies over it.
-  const about = show => !show.free && (Date.now() < show.held || !!show.tab.querySelector('.top ~ :focus-visible, .top ~ * :focus-visible, .top :focus-visible:not(.self)'))
-  const covered = () => !!document.querySelector('dialog[open]') || root.classList.contains('open-column')
-  const busy = show => show.paused || covered()
+  const eye = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const one = shows.find(one => one.stage === entry.target)
+      const part = entry.intersectionRect.height / Math.min(entry.boundingClientRect.height || 1, innerHeight)
+      const seen = entry.isIntersecting && part >= (one.seen ? little : enough)
+      if (seen === one.seen) continue
+      one.seen = seen
+      look(one)
+    }
+  }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) })
 
-  // ---- What a play is made of ----
+  // ---- What a scene is made of ----
 
-  function steps(show, mine) {
-    const hand = show.hand
-    const on = () => { if (show.run !== mine) throw over }
-
-    // Time stands still while it is held.
+  function steps(one, mine) {
+    const on = () => { if (one.run !== mine) throw over }
+    async function moving() {
+      while (!one.on) { await new Promise(go => one.waiting.push(go)); on() }
+    }
     async function wait(ms) {
       for (let left = ms; left > 0;) {
-        const bit = Math.min(left, 100)
-        await nap(bit)
+        await moving()
+        const from = performance.now()
+        await nap(Math.min(left, 80))
         on()
-        const now = busy(show)
-        hand.classList.toggle('away', now)
-        if (!now) left -= bit
+        if (!one.on) continue
+        const gone = performance.now() - from
+        left -= gone
+        far(one, gone)
       }
     }
-
-    const place = (x, y) => { hand.style.transform = 'translate(' + x + 'px, ' + y + 'px)' }
-    function spot(thing, x, y) {
-      const a = thing.getBoundingClientRect(), b = show.tab.getBoundingClientRect()
-      return [Math.min(a.left - b.left + a.width * x, b.width - 8), a.top - b.top + a.height * y]
-    }
-
-    async function to(thing, x = .5, y = .5, ms = 620) {
-      const [left, top] = spot(thing, x, y)
-      hand.style.transitionDuration = ms === 620 ? '' : ms + 'ms'
-      if (hand.classList.contains('out')) {   // it comes in from a little way off
-        show.tab.append(hand)
-        hand.classList.add('at-once')
-        place(Math.min(left + 80, show.tab.clientWidth - 30), top + 110)
-        hand.getBoundingClientRect()
-        hand.classList.remove('at-once', 'out')
-      }
-      place(left, top)
-      await wait(ms)
-    }
-
-    async function press(thing, what, x, y, ms = 620) {
-      await to(thing, x, y, ms)
-      hand.classList.add('down')
-      await wait(ms < 620 ? 80 : 140)
-      what ? what() : thing.click()
-      hand.classList.remove('down')
-      await wait(ms < 620 ? 100 : 160)
-    }
-
     async function along(ms, move) {
       for (let gone = 0; gone < ms;) {
-        const was = performance.now()
+        await moving()
+        const from = performance.now()
         await new Promise(done => requestAnimationFrame(done))
         on()
-        if (busy(show)) { await wait(100); continue }
-        gone = Math.min(ms, gone + Math.min(50, performance.now() - was))
+        const bit = Math.min(50, performance.now() - from)
+        gone = Math.min(ms, gone + bit)
+        far(one, bit)
         const part = gone / ms
         move(part < .5 ? 2 * part * part : 1 - (2 - 2 * part) ** 2 / 2)
       }
     }
-
-    // Carried along: what is moved is told how far it is, and the hand keeps to it.
-    async function carry(thing, ms, move, x = .5, y = .5, lead = 620) {
-      await to(thing, x, y, lead)
-      hand.classList.add('down', 'at-once')
-      await along(ms, part => { move(part); place(...spot(thing, x, y)) })
-      hand.classList.remove('down', 'at-once')
+    // The thing itself goes down, does what it does, and comes up.
+    async function press(things, what) {
+      const all = [].concat(things)
+      for (const thing of all) thing.classList.add('pressed')
+      await wait(240)
+      what()
+      await wait(220)
+      for (const thing of all) thing.classList.remove('pressed')
     }
-
-    const finger = on => hand.classList.toggle('finger', on)
-
-    return { wait, to, press, carry, along, finger, rest: () => hand.classList.add('out') }
+    return { wait, along, press, alone: one.alone }
   }
 
-  // ---- Play, Playing, Again ----
+  // ---- The scenes: their words, their names, and how far the one that plays has come ----
 
-  const words = {
-    ready: ['#i-play', 'Play', 'Play'],
-    waiting: ['#i-play', 'Play', 'Play'],
-    playing: ['#i-wait', 'Playing', 'Stop'],
-    done: ['#i-undo', 'Again', 'Play again']
+  function far(one, ms) {
+    one.gone += ms
+    const name = one.names[one.at]
+    if (name) name.style.setProperty('--p', Math.min(1, one.gone / one.scenes[one.at].long).toFixed(3))
   }
-  function be(show, state) {
-    show.state = state
-    if (!show.ctrl) return
-    const [icon, word, name] = words[state]
-    show.ctrl.dataset.state = state
-    show.button.querySelector('use').setAttribute('href', icon)
-    show.button.lastElementChild.textContent = word
-    show.button.setAttribute('aria-label', name)
+  function mark(one, i) {
+    one.at = i
+    one.gone = 0
+    one.names.forEach((name, n) => {
+      name.style.setProperty('--p', 0)
+      if (n === i) name.setAttribute('aria-current', 'true')
+      else name.removeAttribute('aria-current')
+    })
+    one.tells.forEach((tell, n) => tell.classList.toggle('on', n === i))
   }
 
   // What is said aloud when a visitor does something is not said when it happens by itself.
-  function hush(show, on) {
-    for (const one of show.tab.querySelectorAll('[role="status"], [aria-live="polite"]')) {
-      if (on) { one.dataset.live = one.getAttribute('aria-live') || ''; one.setAttribute('aria-live', 'off') }
-      else if (one.dataset.live !== undefined) {
-        if (one.dataset.live) one.setAttribute('aria-live', one.dataset.live)
-        else one.removeAttribute('aria-live')
-        delete one.dataset.live
+  function hush(one, on) {
+    for (const said of one.tab.querySelectorAll('[role="status"], [aria-live="polite"]')) {
+      if (on) { said.dataset.live = said.getAttribute('aria-live') || ''; said.setAttribute('aria-live', 'off') }
+      else if (said.dataset.live !== undefined) {
+        if (said.dataset.live) said.setAttribute('aria-live', said.dataset.live)
+        else said.removeAttribute('aria-live')
+        delete said.dataset.live
       }
     }
   }
 
-  function play(show, alone) {
-    clearTimeout(show.staying)
-    show.staying = 0
-    for (const one of shows) if (one !== show && one.run && !one.paused) pause(one, true)
-    stop(show)
-    show.theirs = false
-    show.played = true
-    show.paused = false
-    show.fresh = alone ? Date.now() + 700 : 0
-    const mine = show.run = {}
-    hush(show, true)
-    show.rest('play')
-    show.tab.classList.add('by-itself')
-    be(show, 'playing')
-    const step = steps(show, mine)
-    ;(async () => {
-      try { await show.how(step) } catch (why) { if (why !== over) throw why; return }
-      if (show.run !== mine) return
-      stop(show)
-      be(show, 'done')
-    })()
+  async function play(one, i, alone) {
+    stop(one)
+    clearTimeout(one.later)
+    const mine = one.run = {}
+    one.alone = alone
+    if (alone) hush(one, true)
+    look(one)
+    const step = steps(one, mine)
+    try {
+      for (;;) {
+        const scene = one.scenes[i]
+        mark(one, i)
+        await scene.play(step)
+        await step.wait(scene.rest || rest)
+        scene.long = one.gone   // so the next time round it is told to the moment
+        if (!alone) break
+        i = (i + 1) % one.scenes.length
+      }
+    } catch (why) { if (why !== over) throw why; return }
+    stop(one)
+    wait(one)
   }
-  function stop(show) {
-    if (!show.run) return
-    show.run = null
-    show.paused = false
-    show.hand.className = 'hand out'
-    show.hand.remove()
-    show.tab.classList.remove('by-itself')
-    hush(show, false)
-  }
-  function pause(show, on) {
-    if (show.paused === on) return
-    show.paused = on
-    show.hand.classList.toggle('away', on)
-  }
-  // Well out of view, a play in the middle is put back as it was, and a finished one is set to play again on return. One
-  // a visitor has made theirs is left as it is.
-  function reset(show) {
-    clearTimeout(show.staying)
-    show.staying = 0
-    if (show.run) {
-      stop(show)
-      show.rest('away')
-      show.played = false
-      be(show, 'ready')
-    } else if (show.state === 'waiting') be(show, 'ready')
-    else if (show.state === 'done' && !show.theirs) show.played = false
+  function stop(one) {
+    if (!one.run) return
+    one.run = null
+    if (one.alone) hush(one, false)
+    for (const thing of one.tab.querySelectorAll('.pressed')) thing.classList.remove('pressed')
+    look(one)
+    wake(one)
   }
 
-  // ---- Which part plays: the one most in view, as soon as it is mostly there ----
+  // ---- By a visitor ----
 
-  const may = show => !show.played && !show.theirs && !still.matches && !document.hidden && !covered() && !about(show) &&
-    (!root.classList.contains('at-start') || show.seen.part >= .9)
-
-  const seenOf = show => {
-    const a = show.tab.getBoundingClientRect(), b = page.getBoundingClientRect()
-    const most = Math.min(a.height, b.height)
-    return { part: (Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)) / most, off: Math.abs(a.top + a.bottom - b.top - b.bottom) }
+  // Its own round again, once nobody has touched it for a while: not while the keyboard is in it, and not after the pause.
+  function wait(one) {
+    clearTimeout(one.later)
+    if (still.matches || one.paused) return
+    one.later = setTimeout(() => {
+      if (one.run || one.paused || one.tab.querySelector(':focus-visible')) return
+      play(one, one.next ? one.next() : (one.at + 1) % one.scenes.length, true)
+    }, Math.max(rest, one.touched + back - Date.now()))
   }
-  let fromTop = 0, fromAt = 0, pace = 0
-  function choose() {
-    const now = performance.now()
-    if (now - fromAt >= 40) {
-      pace = Math.abs(page.scrollTop - fromTop) / (now - fromAt)
-      fromTop = page.scrollTop
-      fromAt = now
-    }
-    let best = null, near = Infinity, going = null
-    for (const show of shows) {
-      show.seen = seenOf(show)
-      const { part, off } = show.seen
-      if (show.run && part >= .1 && (!going || part > going.seen.part)) going = show
-      if (part > (show === front ? .4 : pace < .05 ? .4 : .6) && off < near) { best = show; near = off }
-    }
-    if (!going && !best) for (const show of shows) if (show.run && show.seen.part >= .02 && (!going || show.seen.part > going.seen.part)) going = show
-    front = going || best
-    for (const show of shows) {
-      const { part } = show.seen
-      if (show.run) {
-        if (part < .02) reset(show)
-        else pause(show, show !== front || document.hidden)
-      } else if (show.state === 'waiting' && show !== front) reset(show)
-      else if (part < .02) reset(show)
-    }
-    if (front && !front.run && !front.staying && pace < .8 && (front.state === 'ready' || front.state === 'done') && may(front)) {
-      const show = front
-      if (show.state === 'ready') be(show, 'waiting')
-      show.staying = setTimeout(() => {
-        show.staying = 0
-        if (front === show && !show.run && may(show) && show.seen.part > .35 && pace < .8) play(show, true)
-        else if (show.state === 'waiting') be(show, 'ready')
-      }, stay)
-    }
+  function take(one) {
+    const played = one.run
+    one.touched = Date.now()
+    stop(one)
+    if (played && one.taken) one.taken()
+    const name = one.names[one.at]
+    if (name) name.style.setProperty('--p', 0)
+    wait(one)
+  }
+  function choose(one, i) {
+    one.touched = Date.now()
+    stop(one)
+    if (one.taken) one.taken()
+    if (!still.matches || !one.scenes[i].pose) return void play(one, i, false)
+    mark(one, i)
+    one.scenes[i].pose()
+    for (const thing of one.fades) thing.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' })
+  }
+  function pause(one, on) {
+    one.paused = on
+    one.button.setAttribute('aria-pressed', String(on))
+    clearTimeout(one.later)
+    look(one)
+    if (!on && !one.run) play(one, one.next ? one.next() : (one.at + 1) % one.scenes.length, true)
   }
 
-  function later() {
-    clearTimeout(soon)
-    soon = setTimeout(choose, 60)
+  // With less motion asked for: what tells the most, standing still.
+  function calm(one) {
+    stop(one)
+    clearTimeout(one.later)
+    if (one.button) one.button.hidden = still.matches
+    if (one.taken) one.taken()
+    if (!still.matches) return void play(one, 0, true)
+    mark(one, one.calm)
+    if (one.pose) one.pose()
+    else one.scenes[one.calm].pose()
   }
 
-  // A part: what it plays, how it is put back to where its play begins, and what is seen to as a visitor takes it.
-  function show(id, how, rest, taken, opts = {}) {
-    const tab = document.getElementById(id)
+  // An example. `scenes`: each with `play`, about how `long` it takes with its rest, and `pose`, what it ends in, at once.
+  // `calm`: the scene that stands where less motion is asked for, or `pose` for the whole. `taken`: what is seen to as a
+  // visitor takes it. `next`: where its own round goes on after them.
+  function show(id, { scenes, calm: which = 0, pose, taken, next }) {
+    const tab = document.getElementById(id), stage = tab.querySelector('.top + *')
     const one = {
-      tab, how, rest,
-      free: !!opts.free,
-      theirs: false,
-      paused: false,
-      held: 0,
-      fresh: 0,
-      staying: 0,
-      run: null,
-      hand: makeHand(),
-      seen: { part: 0, off: 0 },
-      played: false,
-      state: 'ready',
-      take() {
-        if (one.theirs && !one.run) return
-        one.theirs = true
-        clearTimeout(one.staying)
-        one.staying = 0
-        stop(one)
-        if (taken) taken()
-        be(one, 'ready')
-      }
+      tab, stage, scenes, calm: which, pose, taken, next,
+      names: [...tab.querySelectorAll('.names .slot')],
+      tells: [...tab.querySelectorAll('.tell > div')],
+      fades: [...tab.querySelectorAll('.shown')],
+      at: 0, gone: 0, run: null, alone: false, on: false, seen: false, paused: false, touched: 0, later: 0, waiting: []
     }
-    if (root.classList.contains('framed')) return one   // beside another page it is there to be read
+    const its = {
+      take: () => take(one),
+      mark: i => { if (one.at !== i) mark(one, i) },
+      /// A scene a visitor chose plays.
+      chosen: () => !!one.run && !one.alone
+    }
+    one.names.forEach((name, i) => name.addEventListener('click', () => choose(one, i)))
 
-    one.ctrl = document.createElement('div')
-    one.ctrl.className = 'ctrl'
     one.button = document.createElement('button')
     one.button.type = 'button'
-    one.button.className = 'self'
-    one.button.innerHTML = '<svg aria-hidden="true"><use href="#i-play"/></svg><span></span>'
-    one.ctrl.append(one.button)
-    one.button.addEventListener('click', () => {
-      one.held = 0
-      if (one.state !== 'playing') return play(one)
-      if (Date.now() < one.fresh) return
-      stop(one)
-      one.rest('stop')
-      be(one, 'ready')
-    })
-    tab.querySelector('.top').append(one.ctrl)
-    be(one, 'ready')
+    one.button.className = 'hold'
+    one.button.setAttribute('aria-label', 'Pause ' + tab.dataset.name)
+    one.button.setAttribute('aria-pressed', 'false')
+    one.button.innerHTML = '<svg aria-hidden="true"><use href="#i-wait"/></svg>'
+    one.button.addEventListener('click', () => pause(one, !one.paused))
+    stage.append(one.button)
 
-    const seen = ms => event => {
-      if (!event.isTrusted || event.target.closest('.self')) return
-      if (event.type !== 'pointermove' || event.movementX || event.movementY) one.held = Date.now() + ms
+    const touched = event => {
+      if (!event.isTrusted || event.target.closest('.hold')) return
+      one.touched = Date.now()
+      if (!one.run) wait(one)
     }
-    tab.addEventListener('pointermove', seen(900), { passive: true })
-    tab.addEventListener('pointerdown', seen(1500), { passive: true })
-    tab.addEventListener('pointerleave', () => { if (Date.now() < one.held) one.held = Date.now() + 300 })
-    const pressed = event => { if (event.isTrusted && event.target.closest('button:not(.self, .nk-fold), input, label')) one.take() }
+    const pressed = event => {
+      if (event.isTrusted && event.target.closest('button:not(.hold), input, label') && !event.target.closest('.names')) take(one)
+    }
+    for (const what of ['pointerdown', 'pointerup', 'keydown', 'wheel', 'focusout']) tab.addEventListener(what, touched, { passive: true })
     tab.addEventListener('click', pressed, true)
     tab.addEventListener('input', pressed, true)
     shows.push(one)
-    return one
+    eye.observe(stage)
+    calm(one)
+    return its
   }
 
-  window.nookStage = {
-    show,
-    /// The arrow in the line above: the part in front, from its beginning.
-    again(id) {
-      const one = shows.find(one => one.tab.id === id)
-      if (!one || !one.ctrl) return false
-      play(one)
-      return true
-    },
-    /// A part taken as a visitor's press takes it, by an address or a name that leads into it.
-    take(id) {
-      const one = shows.find(one => one.tab.id === id)
-      if (one) one.take()
-    }
-  }
+  window.nookStage = { show }
 
-  page.addEventListener('scroll', later, { passive: true })
-  addEventListener('resize', later)
-  document.addEventListener('visibilitychange', later)
-  still.addEventListener('change', () => { if (still.matches) for (const show of shows) reset(show); later() })
-  addEventListener('load', later)
-  setInterval(choose, 150)
+  document.addEventListener('visibilitychange', lookAll)
+  still.addEventListener('change', () => { for (const one of shows) calm(one) })
 })()

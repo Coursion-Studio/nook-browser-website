@@ -16,11 +16,10 @@
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t) }
   const approach = (x, target, tau, dt) => x + (target - x) * (1 - Math.exp(-dt / tau))
-  const over = Symbol('over')
 
   // ---- The spaces and their tabs ----
 
-  const kinds = ['slate', 'blue', 'teal']
+  const kinds = ['rose', 'blue', 'teal']
   const names = ['Work', 'Home', 'Travel']
   const first = [['plan', 'notes', 'cal'], ['weather', 'salad', 'bike', 'bread'], ['ferry', 'map', 'hotel', 'tram']]
   const pages = {
@@ -37,8 +36,8 @@
   const screen = $('.ip-screen'), body = $('.ip-body'), side = $('.ip-side'), col = $('.ip-col'), track = $('.ip-track'), panels = all('.ip-panel')
   const dots = all('.ip-dots i'), pill = $('.ip-pill'), grabber = $('.ip-grab'), hosts = all('.ip-h'), dim = $('.ip-dim'), dialAt = $('.ip-dial'), chip = $('.ip-chip')
   const field = $('.ip-field'), marks = $('.ip-marks'), note = $('.ip-note'), touch = $('.ip-touch'), touchDot = $('circle', touch), touchWay = $('path', touch), trail = $('#ip-trail')
-  const count = document.getElementById('ip-n'), said = document.getElementById('ip-said'), slots = all('.slot', document.getElementById('ip-slots'))
-  const tint = nookTint(root, ['--t-graphite', '--t-blue', '--t-teal'])
+  const said = document.getElementById('ip-said')
+  const tint = nookTint(root, ['--t-rose', '--t-blue', '--t-teal'])
 
   let spaces, at, closed, front, spare
   let noted = 0
@@ -60,8 +59,6 @@
       $('.ip-rows', panels[i]).innerHTML = space.tabs.map(key => row(key, key === space.front)).join('')
       $('small', panels[i]).textContent = space.tabs.length
     })
-    count.textContent = here().tabs.length
-    count.nextElementSibling.textContent = here().tabs.length === 1 ? 'tab open' : 'tabs open'
   }
 
   function host(el, key) {
@@ -254,8 +251,7 @@
     $('span', note).textContent = words
     noted = setTimeout(() => note.classList.remove('up'), 8000)
   }
-  let alone = false   // playing by itself: nothing is read out
-  const say = words => { if (!alone) said.textContent = words }
+  const say = words => { said.textContent = words }
 
   // ---- The address, open ----
 
@@ -379,13 +375,9 @@
 
   // ---- Which of the four is told about ----
 
-  const tells = all('.ip-tell > div')
-  function about(kind) {
-    if (root.dataset.g === kind) return
-    root.dataset.g = kind
-    for (const tell of tells) tell.classList.toggle('on', tell.dataset.g === kind)
-    for (const slot of slots) slot.dataset.g === kind ? slot.setAttribute('aria-current', 'true') : slot.removeAttribute('aria-current')
-  }
+  const order = ['lift', 'slide', 'pull', 'spaces']
+  let mine = null
+  const about = kind => { if (mine) mine.mark(order.indexOf(kind)) }
 
   // ---- The finger: a dot with a short tail ----
 
@@ -627,7 +619,6 @@
   function at1(x, y) { finger.x = x; finger.y = y }
   async function leg(s, x, y, ms, bend = 0) {
     const x0 = finger.x, y0 = finger.y, len = Math.hypot(x - x0, y - y0) || 1
-    if (less()) { at1(x, y); pull(x, y); await s.wait(260); return }
     await s.along(ms, t => {
       const b = Math.sin(Math.PI * t) * bend
       at1(x0 + (x - x0) * t - (y - y0) / len * b, y0 + (y - y0) * t + (x - x0) / len * b)
@@ -638,7 +629,7 @@
     await s.wait(1)
     at1(x, y)
     finger.been = []
-    finger.on = !less()
+    finger.on = true
     wake()
     await s.wait(180)
     finger.down = true
@@ -661,56 +652,63 @@
     await up(s)
   }
 
+  // Each of the four, from wherever things are. Leaning, the finger keeps to the near end of a wedge, clear of its word.
   const plays = {
-    async lift(s, whole) {
+    async lift(s) {
       await down(s, 'lift', 190, 734)
-      await leg(s, 198, 694, 300, 2)
-      await leg(s, 257, 679, 360, 8)
-      await s.wait(380)
-      await leg(s, 119, 679, 680, -34)
+      await leg(s, 198, 696, 340, 2)
+      await leg(s, 262, 702, 380, 6)
       await s.wait(520)
+      await leg(s, 114, 702, 820, 8)
+      await s.wait(620)
       await up(s)
-      await s.wait(950)
+      await s.wait(1100)
       await down(s, 'lift', 186, 734)
-      await leg(s, 190, 637, 480, 5)
-      await s.wait(480)
+      await leg(s, 190, 640, 540, 5)
+      await s.wait(620)
       await up(s)
-      await s.wait(900)
-      if (!whole) return
+      await s.wait(1000)
+      if (s.alone) return void tip()
       await down(s, 'lift', 186, 734)
-      await leg(s, 257, 676, 520, -14)
-      await s.wait(480)
+      await leg(s, 262, 702, 560, -10)
+      await s.wait(560)
       await up(s)
-      await s.wait(1500)
+      await s.wait(1700)
       await tap(s, 188, 250, retreat)
       await s.wait(500)
     },
-    async slide(s, whole) {
+    async slide(s) {
       await down(s, 'slide', 236, 734)
-      await leg(s, 132, 731, 560, 3)
-      await s.wait(140)
+      await leg(s, 132, 731, 640, 3)
+      await s.wait(160)
       await up(s)
-      await s.wait(800)
-      if (!whole) return
+      await s.wait(1300)
       await down(s, 'slide', 140, 734)
-      await leg(s, 244, 731, 560, -3)
-      await s.wait(140)
+      await leg(s, 244, 731, 640, -3)
+      await s.wait(160)
       await up(s)
-      await s.wait(500)
     },
     async pull(s) {
       await down(s, 'pull', 30, 733)
-      await leg(s, 262, 722, 660, -8)
+      await leg(s, 262, 722, 760, -8)
       await up(s, 300, 0)
-      await s.wait(650)
+      await s.wait(500)
     },
     async spaces(s) {
       const next = at < 2 ? -1 : 1
       await down(s, 'spaces', next < 0 ? 252 : 70, 520)
-      await leg(s, next < 0 ? 78 : 244, 512, 560, 6)
+      await leg(s, next < 0 ? 78 : 244, 512, 640, 6)
       await up(s, 350 * next, 0)
-      await s.wait(850)
+      await s.wait(500)
     }
+  }
+  async function perform(kind, s) {
+    await s.wait(300)
+    if (writing.to || front === 'blank' && spare) { retreat(); await s.wait(450) }
+    if (here().tabs.length < 2 || front === 'blank') { const old = front; restock(); front = here().front; swap(old); host(hosts[1], front); list() }
+    if (kind !== 'spaces' && open.to) { await tap(s, 346, 420, () => part(false)); await s.wait(620) }
+    if (kind === 'spaces' && !open.to) { await tap(s, 30, 733, () => part(true)); await s.wait(620) }
+    await plays[kind](s)
   }
 
   // Everything as it was at the start, at once.
@@ -736,86 +734,37 @@
     host(hosts[1], front)
     dress()
     tint.clear()
-    about('lift')
     list()
-    draw(performance.now(), less())
   }
-  // With less motion asked for it rests with the dial open over the page.
-  function rest() {
-    about('lift')
-    lift()
-    Object.assign(dial, { dx: -69, dy: -55, pick: 'close' })
-    dial.held.x = dial.unfold.x = 1
-    wake()
-  }
-  function pose() {
+  // What each of the four ends in, at once: the dial open, the next page, the column, the next space.
+  function stand(kind) {
     reset()
-    if (!less()) return
-    rest()
-    dial.faded = dial.solid.close = 1
+    if (kind === 'lift') {
+      lift()
+      Object.assign(dial, { dx: -76, dy: -32, pick: 'close', faded: 1 })
+      dial.held.x = dial.unfold.x = dial.solid.close = 1
+    }
+    if (kind === 'slide') step(1)
+    if (kind === 'pull' || kind === 'spaces') open.x = open.to = 1
+    if (kind === 'spaces') { turn(2); sv.x = 2; dress() }
+    gone = null
+    draw(performance.now(), less())
+    wake()
   }
 
   const stop = () => {
-    alone = false
     if (by.own) cancel()
     if (dial.mode === 'drag' && !by.kind) lower(0, 0)
     by.own = finger.on = finger.down = false
     wake()
   }
 
-  let turnOf = null
-  const mine = nookStage.show('iphone', async s => {
-    turnOf = null
-    alone = true
-    await s.wait(350)
-    await plays.lift(s)
-    await plays.slide(s)
-    await plays.pull(s)
-    await plays.spaces(s)
-    await tap(s, 346, 420, () => part(false))
-    await s.wait(650)
-    if (less()) return rest()
-    about('lift')
-    tip()
-    wake()
-    await s.wait(1500)
-  }, why => { turnOf = null; alone = false; why === 'play' ? reset() : pose() }, () => { turnOf = null; stop() })
-
-  // A card plays its own gesture, from wherever things are.
-  function steps(token) {
-    const on = () => { if (turnOf !== token) throw over }
-    const wait = async ms => {
-      for (let left = ms; left > 0; left -= 60) { await new Promise(done => setTimeout(done, Math.min(left, 60))); on() }
-    }
-    return {
-      wait,
-      async along(ms, move) {
-        for (let gone = 0, was = performance.now(); gone < ms;) {
-          await new Promise(done => requestAnimationFrame(done))
-          on()
-          const now = performance.now()
-          gone = Math.min(ms, gone + Math.min(50, now - was))
-          was = now
-          const t = gone / ms
-          move(t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2)
-        }
-      }
-    }
-  }
-  async function perform(kind) {
-    const token = turnOf = {}, s = steps(token)
-    try {
-      stop()
-      about(kind)
-      if (writing.to || front === 'blank' && spare) { retreat(); await s.wait(450) }
-      if (here().tabs.length < 2 || front === 'blank') { const old = front; restock(); front = here().front; swap(old); host(hosts[1], front); list() }
-      if (kind !== 'spaces' && open.to) { part(false); await s.wait(520) }
-      if (kind === 'spaces' && !open.to) { await tap(s, 30, 733, () => part(true)); await s.wait(520) }
-      await plays[kind](s, true)
-      if (turnOf === token) turnOf = null
-    } catch (why) { if (why !== over) throw why }
-  }
-  for (const slot of slots) slot.addEventListener('click', () => perform(slot.dataset.g))
+  reset()
+  draw(performance.now(), less())
+  mine = nookStage.show('iphone', {
+    scenes: order.map((kind, i) => ({ play: s => perform(kind, s), pose: () => stand(kind), long: [9600, 6100, 4200, 4800][i] })),
+    taken: stop
+  })
 
   // ---- By a visitor's own hand ----
 
@@ -830,7 +779,7 @@
     if (open.to > .5) return target.closest('.ip-side') ? 'pull' : target.closest('.ip-col') ? 'spaces' : null
     return target.closest('.ip-pill') ? 'pill' : target.closest('.ip-btn, .ip-edge') ? 'pull' : null
   }
-  const own = () => { turnOf = null; stop(); mine.take() }
+  const own = () => { mine.take(); stop() }
 
   screen.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button || hand) return
@@ -909,7 +858,7 @@
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return
     if (hand) { leave(); event.preventDefault() }
-    else if (turnOf) { turnOf = null; stop(); event.preventDefault() }
+    else if (mine.chosen()) { mine.take(); event.preventDefault() }
     else if (writing.to && root.closest('.tab').matches(':hover, :focus-within')) { retreat(); event.preventDefault() }
   })
 
@@ -933,6 +882,4 @@
   if (window.ResizeObserver) new ResizeObserver(size).observe(body)
   else addEventListener('resize', size)
   size()
-  still.addEventListener('change', pose)
-  pose()
 })()

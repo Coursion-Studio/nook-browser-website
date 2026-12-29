@@ -6,7 +6,8 @@
   window.nookSwipe = function (el, o) {
     const last = o.count - 1
     const clamp = i => Math.max(0, Math.min(last, i))
-    const usable = () => el.clientWidth >= 120
+    const across = () => o.width ? o.width() : el.clientWidth
+    const usable = () => across() >= 120
     let down = null, dragged = false
 
     const pull = (over, width) => {
@@ -14,13 +15,13 @@
       return room * (1 - 1 / (over / room * .55 + 1))
     }
     function follow(from, at, dx) {
-      const width = el.clientWidth, v = from - dx / width
+      const width = across(), v = from - dx / width
       if (at === 0 && v < 0) return -pull(-v * width, width) / width
       if (at === last && v > last) return last + pull((v - last) * width, width) / width
       return Math.max(at - 1, Math.min(at + 1, clamp(v)))
     }
     function landing(at, dx, step) {
-      const far = Math.abs(dx) > el.clientWidth * share
+      const far = Math.abs(dx) > across() * share
       const quick = Math.abs(dx) > nudge && Math.abs(step) > flick && step * dx > 0
       return far || quick ? clamp(at + (dx < 0 ? 1 : -1)) : at
     }
@@ -108,7 +109,7 @@
       turn.peak = Math.max(turn.peak, size)
       turn.step = dx
       o.drag(follow(turn.from, turn.at, turn.dx))
-      if (turn.fading >= 5 || Math.abs(turn.dx) >= el.clientWidth) letGo()
+      if (turn.fading >= 5 || Math.abs(turn.dx) >= across()) letGo()
     }, { passive: false })
   }
 

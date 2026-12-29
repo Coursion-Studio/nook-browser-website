@@ -71,11 +71,11 @@
   }
 
   const SP = [
-    { name: 'Work', hue: 'slate', glyph: 'n-work', pins: ['wmail', 'wcal', 'wnotes'], items: [{ g: 'Q4', hue: 'amber', open: true, tabs: ['q4', 'inv'] }, 'standup', 'review'], recent: ['hiring', 'retro'] },
+    { name: 'Work', hue: 'rose', glyph: 'n-work', pins: ['wmail', 'wcal', 'wnotes'], items: [{ g: 'Q4', hue: 'amber', open: true, tabs: ['q4', 'inv'] }, 'standup', 'review'], recent: ['hiring', 'retro'] },
     { name: 'Home', hue: 'blue', glyph: 'n-home', pins: ['hmail', 'weather', 'shop'], items: [{ g: 'Kitchen', hue: 'green', open: true, tabs: ['bread', 'soup'] }, 'rent', 'bike'], recent: ['plants'] },
     { name: 'Travel', hue: 'teal', glyph: 'n-plane', pins: ['osm', 'voy', 'wiki'], items: [{ g: 'Lisbon', hue: 'rose', open: true, tabs: ['lisbon', 'sintra', 'trams'] }, { g: 'Things to eat', hue: 'blue', open: false, tabs: ['nata', 'bacalhau', 'ginja'] }, 'lighthouse'], recent: ['belem', 'porto', 'archive'] }
   ]
-  const HUES = ['teal', 'slate', 'blue']
+  const HUES = ['teal', 'rose', 'blue']
 
   const tabs = new Map()
   let made = 0
@@ -134,13 +134,13 @@
   function pageNode(key) {
     const p = P[key]
     if (p.kind === 'mail' || p.kind === 'weather') {
-      const from = p.kind === 'mail' ? document.querySelector('.sp-pg[data-i="' + p.from + '"]') : document.querySelector('.wp.wx[data-page="weather"]')
+      const from = p.kind === 'mail' ? document.getElementById('mails').content.querySelector('[data-i="' + p.from + '"]') : document.querySelector('.wp.wx[data-page="weather"]')
       if (from) {
         const copy = from.cloneNode(true)
         copy.removeAttribute('style')
         copy.removeAttribute('data-page')
         copy.removeAttribute('data-i')
-        copy.classList.remove('sp-pg', 'pg')
+        copy.classList.remove('pg')
         for (const one of [copy, ...copy.querySelectorAll('[id]')]) one.removeAttribute('id')
         copy.classList.add('hr-pg')
         return copy
@@ -326,7 +326,7 @@
     }
   }
 
-  const tint = window.nookTint(win, SP.map(sp => ({ slate: '--t-graphite', blue: '--t-blue', teal: '--t-teal' })[sp.hue]))
+  const tint = window.nookTint(win, SP.map(sp => ({ rose: '--t-rose', blue: '--t-blue', teal: '--t-teal' })[sp.hue]))
   function paint(value) {
     s = value
     track().style.setProperty('--s', value.toFixed(4))
