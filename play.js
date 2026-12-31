@@ -149,19 +149,30 @@
 
   // ---- The windows on the stages: the pages in them are the phone's own, drawn at the width there is ----
 
-  const widths = new ResizeObserver(all => { for (const { target } of all) target.style.setProperty('--z', (target.clientWidth / 364).toFixed(4)) })
-  function leavesOf(page) {
-    widths.observe(page)
-    return page.dataset.pages.split(' ').map(kind => {
-      const leaf = document.createElement('div'), card = document.querySelector('.ip-card[data-k="' + kind + '"]').cloneNode(true)
-      card.hidden = false
-      card.removeAttribute('data-k')
-      leaf.className = 'leaf'
-      leaf.append(card)
-      page.append(leaf)
-      return leaf
-    })
+  // A narrow window shows a page as a phone would; a wider one gives it data-w to lay itself out in, or the width it has (sites.css)
+  const fit = page => {
+    const has = page.clientWidth
+    for (const leaf of page.querySelectorAll('.leaf')) {
+      const card = leaf.firstElementChild
+      const w = has < 300 || card.classList.contains('ipp-salad') ? 364 : Math.min(+page.dataset.w || has, +card.dataset.wide || Infinity)
+      leaf.style.setProperty('--w', w + 'px')
+      leaf.style.setProperty('--z', (has / w).toFixed(4))
+    }
   }
+  const widths = new ResizeObserver(all => { for (const { target } of all) fit(target) })
+  function leafOf(page, card) {
+    const leaf = document.createElement('div')
+    card.hidden = false
+    card.removeAttribute('data-k')
+    leaf.className = 'leaf'
+    leaf.append(card)
+    page.append(leaf)
+    widths.observe(page)
+    return leaf
+  }
+  const cardOf = kind => document.querySelector('.ip-card[data-k="' + kind + '"]').cloneNode(true)
+  const leavesOf = page => page.dataset.pages.split(' ').map(kind => leafOf(page, cardOf(kind)))
+  window.nookLeaf = { fit, widths, cardOf }
   // Its keys are the visitor's while it is clearly in view.
   function nearly(tab) {
     let seen = false

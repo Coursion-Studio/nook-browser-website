@@ -3,7 +3,7 @@
 
   const win = document.querySelector('.nk.hero-win')
   const motion = window.nookMotion
-  if (!win || !motion || !window.nookSwipe || !win.querySelector('.nk-col')) return
+  if (!win || !motion || !window.nookSwipe || !window.nookLeaf || !window.nookPages || !win.querySelector('.nk-col')) return
   const { sprung, springly, calmSpring, listSpring, opened } = motion
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   const asked = new URLSearchParams(location.search).get('os')
@@ -14,66 +14,81 @@
   const favIco = id => ico(id, id.startsWith('f-') ? 'fav' : '')
   const plain = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
-  const WIKI = { host: 'en.wikipedia.org', fav: 'f-wiki', kind: 'wiki' }
-  const VOY = { host: 'en.wikivoyage.org', fav: 'f-voy', kind: 'voy' }
+  const WIKI = { host: 'lorebook.example', fav: 'f-wiki', kind: 'wiki' }
+  const VOY = { host: 'wayward.example', fav: 'f-voy', kind: 'voy' }
   const P = {
-    osm: { host: 'openstreetmap.org', fav: 'f-osm', kind: 'map', title: 'OpenStreetMap', card: 'openstreetmap.org' },
-    voy: { host: 'en.wikivoyage.org', fav: 'f-voy', kind: 'voyhome', title: 'Wikivoyage – The free worldwide travel guide' },
-    wiki: { host: 'en.wikipedia.org', fav: 'f-wiki', kind: 'wikihome', title: 'Wikipedia, the free encyclopedia' },
-    lisbon: { ...VOY, title: 'Lisbon – Travel guide at Wikivoyage', name: 'Lisbon', tone: 'sun', crumb: 'Europe › Iberia › Portugal › Lisbon Region',
+    osm: { host: 'openfold.example', fav: 'f-osm', kind: 'map', title: 'Openfold Maps' },
+    voy: { host: 'wayward.example', fav: 'f-voy', kind: 'voyhome', title: 'Wayward Guides – Towns and cities on foot' },
+    wiki: { host: 'lorebook.example', fav: 'f-wiki', kind: 'wikihome', title: 'Lorebook, the everyday encyclopedia', about: 'The everyday encyclopedia' },
+    lisbon: { ...VOY, title: 'Lisbon – Wayward Guides', name: 'Lisbon', pic: 'lisbon/castle', size: [1100, 495], crumb: 'Europe › Iberia › Portugal › Lisbon Region',
       lead: 'Lisbon (Lisboa) is Portugal’s capital, a city of seven hills on the wide mouth of the Tagus, where small yellow trams climb streets of tiled houses up to the castle.',
-      parts: [['Understand', 'Much of the old city was rebuilt after the earthquake of 1755. The Baixa is laid out on a grid; Alfama, older, is a tangle of steps and alleys.'], ['Get around', 'Trams, the metro and the ferries across the river take the same card. Wear shoes with grip: the pavements are polished stone.']] },
-    sintra: { ...VOY, title: 'Sintra – Travel guide at Wikivoyage', name: 'Sintra', tone: 'green', crumb: 'Europe › Iberia › Portugal › Lisbon Region',
+      facts: [['Currency', 'Euro (EUR)'], ['Population', '545,000 (2021)'], ['Electricity', '230 V, 50 Hz'], ['Time zone', 'UTC±0'], ['Emergencies', '112']],
+      parts: [['Understand', 'Much of the old city was rebuilt after the earthquake of 1755. The Baixa is laid out on a grid; Alfama, older, is a tangle of steps and alleys.'], ['Get around', 'Trams, the metro and the ferries across the river take the same card. Wear shoes with grip: the pavements are polished stone.'], ['See', 'The castle of São Jorge for the view, the cathedral below it, and the tower and monastery out at Belém.'], ['Eat', 'Grilled sardines in June, salted cod all year, and a custard tart with every coffee.']] },
+    sintra: { ...VOY, title: 'Sintra – Wayward Guides', name: 'Sintra', pic: 'lisbon/pena', size: [900, 420], crumb: 'Europe › Iberia › Portugal › Lisbon Region',
       lead: 'Sintra is a town in the wooded hills west of Lisbon, known for its palaces and gardens in the mist.',
-      parts: [['Get in', 'Trains leave Lisbon’s Rossio station about every twenty minutes, and the ride takes forty.'], ['See', 'The Pena Palace, the Moorish Castle on the ridge, and the gardens of the Quinta da Regaleira, with a well of spiral stairs.']] },
-    porto: { ...VOY, title: 'Porto – Travel guide at Wikivoyage', name: 'Porto', tone: 'dusk', crumb: 'Europe › Iberia › Portugal › Northern Portugal',
+      facts: [['Currency', 'Euro (EUR)'], ['From Lisbon', '40 min by train'], ['Time zone', 'UTC±0'], ['Emergencies', '112']],
+      parts: [['Get in', 'Trains leave Lisbon’s Rossio station about every twenty minutes, and the ride takes forty.'], ['See', 'The Pena Palace, the Moorish Castle on the ridge, and the gardens of the Quinta da Regaleira, with a well of spiral stairs.'], ['Get around', 'The road up to the palaces is steep and narrow. Take the bus from the station, or walk through the woods in an hour.']] },
+    porto: { ...VOY, title: 'Porto – Wayward Guides', name: 'Porto', pic: 'lisbon/porto', size: [900, 456], crumb: 'Europe › Iberia › Portugal › Northern Portugal',
       lead: 'Porto is Portugal’s second city, on the steep north bank of the Douro, known for the wine aged in the lodges across the river.',
-      parts: [['Get in', 'Trains from Lisbon take about three hours.'], ['See', 'The Ribeira by the water, and the iron bridge of Dom Luís I, walked over at the top.']] },
-    trams: { ...WIKI, title: 'Trams in Lisbon - Wikipedia', name: 'Trams in Lisbon', tone: 'sun',
+      facts: [['Currency', 'Euro (EUR)'], ['Population', '232,000 (2021)'], ['Time zone', 'UTC±0'], ['Emergencies', '112']],
+      parts: [['Get in', 'Trains from Lisbon take about three hours.'], ['See', 'The Ribeira by the water, and the iron bridge of Dom Luís I, walked over at the top.'], ['Drink', 'The lodges in Vila Nova de Gaia pour port by the glass and show the barrels it ages in.']] },
+    trams: { ...WIKI, title: 'Trams in Lisbon – Lorebook', name: 'Trams in Lisbon', pic: 'lisbon/tram', size: [480, 344], shows: 'A tram of the older type in Lisbon',
       lead: 'Trams in Lisbon have run since 1873, first drawn by horses and electric since 1901. Of the many lines there once were, a few remain, among them line 28, which climbs through Graça and Alfama.',
-      box: [['Locale', 'Lisbon, Portugal'], ['Opened', '1873'], ['Gauge', '900 mm']],
-      parts: [['Cars', 'The small yellow cars on the hill lines are rebuilt from ones of the 1930s, short enough for the tight bends.']] },
-    lighthouse: { ...WIKI, title: 'Lighthouse - Wikipedia', name: 'Lighthouse', tone: 'sea',
+      box: [['Locale', 'Lisbon, Portugal'], ['Opened', '1873'], ['Electrified', '1901'], ['Lines', '6'], ['Gauge', '900 mm']],
+      parts: [['History', 'The first line opened on 17 November 1873, with cars drawn by horses. Electric trams replaced them from 1901, and the network grew until the middle of the century, when buses and the metro took over many of its lines.'], ['Cars', 'The small yellow cars on the hill lines are rebuilt from ones of the 1930s, short enough for the tight bends. Longer modern trams run along the river to Belém.']] },
+    lighthouse: { ...WIKI, title: 'Lighthouse – Lorebook', name: 'Lighthouse', pic: 'lisbon/lighthouse', size: [440, 297], shows: 'The lighthouse at Cabo da Roca, Portugal',
       lead: 'A lighthouse is a tower that sends out light from lamps and lenses to guide ships at sea, marking dangerous coasts and the way into harbours.',
-      box: [['Use', 'Aid to navigation'], ['Light', 'Lamp and lens']],
-      parts: [['History', 'The Pharos of Alexandria, built in the third century BC, was counted among the Seven Wonders of the Ancient World.']] },
-    belem: { ...WIKI, title: 'Belém Tower - Wikipedia', name: 'Belém Tower', tone: 'stone',
+      box: [['Use', 'Aid to navigation'], ['Light', 'Lamp and lens'], ['Known by', 'Colour and rhythm']],
+      parts: [['History', 'The Pharos of Alexandria, built in the third century BC, was counted among the Seven Wonders of the Ancient World. Before towers were built, fires were lit on hilltops.'], ['Light', 'The Fresnel lens, first used in a lighthouse in 1823, gathers the light of a small lamp into a beam that can be seen far beyond the horizon of a boat’s deck. Each lighthouse has a rhythm of flashes of its own.'], ['Today', 'Most lights are now automatic, and few keepers are left.']] },
+    belem: { ...WIKI, title: 'Belém Tower – Lorebook', name: 'Belém Tower', pic: 'lisbon/belem', size: [440, 364], shows: 'The tower from the river bank',
       lead: 'Belém Tower is a fortification of the early sixteenth century on the Tagus in Lisbon, built in the Manueline style, and long a gateway to the city from the sea.',
-      box: [['Built', '1514–1519'], ['Style', 'Manueline'], ['Place', 'Belém, Lisbon']],
-      parts: [['Today', 'It is part of a World Heritage Site with the Jerónimos Monastery nearby.']] },
-    nata: { ...WIKI, title: 'Pastel de nata - Wikipedia', name: 'Pastel de nata', tone: 'sun',
+      box: [['Built', '1514–1519'], ['Architect', 'Francisco de Arruda'], ['Style', 'Manueline'], ['Place', 'Belém, Lisbon']],
+      parts: [['Architecture', 'The tower stands on a bastion with places for cannon near the water. Ropes, shields and crosses are carved in the pale limestone.'], ['Today', 'It has been part of a World Heritage Site with the Jerónimos Monastery nearby since 1983.']] },
+    nata: { ...WIKI, title: 'Pastel de nata – Lorebook', name: 'Pastel de nata', pic: 'lisbon/nata', size: [440, 349], shows: 'A pastel de nata',
       lead: 'Pastel de nata is a Portuguese custard tart in crisp pastry, often dusted with cinnamon. It is said to have been first made by monks at the Jerónimos Monastery in Belém.',
-      box: [['Type', 'Custard tart'], ['Origin', 'Portugal'], ['Made of', 'Egg yolk, cream, pastry']], parts: [] },
-    bacalhau: { ...WIKI, title: 'Bacalhau - Wikipedia', name: 'Bacalhau', tone: 'stone',
+      box: [['Type', 'Custard tart'], ['Origin', 'Portugal'], ['Served', 'Warm or cold'], ['Made of', 'Egg yolk, cream, pastry']],
+      parts: [['History', 'Egg whites were used to starch the monks’ clothes, which left many yolks for cakes. After the monasteries were closed in the 1830s the recipe was sold, and a bakery in Belém has made the tarts since 1837.'], ['Making', 'The pastry is pressed into small round tins and filled with custard, then baked very hot, so that the top is marked with dark spots.']] },
+    bacalhau: { ...WIKI, title: 'Bacalhau – Lorebook', name: 'Bacalhau', pic: 'lisbon/cod', size: [440, 244], shows: 'Salted cod at a market stall',
       lead: 'Bacalhau is dried and salted cod. It is soaked before cooking, and Portuguese cooks are said to know a way of making it for every day of the year.',
-      box: [['Type', 'Salted fish'], ['Origin', 'Portugal']], parts: [] },
-    ginja: { ...WIKI, title: 'Ginjinha - Wikipedia', name: 'Ginjinha', tone: 'dusk',
+      box: [['Type', 'Salted fish'], ['Origin', 'Portugal'], ['Main fish', 'Atlantic cod']],
+      parts: [['Before cooking', 'The fish is left in cold water for a day or more, and the water is changed several times to take out the salt.'], ['Dishes', 'Bacalhau à Brás has thin fried potatoes and scrambled egg; bacalhau com natas is baked with cream. On Christmas Eve it is boiled with potatoes and cabbage.']] },
+    ginja: { ...WIKI, title: 'Ginjinha – Lorebook', name: 'Ginjinha', pic: 'lisbon/ginjinha', size: [440, 318], shows: 'A stall in a square in Lisbon',
       lead: 'Ginjinha is a liqueur of sour cherries steeped in spirit with sugar, served in a small glass, sometimes with a cherry in it, from tiny bars around Rossio.',
-      box: [['Type', 'Liqueur'], ['Origin', 'Lisbon']], parts: [] },
-    archive: { host: 'archive.org', fav: 'f-arch', kind: 'archive', title: 'Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music' },
+      box: [['Type', 'Liqueur'], ['Origin', 'Portugal'], ['Fruit', 'Ginja, a sour cherry']],
+      parts: [['Serving', 'It is asked for com elas, with cherries, or sem elas, without. In Óbidos it comes in a small cup of chocolate.'], ['Making', 'The cherries steep in aguardente with sugar and often cinnamon, for months or longer.']] },
+    archive: { host: 'stacks.example', fav: 'f-arch', kind: 'archive', title: 'Reading Stacks – Old books, maps and films to borrow' },
     wmail: { host: 'mail.example', fav: 'f-mail', kind: 'mail', from: 1, title: 'Inbox (2) – Mail' },
     wcal: { host: 'calendar.example', fav: 'f-cal', kind: 'cal', title: 'Calendar – This week' },
-    wnotes: { host: 'notes.example', fav: 'f-notes', kind: 'doc', title: 'Notes', crumb: 'Notes', name: 'Notes', list: ['Book the room for Thursday', 'Ask Theo for the Q4 numbers', 'Send the invoices by Friday'] },
-    q4: { host: 'docs.example', fav: 'f-doc', kind: 'doc', title: 'Q4 plan', crumb: 'Docs / Planning', name: 'Q4 plan', text: ['Three things for the quarter: ship the new onboarding, halve the support queue, and hire two engineers.', 'Each has one owner and a date. We look at them together every second Monday.'] },
-    inv: { host: 'sheets.example', fav: 'f-sheet', kind: 'sheet', title: 'Invoices 2026', crumb: 'Sheets / Finance', name: 'Invoices 2026', rows: [['2289', 'Harbour Co.', '€1,200'], ['2290', 'Gull & Sons', '€860'], ['2291', 'Northwind', '€2,400'], ['2292', 'Tern Studio', '€540']], sum: ['', 'Total', '€5,000'] },
-    standup: { host: 'notes.example', fav: 'f-notes', kind: 'doc', title: 'Standup notes', crumb: 'Notes / Team', name: 'Standup notes', list: ['Theo: numbers for Q4 are in', 'Jo: two candidates for Friday', 'Ada: review at 14:00'] },
-    review: { host: 'chat.example', fav: 'f-chat', kind: 'chat', title: 'Design review', chat: [['Jo', 'teal', 'The new column looks calm. Ship it?'], ['Theo', 'blue', 'One thing: the close button should only show on hover.'], ['Ada', 'rose', 'Agreed. Review at 14:00.']] },
-    hiring: { host: 'docs.example', fav: 'f-doc', kind: 'doc', title: 'Hiring', crumb: 'Docs / Team', name: 'Hiring', text: ['Two engineers this quarter. Interviews on Friday afternoons.'] },
-    retro: { host: 'docs.example', fav: 'f-doc', kind: 'doc', title: 'Retro, last sprint', crumb: 'Docs / Team', name: 'Retro, last sprint', list: ['Went well: fewer meetings', 'To change: smaller pull requests'] },
+    wnotes: { host: 'notes.example', fav: 'f-notes', kind: 'note', title: 'Notes', name: 'This week', folder: 'Work', date: 'Monday 14 December, 08:50', list: ['Book the room for Thursday', 'Ask Theo for the Q4 numbers', 'Send the invoices by Friday'], did: 1, more: [['For the review', ['Phones, the small ones too', 'Print of the door sign']], ['Ask', 'Does the archive need its own page, or a line under Contact?']], others: [['This week', 'Monday', 'Book the room for Thursday'], ['Standup notes', 'Monday', 'Theo: numbers for Q4 are in'], ['Door sign, wording', 'Friday', 'Open from ten in winter'], ['Questions for interviews', 'Thursday', 'What did you leave out, and why?'], ['Books to order', '2 Dec', 'Two on type, one on maps'], ['Wi-Fi in the small room', '26 Nov', 'Ask the front desk']] },
+    q4: { host: 'docs.example', fav: 'f-doc', kind: 'doc', title: 'Q4 plan', name: 'Q4 plan', saved: 'Saved, edited today at 09:41', text: ['Three things for the quarter: ship the new onboarding, halve the support queue, and hire two engineers. Each has one owner and a date. We look at them together every second Monday.'], table: [['What', 'Who', 'By', 'Where it is'], ['New onboarding', 'Theo', '11 Dec', 'In review'], ['Support queue, 40 to 20', 'Ada', '18 Dec', '26 open'], ['Two engineers', 'Jo', '22 Dec', 'One signed']], parts: [['Onboarding', ['Three steps instead of seven', 'The import can be left for later']], ['Support', ['Answers for the ten questions asked most', 'One person a day, by turns']], ['Not this quarter', ['The new price page', 'Windows on ARM']]], note: ['Theo', 'Numbers are in the invoice sheet, second tab.', 'Today, 09:20'] },
+    inv: { host: 'sheets.example', fav: 'f-sheet', kind: 'sheet', title: 'Invoices 2026', name: 'Invoices 2026', saved: 'Saved, edited today at 08:55', at: 'E11', fx: '=SUM(E2:E10)', num: 4, sheets: ['Invoices', 'Q4', 'Clients'], rows: [['No.', 'Client', 'Sent', 'Due', 'Amount', 'State'], ['2284', 'Lowtide', '2 Nov', '2 Dec', '€980.00', 'Paid'], ['2285', 'Pier Nine', '5 Nov', '5 Dec', '€1,450.00', 'Paid'], ['2286', 'Oak & Ember', '9 Nov', '9 Dec', '€620.00', 'Paid'], ['2287', 'Marlow Print', '16 Nov', '16 Dec', '€310.00', 'Late'], ['2288', 'Field Notes Café', '20 Nov', '20 Dec', '€275.00', 'Paid'], ['2289', 'Harbour Co.', '24 Nov', '24 Dec', '€1,200.00', 'Paid'], ['2290', 'Gull & Sons', '30 Nov', '30 Dec', '€860.00', 'Due'], ['2291', 'Northwind', '3 Dec', '2 Jan', '€2,400.00', 'Paid'], ['2292', 'Tern Studio', '7 Dec', '6 Jan', '€540.00', 'Due'], { sum: ['', 'Total', '', '', '€8,635.00', ''] }] },
+    standup: { host: 'notes.example', fav: 'f-notes', kind: 'note', title: 'Standup notes', name: 'Standup notes', folder: 'Team', date: 'Monday 14 December, 09:12', list: ['Theo: numbers for Q4 are in', 'Jo: two candidates for Friday', 'Ada: review at 14:00'], did: 1, more: [['In the way', 'Waiting for the key to the archive. Jo asks the front desk again after lunch.'], ['Tomorrow', ['Final wording for the winter hours', 'Bring the phones to the review']]], others: [['Standup notes', 'Monday', 'Theo: numbers for Q4 are in'], ['Friday’s standup', 'Friday', 'Booking page on small phones'], ['Wednesday’s standup', 'Wednesday', 'Lena is back on Thursday'], ['Holidays', '7 Dec', 'Closed from the 24th to the 3rd'], ['Rooms and keys', '1 Dec', 'Small room: ask at the desk'], ['Who does what', '16 Nov', 'Support by turns, one a day']] },
+    review: { host: 'chat.example', fav: 'f-chat', kind: 'chat', title: 'Design review', chat: [['Lena', 'green', '09:48', 'New photographs for the booking page are in the folder, second set.'], ['Jo', 'teal', '10:02', 'The new column looks calm. Ship it?'], ['Theo', 'blue', '10:05', 'One thing: the close button should only show on hover.', 'column, version 4'], ['Jo', 'teal', '10:06', 'It does in version 5. I’ll put it on the small phone too.'], ['Ada', 'rose', '10:11', 'Agreed. Review at 14:00, small room. Bring both phones.']] },
+    hiring: { host: 'docs.example', shot: 'hiring', fav: 'f-doc', kind: 'doc', title: 'Hiring', name: 'Hiring', saved: 'Saved, edited on Friday', text: ['Two engineers this quarter. Interviews on Friday afternoons, two people in each, and an answer to everyone within a week.'], table: [['Who', 'Role', 'Stage', 'Next'], ['R. Alves', 'Mac engineer', 'Signed', 'Starts 4 Jan'], ['M. Lindqvist', 'Web engineer', 'Second talk', 'Fri 18 Dec'], ['S. Okafor', 'Web engineer', 'Second talk', 'Fri 18 Dec']], parts: [['What we ask', ['Show us something you made and would change', 'An hour on a real bug, together']], ['What we do not do', ['Puzzles', 'Homework over a weekend']]], note: ['Jo', 'Both can come on Friday, 14:00 and 15:30.', 'Mon, 16:04'] },
+    retro: { host: 'docs.example', fav: 'f-doc', kind: 'doc', title: 'Retro, last sprint', name: 'Retro, last sprint', saved: 'Saved, edited on Friday', text: ['Forty minutes, five people. What we keep and what we change, with a name against each change.'], parts: [['Went well', ['Fewer meetings: two mornings with none', 'The booking page was tried on six phones']], ['To change', ['Smaller pull requests, under 300 lines (Theo)', 'Say sooner when something is stuck (everyone)', 'Release notes written with the change (Ada)']], ['Left from last time', ['A second key to the archive (Jo)']]], note: ['Lena', 'Can we try the shorter reviews for one more sprint?', 'Fri, 11:32'] },
     hmail: { host: 'mail.example', fav: 'f-mail', kind: 'mail', from: 2, title: 'Inbox (2) – Mail' },
-    weather: { host: 'weather.example', fav: 'f-weather', kind: 'weather', title: 'Harbour Weather' },
-    shop: { host: 'notes.example', fav: 'f-notes', kind: 'doc', title: 'Shopping list', crumb: 'Notes / Home', name: 'Shopping list', list: ['Flour, strong white', 'Lemons', 'Coffee', 'Bin bags'] },
-    bread: { host: 'recipes.example', fav: 'f-bread', kind: 'doc', title: 'Sourdough, step by step', crumb: 'Recipes / Bread', name: 'Sourdough, step by step', steps: ['Feed the starter the night before.', 'Mix flour, water and starter; rest an hour.', 'Fold four times, half an hour apart.', 'Shape, then leave overnight in the fridge.', 'Bake at 250 °C in a lidded pot.'] },
-    soup: { host: 'recipes.example', fav: 'f-bread', kind: 'doc', title: 'Lentil soup', crumb: 'Recipes / Soups', name: 'Lentil soup', steps: ['Soften an onion, a carrot and garlic.', 'Add red lentils, stock and cumin.', 'Simmer twenty minutes, then a squeeze of lemon.'] },
-    rent: { host: 'sheets.example', fav: 'f-sheet', kind: 'sheet', title: 'Rent for January', crumb: 'Sheets / Home', name: 'Rent for January', rows: [['1 Jan', 'Rent', '€950'], ['1 Jan', 'Service charge', '€40'], ['3 Jan', 'Water', '€22']], sum: ['', 'To pay', '€1,012'] },
-    bike: { host: 'bikes.example', fav: 'f-bike', kind: 'doc', title: 'Bike repair', crumb: 'Bike shop / Booking', name: 'Your bike is ready', text: ['The back wheel is trued and the brakes have new pads. Collect it any day before six.'] },
-    plants: { host: 'notes.example', fav: 'f-notes', kind: 'doc', title: 'Watering the plants', crumb: 'Notes / Home', name: 'Watering the plants', list: ['Fern: twice a week', 'Fig: when the soil is dry', 'Basil: every morning'] }
+    weather: { host: 'weather.example', fav: 'f-weather', kind: 'card', from: 'weather', title: 'Harbour Weather' },
+    shop: { host: 'notes.example', fav: 'f-notes', kind: 'note', title: 'Shopping list', name: 'Shopping list', folder: 'Home', date: 'Saturday 12 December, 10:20', list: ['Coffee', 'Flour, strong white', 'Lemons', 'Red lentils', 'Bin bags'], did: 1, more: [['Bakery', ['Rye for the starter', 'Baking paper']], ['Not again', 'The other coffee. It was sour.']], others: [['Shopping list', 'Saturday', 'Coffee, flour, lemons'], ['Watering the plants', 'Friday', 'Fern: twice a week'], ['Presents', '6 Dec', 'Mum: the book on lighthouses'], ['Measurements, hall', '29 Nov', 'Shelf 112 by 30'], ['Lisbon in January', '22 Nov', 'Ferry, tram 28, Belém'], ['Boiler', '3 Nov', 'Pressure at 1.5']] },
+    bread: { host: 'recipes.example', fav: 'f-bread', kind: 'card', from: 'bread', title: 'Sourdough, step by step' },
+    soup: { host: 'recipes.example', fav: 'f-bread', kind: 'soup', title: 'Lentil soup', name: 'Lentil soup', steps: ['Soften an onion, a carrot and garlic in oil, ten minutes on a low heat.', 'Add the cumin and stir until you smell it.', 'Add red lentils and a litre of stock. Simmer twenty minutes.', 'Blend half of it, then a squeeze of lemon and salt.'] },
+    rent: { host: 'sheets.example', fav: 'f-sheet', kind: 'sheet', title: 'Rent for January', name: 'Rent for January', saved: 'Saved, edited on Sunday', at: 'C8', fx: '=SUM(C2:C7)', num: 2, sheets: ['January', 'December', 'Year'], rows: [['Date', 'What', 'Amount', 'Paid from', 'State'], ['1 Jan', 'Rent', '€950.00', 'Joint', 'Due'], ['1 Jan', 'Service charge', '€40.00', 'Joint', 'Due'], ['3 Jan', 'Water', '€22.00', 'Joint', 'Due'], ['5 Jan', 'Electricity', '€64.20', 'Ada', 'Due'], ['9 Jan', 'Internet', '€32.00', 'Ada', 'Paid'], ['15 Jan', 'Contents insurance', '€11.80', 'Joint', 'Paid'], { sum: ['', 'To pay', '€1,120.00', '', ''] }] },
+    bike: { host: 'bikes.example', fav: 'f-bike', kind: 'job', title: 'Bike repair' },
+    hotel: { host: 'harbour-hotel.example', fav: 'f-hotel', kind: 'card', from: 'hotel', shot: 'hotel', title: 'Rooms from 8 January – Harbour Hotel' },
+    ferries: { host: 'ferries.example', fav: 'f-ferry', kind: 'card', from: 'ferry', title: 'Terreiro do Paço to Barreiro – Tejo Ferries' },
+    flights: { host: 'flights.example', fav: 'f-fly', kind: 'card', from: 'flights', title: 'London to Lisbon – Skylark' },
+    line28: { host: 'rail.example', fav: 'f-tram', kind: 'card', from: 'tram', title: 'Tram 28E – Lisboa Rail' },
+    flat: { host: 'bikes.example', fav: 'f-bike', kind: 'card', from: 'bike', shot: 'flat', title: 'Fix a flat in five steps – The Bike Bench' },
+    plants: { host: 'notes.example', fav: 'f-notes', kind: 'note', title: 'Watering the plants', name: 'Watering the plants', folder: 'Home', date: 'Friday 11 December, 18:05', list: ['Fern: twice a week', 'Fig: when the soil is dry', 'Basil: every morning'], did: 0, more: [['While we are away', 'Mira has the key. Fern in the bath with two fingers of water, blinds half down.'], ['In spring', ['Bigger pot for the fig', 'Feed from March']]], others: [['Watering the plants', 'Friday', 'Fern: twice a week'], ['Shopping list', 'Saturday', 'Coffee, flour, lemons'], ['Presents', '6 Dec', 'Mum: the book on lighthouses'], ['Measurements, hall', '29 Nov', 'Shelf 112 by 30'], ['Lisbon in January', '22 Nov', 'Ferry, tram 28, Belém']] }
   }
 
+  // The sites' own names, as the app says them on a new tab
+  const SITES = { 'openfold.example': 'Openfold Maps', 'wayward.example': 'Wayward Guides', 'lorebook.example': 'Lorebook', 'stacks.example': 'Reading Stacks', 'mail.example': 'Mail', 'calendar.example': 'Calendar', 'notes.example': 'Notes', 'docs.example': 'Docs', 'sheets.example': 'Sheets', 'chat.example': 'Chat', 'weather.example': 'Harbour Weather', 'recipes.example': 'Crust & Crumb', 'bikes.example': 'The Bike Bench', 'harbour-hotel.example': 'Harbour Hotel', 'ferries.example': 'Tejo Ferries', 'flights.example': 'Skylark', 'rail.example': 'Lisboa Rail' }
+  const about = p => p.about || p.title.split(' – ').filter(part => part !== SITES[p.host]).join(' – ')
+
   const SP = [
-    { name: 'Work', hue: 'rose', glyph: 'n-work', pins: ['wmail', 'wcal', 'wnotes'], items: [{ g: 'Q4', hue: 'amber', open: true, tabs: ['q4', 'inv'] }, 'standup', 'review'], recent: ['hiring', 'retro'] },
-    { name: 'Home', hue: 'blue', glyph: 'n-home', pins: ['hmail', 'weather', 'shop'], items: [{ g: 'Kitchen', hue: 'green', open: true, tabs: ['bread', 'soup'] }, 'rent', 'bike'], recent: ['plants'] },
-    { name: 'Travel', hue: 'teal', glyph: 'n-plane', pins: ['osm', 'voy', 'wiki'], items: [{ g: 'Lisbon', hue: 'rose', open: true, tabs: ['lisbon', 'sintra', 'trams'] }, { g: 'Things to eat', hue: 'blue', open: false, tabs: ['nata', 'bacalhau', 'ginja'] }, 'lighthouse'], recent: ['belem', 'porto', 'archive'] }
+    { name: 'Work', hue: 'rose', glyph: 'n-work', pins: ['wmail', 'wcal', 'wnotes'], items: [{ g: 'Q4', hue: 'amber', open: true, tabs: ['q4', 'inv'] }, 'standup', 'review'], closed: [['hiring', '1 hr ago'], ['archive', '3 hr ago']], often: ['inv', 'review', 'wiki', 'osm', 'weather'] },
+    { name: 'Home', hue: 'blue', glyph: 'n-home', pins: ['hmail', 'weather', 'shop'], items: [{ g: 'Kitchen', hue: 'green', open: true, tabs: ['bread', 'soup'] }, 'rent', 'bike'], closed: [['flat', '20 min ago'], ['ferries', 'Yesterday']], often: ['bread', 'rent', 'wiki', 'archive', 'osm'] },
+    { name: 'Travel', hue: 'teal', glyph: 'n-plane', pins: ['osm', 'voy', 'wiki'], items: [{ g: 'Lisbon', hue: 'rose', open: true, tabs: ['lisbon', 'sintra', 'trams'] }, { g: 'Things to eat', hue: 'blue', open: false, tabs: ['nata', 'bacalhau', 'ginja'] }, 'lighthouse'], closed: [['hotel', '1 hr ago'], ['archive', '2 hr ago'], ['ferries', '2 hr ago']], often: ['flights', 'line28', 'weather', 'bread'] }
   ]
   const HUES = ['teal', 'rose', 'blue']
 
@@ -105,48 +120,52 @@
       '<div class="nk-row nk-new on" role="button" tabindex="0" aria-label="New tab" aria-keyshortcuts="' + (mac ? 'Meta+T' : 'Control+T') + '">' + ico('n-plus') + '<span>New tab</span><span class="nk-k">' + (macKeys ? '⌘T' : 'Ctrl+T') + '</span>' + ico('n-filter') + '</div></div>' +
       '<div class="nk-list" role="tree" aria-label="Tabs in ' + sp.name + '">' + list + '</div></div>'
   }
+  // The page a new tab opens on, as in the app (StartView.swift): the space, the field, the page closed last, the pins, and Lately
+  const gone = SP.map(sp => sp.closed.slice())
   function ntHtml(sp, i) {
-    return '<div class="nk-nt hr-pg"><p class="nt-in">' + ico(sp.glyph) + 'New tab in ' + sp.name + '</p>' +
-      '<div class="nt-field hr-field">' + ico('n-search') + '<i></i><input type="text" role="combobox" aria-label="Search or enter address" aria-autocomplete="list" aria-expanded="false" aria-controls="hr-sug-' + i + '" autocomplete="off" spellcheck="false" placeholder="Search or enter address"><ul class="hr-sug" id="hr-sug-' + i + '" role="listbox" aria-label="Suggestions" hidden></ul></div>' +
-      '<p class="nt-h">Pinned in ' + sp.name + '</p><div class="nt-cards">' + sp.pins.map(key => '<button type="button" class="nt-card" data-pin="' + key + '">' + ico(P[key].fav, 'fav') + '<b>' + esc(P[key].card || P[key].title) + '</b><span>' + P[key].host + '</span></button>').join('') + '</div>' +
-      '<p class="nt-h nt-h2"><span>Pick up where you left off</span><span class="nk-k">' + (macKeys ? '⇧⌘T' : 'Ctrl+Shift+T') + '</span></p><ul class="nt-recent">' +
-      sp.recent.map(key => '<li><button type="button" data-open="' + key + '">' + ico(P[key].fav, 'fav') + '<b>' + esc(P[key].title) + '</b><span>' + P[key].host + '</span><time>Just now</time></button></li>').join('') + '</ul>' +
-      '<p class="nt-note">From your own pinned tabs and history. Nothing here is fetched.</p></div>'
+    return '<div class="nk-nt"><div class="nt-sky" aria-hidden="true">' + ico(sp.glyph) + '</div><div class="nt-col"><p class="nt-name"><span>' + ico(sp.glyph) + '</span><b>' + sp.name + '</b></p>' +
+      '<div class="nt-field hr-field">' + ico('n-search') + '<i></i><input type="text" role="combobox" aria-label="Search or enter address" aria-autocomplete="list" aria-expanded="false" aria-controls="hr-sug-' + i + '" autocomplete="off" spellcheck="false" placeholder="Search or enter address"></div>' +
+      '<ul class="hr-sug" id="hr-sug-' + i + '" role="listbox" aria-label="Suggestions" hidden></ul><div class="nt-items"></div></div></div>'
+  }
+  function cellHtml(key, under, how) {
+    const p = P[key]
+    return '<li><button type="button" class="nt-cell" ' + how + '="' + key + '" title="' + esc(p.title) + '">' + ico(p.fav, 'fav') + '<span><b>' + esc(SITES[p.host]) + '</b><small>' + esc(under) + '</small></span></button></li>'
+  }
+  function itemsHtml(i) {
+    const sp = SP[i], [last, ...rest] = gone[i], p = last && P[last[0]]
+    const seen = new Set(sp.pins.map(key => P[key].host).concat(p ? p.host : []))
+    const lately = [...rest.map(([key, when]) => [key, when, 'data-back']), ...sp.often.map(key => [key, P[key].host, 'data-open'])]
+      .filter(([key]) => !seen.has(P[key].host) && seen.add(P[key].host)).slice(0, 6)
+    return (p ? '<button type="button" class="nt-again" data-back="' + last[0] + '" title="' + esc(p.title) + '" aria-label="Reopen ' + esc(about(p) || SITES[p.host]) + '">' +
+      '<span class="nt-pic">' + (p.shot ? '<img src="pictures/start/' + p.shot + '.webp" width="464" height="290" alt="">' : ico(p.fav, 'fav')) + '</span>' +
+      '<span class="nt-say"><small>Pick up again</small><b>' + esc(about(p) || SITES[p.host]) + '</b><small class="nt-when">' + esc(about(p) ? SITES[p.host] : p.host) + ' · ' + last[1] + '</small>' +
+      '<span class="nt-go">Reopen <kbd>' + (macKeys ? '⇧⌘T' : 'Ctrl+Shift+T') + '</kbd></span></span></button>' : '') +
+      '<p class="nt-h">Pinned</p><ul class="nt-grid nt-pinned">' + sp.pins.map(key => cellHtml(key, about(P[key]) || P[key].host, 'data-pin')).join('') + '</ul>' +
+      '<p class="nt-h">Lately</p><ul class="nt-grid">' + lately.map(cell => cellHtml(...cell)).join('') + '</ul>'
   }
 
-  const para = text => '<p>' + esc(text) + '</p>'
-  const parts = p => (p.parts || []).map(([h, text]) => '<h2>' + h + '</h2>' + para(text)).join('')
   const BUILD = {
-    wiki: p => '<div class="wp hw"><div class="wp-bar"><span class="logo">' + ico('f-wiki', 'fav') + 'Wikipedia</span><span class="hr-find">' + ico('n-search') + 'Search Wikipedia</span></div><div class="hr-body"><h1>' + esc(p.name) + '</h1><p class="dim hw-from">From Wikipedia, the free encyclopedia</p>' +
-      (p.box ? '<aside class="hw-box"><span class="hr-pic t-' + p.tone + '"></span><b>' + esc(p.name) + '</b><dl>' + p.box.map(([k, v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') + '</dl></aside>' : '') + para(p.lead) + parts(p) + '</div></div>',
-    voy: p => '<div class="wp hv"><div class="wp-bar"><span class="logo">' + ico('f-voy', 'fav') + 'Wikivoyage</span><nav><b>Article</b><span>Talk</span></nav><span class="hr-find">' + ico('n-search') + 'Search</span></div><div class="hv-ban t-' + p.tone + '"><b>' + esc(p.name) + '</b></div><div class="hr-body"><p class="dim hv-crumb">' + esc(p.crumb) + '</p><p class="hv-lead">' + esc(p.lead) + '</p>' + parts(p) + '</div></div>',
-    map: () => '<div class="wp sv-map hm"><div class="wp-bar"><span class="logo">' + ico('f-osm', 'fav') + 'OpenStreetMap</span><nav><span>Edit</span><span>History</span><span>Export</span></nav></div><span class="sv-land"></span><span class="sv-river"></span><span class="hm-road one"></span><span class="hm-road two"></span><span class="sv-pin one"></span><span class="sv-pin two"></span><span class="hm-l a">Alfama</span><span class="hm-l b">Baixa</span><span class="hm-l c">Belém</span><span class="hm-l d">Tejo</span><div class="hm-side"><span class="hm-q">' + ico('n-search') + 'Lisbon</span><b>Lisbon</b><span class="dim">City, Lisbon, Portugal</span></div><span class="hm-zoom"><i>+</i><i>−</i></span></div>',
-    wikihome: () => '<div class="wp hw"><div class="wp-bar"><span class="logo">' + ico('f-wiki', 'fav') + 'Wikipedia</span><span class="hr-find">' + ico('n-search') + 'Search Wikipedia</span></div><div class="hr-body"><h1 class="hw-welcome">Welcome to Wikipedia,</h1><p class="dim">the free encyclopedia that anyone can edit.</p><div class="hr-two"><section><h2>From today’s featured article</h2>' + para(P.lighthouse.lead) + '</section><section><h2>Did you know</h2>' + para('… that Lisbon’s tram line 28 climbs some of the steepest streets of any tram line in Europe?') + '</section></div></div></div>',
-    voyhome: () => '<div class="wp hv"><div class="wp-bar"><span class="logo">' + ico('f-voy', 'fav') + 'Wikivoyage</span><nav><b>Main page</b><span>Travel news</span></nav></div><div class="hv-ban t-sea"><b>Where to next?</b></div><div class="hr-body"><p class="hv-lead">The free worldwide travel guide that anyone can edit.</p><div class="hv-dest">' + ['lisbon', 'porto', 'sintra'].map(key => '<span class="t-' + P[key].tone + '"><b>' + P[key].name + '</b></span>').join('') + '</div></div></div>',
-    archive: () => '<div class="wp ha"><div class="wp-bar ha-bar"><span class="logo">' + ico('f-arch', 'fav') + 'Internet Archive</span><nav><span>Texts</span><span>Video</span><span>Audio</span><span>Software</span></nav></div><div class="hr-body"><h1>A library of the internet</h1><p class="dim">Free books, films, music and old websites, kept by a non-profit.</p><span class="ha-q">' + ico('n-search') + 'Search the archive</span><div class="ha-kinds">' + ['Books', 'Video', 'Audio', 'Software', 'Images'].map(k => '<span><i></i>' + k + '</span>').join('') + '</div></div></div>',
-    doc: p => '<div class="wp nt hd"><p class="nt-crumb">' + esc(p.crumb) + '</p><h4>' + esc(p.name) + '</h4>' + (p.text || []).map(para).join('') + (p.list ? '<ul>' + p.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + (p.steps ? '<ol>' + p.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') + '</div>',
-    sheet: p => '<div class="wp nt hd"><p class="nt-crumb">' + esc(p.crumb) + '</p><h4>' + esc(p.name) + '</h4><table>' + p.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '<tr class="sum">' + p.sum.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr></table></div>',
-    chat: p => '<div class="wp hc"><div class="wp-bar"><span class="logo">' + ico('f-chat', 'fav') + '# design-review</span></div><div class="hr-body">' + p.chat.map(([who, hue, text]) => '<p class="hc-m"><i class="' + hue + '">' + who[0] + '</i><b>' + who + '</b><span>' + esc(text) + '</span></p>').join('') + '</div></div>',
-    cal: () => '<div class="wp hk"><div class="wp-bar"><span class="logo">' + ico('f-cal', 'fav') + 'Calendar</span><nav><b>Week</b><span>Month</span></nav></div><div class="hk-week">' + [['Mon', [['Standup', 'blue']]], ['Tue', [['Q4 planning', 'amber']]], ['Wed', [['Standup', 'blue'], ['Design review', 'teal']]], ['Thu', [['Interviews', 'rose']]], ['Fri', [['Standup', 'blue']]]].map(([d, evs]) => '<div><b>' + d + '</b>' + evs.map(([e, h]) => '<span class="' + h + '">' + e + '</span>').join('') + '</div>').join('') + '</div></div>',
     results: p => '<div class="wp hs"><div class="hs-top"><span class="hs-q">' + ico('n-search') + esc(p.query) + '</span></div><div class="hr-body">' + (p.hits.length ? p.hits.map(key => '<button type="button" class="hs-hit" data-open="' + key + '"><span class="dim">' + P[key].host + '</span><b>' + esc(P[key].title) + '</b><span class="hs-sn">' + esc(P[key].lead || P[key].crumb || P[key].host) + '</span></button>').join('') : '<p class="hs-none">Nothing in this window matches “' + esc(p.query) + '”.</p>') + '<p class="hs-note dim">Searched only the pages drawn in this window. Nothing was sent anywhere.</p></div></div>',
     site: p => '<div class="wp hz"><div class="hr-body"><b>' + esc(p.host) + '</b><p class="dim">This window is a drawing of Nook, so it opens only its own pages. Nothing was fetched, and nothing was sent.</p></div></div>'
   }
+  const leaf = window.nookLeaf
   function pageNode(key) {
     const p = P[key]
-    if (p.kind === 'mail' || p.kind === 'weather') {
-      const from = p.kind === 'mail' ? document.getElementById('mails').content.querySelector('[data-i="' + p.from + '"]') : document.querySelector('.wp.wx[data-page="weather"]')
-      if (from) {
-        const copy = from.cloneNode(true)
-        copy.removeAttribute('style')
-        copy.removeAttribute('data-page')
-        copy.removeAttribute('data-i')
-        copy.classList.remove('pg')
-        for (const one of [copy, ...copy.querySelectorAll('[id]')]) one.removeAttribute('id')
-        copy.classList.add('hr-pg')
-        return copy
-      }
+    if (p.kind === 'mail') {
+      const copy = document.getElementById('mails').content.querySelector('[data-i="' + p.from + '"]').cloneNode(true)
+      copy.removeAttribute('data-i')
+      copy.classList.add('hr-pg')
+      return copy
     }
     const box = document.createElement('div')
+    if (window.nookPages[p.kind] || p.kind === 'card') {
+      if (p.kind === 'card') box.append(leaf.cardOf(p.from))
+      else box.innerHTML = window.nookPages[p.kind](p)
+      box.className = 'leaf'
+      box.firstElementChild.hidden = false
+      box.firstElementChild.removeAttribute('data-k')
+      return box
+    }
     box.innerHTML = (BUILD[p.kind] || BUILD.site)(p)
     const node = box.firstElementChild
     node.classList.add('hr-pg')
@@ -196,9 +215,11 @@
       node = v.nt
       const input = node.querySelector('input')
       input.value = ''
+      node.querySelector('.nt-items').innerHTML = itemsHtml(si)
       closeSug(node)
     } else node = pageNode(keyOf(e))
     page.replaceChildren(node)
+    leaf.fit(page)
     const p = e.k === 'new' ? null : P[keyOf(e)]
     page.setAttribute('aria-label', p ? p.title : 'New tab in ' + SP[si].name)
     const pl = pill()
@@ -293,6 +314,11 @@
     return row
   }
 
+  function reopen(key) {
+    gone[si] = gone[si].filter(one => one[0] !== key)
+    openPage(key)
+  }
+
   function close(id) {
     hint()
     const t = tabs.get(id)
@@ -308,6 +334,10 @@
       else select({ k: 'new' }, { glide: false })
     }
     tabs.delete(id)
+    if (SITES[P[t.page].host]) {
+      gone[si] = [[t.page, 'Just now'], ...gone[si].filter(one => one[0] !== t.page)]
+      if (st.cur.k === 'new') v.nt.querySelector('.nt-items').innerHTML = itemsHtml(si)
+    }
     row.classList.add('gone')
     row.classList.remove('cur')
     row.setAttribute('aria-hidden', 'true')
@@ -364,6 +394,7 @@
     list.replaceChildren()
     input.setAttribute('aria-expanded', 'false')
     input.removeAttribute('aria-activedescendant')
+    nt.classList.remove('finding')
     sug.list = []
   }
   function suggest(nt) {
@@ -376,7 +407,7 @@
     const out = [], seen = new Set()
     for (const t of tabs.values()) if (t.space === si && fits(t.page) && !seen.has(t.page)) { seen.add(t.page); out.push({ k: 'tab', id: t.id, key: t.page, say: 'Switch to tab' }) }
     for (const key of SP[si].pins) if (fits(key) && !seen.has(key)) { seen.add(key); out.push({ k: 'pin', id: key, key, say: 'Pinned' }) }
-    for (const key of [...SP[si].recent, ...Object.keys(P)]) if (!P[key].query && P[key].kind !== 'site' && fits(key) && !seen.has(key)) { seen.add(key); out.push({ k: 'open', key, say: SP[si].recent.includes(key) ? 'Recently closed' : 'Open' }) }
+    for (const key of [...gone[si].map(one => one[0]), ...Object.keys(P)]) if (!P[key].query && P[key].kind !== 'site' && fits(key) && !seen.has(key)) { seen.add(key); out.push({ k: 'open', key, say: gone[si].some(one => one[0] === key) ? 'Recently closed' : 'Open' }) }
     const top = out.slice(0, 5)
     const site = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(q)
     top.push({ k: site ? 'site' : 'search', q })
@@ -386,6 +417,7 @@
       ? '<li role="option" id="hr-o-' + si + '-' + j + '" data-j="' + j + '">' + favIco(P[o.key].fav) + '<b>' + esc(P[o.key].title) + '</b><span>' + o.say + '</span></li>'
       : '<li role="option" id="hr-o-' + si + '-' + j + '" data-j="' + j + '">' + ico(site ? 'n-lock' : 'n-search') + '<b>' + esc(q) + '</b><span>' + (site ? 'Go to address' : 'Search') + '</span></li>').join('')
     list.hidden = false
+    nt.classList.add('finding')
     input.setAttribute('aria-expanded', 'true')
     mark(nt)
   }
@@ -398,7 +430,7 @@
     if (!o) return
     if (o.k === 'tab') select({ k: 'tab', id: o.id })
     else if (o.k === 'pin') select({ k: 'pin', id: o.id })
-    else if (o.k === 'open') openPage(o.key)
+    else if (o.k === 'open') reopen(o.key)
     else {
       const key = 'q' + (++made)
       if (o.k === 'site') {
@@ -471,6 +503,8 @@
     page.addEventListener('click', event => {
       const card = event.target.closest('[data-pin]')
       if (card) { select({ k: 'pin', id: card.dataset.pin }); return }
+      const back = event.target.closest('[data-back]')
+      if (back) { reopen(back.dataset.back); return }
       const open = event.target.closest('[data-open]')
       if (open) { openPage(open.dataset.open); return }
       const li = event.target.closest('.hr-sug li')
@@ -497,9 +531,10 @@
       }
     })
     win.addEventListener('keydown', event => {
-      if (event.key.toLowerCase() !== 't' || event.altKey || event.shiftKey || !(mac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return
+      if (event.key.toLowerCase() !== 't' || event.altKey || !(mac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return
+      if (event.shiftKey && !gone[si].length) return
       event.preventDefault()
-      openNew()
+      if (event.shiftKey) { hint(); reopen(gone[si][0][0]) } else openNew()
     })
   }
   function openNew() {
@@ -519,6 +554,7 @@
     show({ k: 'new' }, 'quiet')
     wire()
     nav()
+    leaf.widths.observe(page)
   }
 
   const sheet = document.createElement('link')

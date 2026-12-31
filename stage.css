@@ -44,9 +44,9 @@
 
 .sp-stage .sp-panel[data-i="0"] .nk-list::after { content: ""; flex: none; height: 24px; }   /* the last row comes clear of the fade */
 
-/* The page beside the column: one of the phone's, at the width there is, and a little further down */
+/* The page beside the column: one of the phone's, laid out at a width of its own and drawn to the one there is */
 .leaf { position: absolute; inset: 0; overflow: hidden; }
-.leaf > .ip-card { inset: auto; left: 0; top: 0; width: 364px; height: calc(100% / var(--z, 1)); border-radius: 0; box-shadow: none; transform: scale(var(--z, 1)); transform-origin: 0 0; }
+.leaf > .ip-card { inset: auto; left: 0; top: 0; width: var(--w, 364px); height: calc(100% / var(--z, 1)); border-radius: 0; box-shadow: none; transform: scale(var(--z, 1)); transform-origin: 0 0; }
 #ip .more { display: none; }
 
 /* Tidy's column is long: its window goes on under the foot of the stage. The note is over the page, not over the groups */

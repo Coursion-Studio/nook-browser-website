@@ -147,14 +147,12 @@
 .ip-touch stop { stop-color: var(--space); }
 .ip-touch circle { fill: var(--space); stroke: #fff; stroke-width: 3; opacity: 0; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .4)); }
 
-/* ---- The pages in it ---- */
-.ipp { font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-.ipp h4, .ipp h5, .ipp p, .ipp ul, .ipp ol, .ipp dl, .ipp dd { margin: 0; padding: 0; }
-.ipp ul, .ipp ol { list-style: none; }
-.ipp h4 { font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
-.ipp small { font-size: 12.5px; }
-.ipp-in { padding: 20px 20px 0; }
-.ipp-in > p { margin-top: 10px; color: color-mix(in srgb, currentColor 68%, transparent); }
+/* ---- The page in it that is Pantry Notes; the others are in sites.css ---- */
+.ipp-salad { font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+.ipp-salad h4 { font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.ipp-salad small { font-size: 12.5px; }
+.ipp-salad .ipp-in { padding: 20px 20px 0; }
+.ipp-salad .ipp-in > p { margin-top: 10px; color: color-mix(in srgb, currentColor 68%, transparent); }
 .ipp-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 54px; padding: 0 18px; border-bottom: 1px solid color-mix(in srgb, currentColor 11%, transparent); font-size: 15px; }
 .ipp-bar > svg { width: 21px; height: 21px; }
 .ipp-bar > span:last-child:not(:first-child) { color: color-mix(in srgb, currentColor 58%, transparent); font-size: 13.5px; }
@@ -167,138 +165,6 @@
 .ipp-salad dt { color: var(--pn-muted); font-size: 12px; }
 .ipp-salad dd { font-weight: 600; }
 .ipp-salad li { padding: 5px 0 5px 25px; background: linear-gradient(var(--pn-bg), var(--pn-bg)) 1.5px 9.5px / 12px 12px no-repeat, linear-gradient(var(--pn-muted), var(--pn-muted)) 0 8px / 15px 15px no-repeat; }
-
-.ipp-bike.ip-card { background: #f3b63f; color: #2a1c05; }
-.ipp-wheel { width: 100%; height: 214px; stroke-width: 1.5; }
-.ipp-wheel circle:first-child { stroke-width: 12; }
-.ipp-wheel .lever { stroke: #b0341f; stroke-width: 9; }
-.ipp-bike .ipp-in { height: 390px; background: #fffaf0; }
-.ipp-bike li { position: relative; padding: 12px 0 12px 44px; border-bottom: 1px solid #eadfc9; counter-increment: s; }
-.ipp-bike ol { margin-top: 10px; counter-reset: s; }
-.ipp-bike li::before { content: counter(s); position: absolute; left: 0; top: 14px; display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #2a1c05; color: #f3b63f; font-weight: 700; }
-.ipp-bike li b, .ipp-bike li span { display: block; }
-.ipp-bike li span { color: #7b6a4c; }
-
-.ipp-bread.ip-card { background: #38291f; color: #f8ecdc; }
-.ipp-bread .ipp-in { padding-top: 40px; }
-.ipp-bread small { color: #e6ad6a; font-weight: 600; }
-.ipp-bread h4 { margin-top: 6px; font: 700 37px/1.03 Georgia, "Times New Roman", serif; }
-.ipp-bread ol { margin-top: 26px; }
-.ipp-bread li { display: grid; grid-template-columns: 70px 1fr; padding: 14px 0; border-top: 1px solid rgb(248 236 220 / .16); font-size: 16px; }
-.ipp-bread li b { color: #e6ad6a; font-variant-numeric: tabular-nums; }
-
-.ipp-weather.ip-card { background: linear-gradient(180deg, #4a8fd0, #a6cdeb 72%, #dcebf5); color: #fff; }
-.ipp-weather svg { width: 27px; height: 27px; stroke: none; }
-.ipp-now { padding: 48px 0 34px; text-align: center; }
-.ipp-now > * { display: block; }
-.ipp-now span { font-size: 21px; font-weight: 500; }
-.ipp-now b { margin: 6px 0 4px 18px; font-size: 92px; font-weight: 200; line-height: 1; letter-spacing: -.04em; }
-.ipp-now small { font-size: 16px; }
-.ipp-hours, .ipp-days { margin: 0 14px 10px !important; border-radius: 16px; background: rgb(28 74 120 / .3); }
-.ipp-hours { display: flex; justify-content: space-between; padding: 14px 16px !important; }
-.ipp-hours span { display: grid; justify-items: center; gap: 7px; }
-.ipp i { font-style: normal; }
-.ipp-days { padding: 4px 16px !important; }
-.ipp-days li { display: grid; grid-template-columns: 1fr 30px 34px 78px 34px; align-items: center; gap: 6px; height: 50px; }
-.ipp-days li + li { border-top: 1px solid rgb(255 255 255 / .2); }
-.ipp-days s { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #a5e0d0, #ffd76b); }
-.ipp-days b { text-align: right; }
-
-.ipp-ferry.ip-card { background: #f4f8f8; color: #0f2e35; }
-.ipp-way { background: #0e6570; color: #fff; }
-.ipp-way small { display: block; padding: 22px 20px 0; color: #a9dcdc; }
-.ipp-way h4 { padding: 4px 20px 0; }
-.ipp-way svg { width: 100%; height: 74px; margin-top: 10px; stroke: none; fill: #f4f8f8; }
-.ipp-way .boat { fill: #ffc65a; stroke: none; }
-.ipp-ferry li { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; height: 58px; margin: 0 20px; border-bottom: 1px solid #d5e2e2; }
-.ipp-ferry li b { font-size: 19px; font-variant-numeric: tabular-nums; }
-.ipp-ferry li i { color: #5c7a7f; }
-.ipp-ferry .next i { padding: 5px 11px; border-radius: 13px; background: #0e6570; color: #fff; font-weight: 600; }
-
-.ipp-map.ip-card { background: #efe9dc; color: #2b2a26; }
-.ipp-map > svg { width: 100%; height: 100%; stroke: #fff; stroke-width: 8; }
-.ipp-map .big { stroke: #f8d98f; stroke-width: 14; }
-.ipp-map .water { fill: #a9d3df; stroke: none; }
-.ipp-map .park { fill: #c4dcb0; stroke: none; }
-.ipp-map .line { stroke: #2f6feb; stroke-width: 7; stroke-dasharray: 1 13; }
-.ipp-map .pin path { fill: #d2435a; stroke: none; }
-.ipp-map .pin circle { fill: #fff; stroke: none; }
-.ipp-map .me { fill: #2f6feb; stroke: #fff; stroke-width: 4; }
-.ipp-find { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 15px; border-radius: 23px; background: #fff; box-shadow: 0 3px 10px rgb(0 0 0 / .16); color: #74716a; font-size: 15px; }
-.ipp-find svg { width: 19px; height: 19px; }
-.ipp-card { position: absolute; left: 14px; right: 14px; bottom: 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 14px 14px 14px 18px; border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
-.ipp-card b { font-size: 17px; }
-.ipp-card span { grid-row: 2; color: #74716a; font-size: 13.5px; }
-.ipp-card i { grid-area: 1 / 2 / 3 / 3; padding: 10px 16px; border-radius: 19px; background: #2f6feb; color: #fff; font-weight: 600; }
-
-.ipp-hotel.ip-card { background: #fbf5ec; color: #2d2233; }
-.ipp-hotel > svg { width: 100%; height: 250px; background: linear-gradient(180deg, #f6b183, #fbdcb4); stroke: none; }
-.ipp-hotel .sun { fill: #fff3d6; }
-.ipp-hotel .far { fill: #d98a72; }
-.ipp-hotel .house { fill: #fdf6ea; }
-.ipp-hotel .roof { fill: #a8432e; }
-.ipp-hotel .panes { fill: #6e8ba0; }
-.ipp-hotel .lit { fill: #ffcf67; }
-.ipp-hotel small { color: #a8432e; font-weight: 600; }
-.ipp-hotel h4 { margin-top: 4px; font: 700 31px/1.08 Georgia, "Times New Roman", serif; }
-.ipp-hotel dl { margin: 16px 0 20px; }
-.ipp-hotel dl div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #e9ddcb; }
-.ipp-hotel dt { color: #86788b; }
-.ipp-hotel dd { font-weight: 600; }
-.ipp-press { display: grid; place-items: center; height: 46px; border-radius: 23px; background: #2d2233; color: #fff; font-weight: 600; }
-
-.ipp-flights.ip-card { background: #fff; color: #16243a; }
-.ipp-flights .ipp-bar { height: 48px; background: #1c4fa8; color: #fff; border: 0; }
-.ipp-flights > svg { width: 100%; height: 118px; background: linear-gradient(180deg, #5fa8ea, #cfe7fb); stroke: none; }
-.ipp-flights .sun { fill: #fff3c4; }
-.ipp-flights .far { fill: #fff; opacity: .88; }
-.ipp-flights .track { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
-.ipp-flights .plane { fill: #1c4fa8; }
-.ipp-flights .ipp-in { padding-top: 14px; }
-.ipp-flights h4 { font-size: 23px; }
-.ipp-flights ul { margin-top: 12px; }
-.ipp-flights li { display: grid; grid-template-columns: auto 1fr auto 58px; align-items: center; gap: 12px; margin: 0 -8px; padding: 9px 8px; border-top: 1px solid #e3e9f1; }
-.ipp-flights li b { font-size: 17px; line-height: 1.15; }
-.ipp-flights li small { display: block; color: #6c7a8e; font-size: 12px; font-weight: 400; }
-.ipp-flights li > span { padding-bottom: 5px; border-bottom: 2px dotted #b9c6d8; color: #6c7a8e; font-size: 12.5px; line-height: 1; text-align: center; }
-.ipp-flights li > i { font-size: 18px; font-style: normal; font-weight: 700; text-align: right; }
-.ipp-flights .best { border-color: transparent; border-radius: 9px; background: #e5f0fd; }
-.ipp-flights .best > i { color: #1c4fa8; }
-
-.ipp-tram.ip-card { background: #fff; color: #24211a; }
-.ipp-tram .ipp-bar { justify-content: start; height: 86px; background: #f7c51d; border: 0; font-size: 19px; line-height: 1.2; }
-.ipp-tram .ipp-bar i { display: grid; place-items: center; width: 54px; height: 46px; border-radius: 10px; background: #24211a; color: #f7c51d; font-size: 25px; font-weight: 700; }
-.ipp-tram .ipp-bar small { display: block; font-size: 14px; font-weight: 400; }
-.ipp-tram ol { padding: 14px 20px 0 !important; }
-.ipp-tram li { position: relative; display: flex; justify-content: space-between; align-items: center; height: 59px; padding-left: 36px; font-size: 17px; }
-.ipp-tram li::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 5px; background: #f7c51d; }
-.ipp-tram li:first-child::before { top: 50%; }
-.ipp-tram li:last-child::before { bottom: 50%; }
-.ipp-tram li::after { content: ""; position: absolute; left: 4px; width: 15px; height: 15px; box-sizing: border-box; border: 4px solid #24211a; border-radius: 50%; background: #fff; }
-.ipp-tram li i { color: #7d7667; font-size: 13.5px; }
-.ipp-tram .here { font-weight: 700; }
-.ipp-tram .here::after { background: #d2435a; }
-
-.ipp-plan h4 { font-size: 23px; }
-.ipp-plan h5, .ipp-notes h5 { margin-top: 22px; font-size: 16px; }
-.ipp-plan li { position: relative; padding: 7px 0 7px 30px; }
-.ipp-plan li::before { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid var(--p3); border-radius: 5px; }
-.ipp-plan .did { color: var(--p2); }
-.ipp-plan .did::before { border: 0; background: var(--t-graphite); }
-.ipp-plan .did::after { content: ""; position: absolute; left: 6px; top: 11px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(40deg); }
-
-.ipp-notes.ip-card { background: #fdf3c9; color: #40360f; }
-.ipp-notes article { padding: 0 0 20px; border-bottom: 1px solid rgb(64 54 15 / .15); }
-.ipp-notes h5 { margin-bottom: 5px !important; font-size: 19px; }
-.ipp-notes p { font-size: 16.5px; line-height: 1.5; }
-
-.ipp-day { position: relative; padding: 14px 16px 0 !important; }
-.ipp-day p { height: 82px; padding: 0 0 0 40px; background: linear-gradient(var(--p3), var(--p3)) 40px 9px / 100% 1px no-repeat; text-indent: -40px; color: var(--p2); font-size: 13px; line-height: 18px; }
-.ipp-day span { position: absolute; left: 60px; right: 16px; padding: 8px 12px; border-radius: 9px; background: color-mix(in srgb, var(--c) 18%, var(--card)); box-shadow: inset 3px 0 0 var(--c); font-weight: 600; }
-.ipp-day .a { --c: var(--t-graphite); top: 105px; height: 38px; }
-.ipp-day .b { --c: var(--t-blue); top: 187px; height: 120px; }
-.ipp-day .c { --c: var(--t-green); top: 351px; height: 78px; }
-.ipp-day .d { --c: var(--t-amber); top: 474px; height: 60px; }
 
 /* ---- Where there is room: the phone in the middle, what it shows at its left, and the four to choose from at its right ---- */
 @container (min-width: 821px) {
